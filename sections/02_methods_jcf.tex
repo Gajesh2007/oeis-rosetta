@@ -1,0 +1,222 @@
+\section{Jacobi Continued Fraction Invariants over \texorpdfstring{$\FF_P$}{F\_P}}
+\label{sec:jcf}
+
+To match integer sequences across affine-type generating-function transformations without knowing the transformation parameters in advance, we map each eligible OEIS sequence to a canonical fingerprint derived from its Jacobi continued fraction (J-fraction) over a prime field $\FF_P$.  This section states and proves the algebraic foundations of the J-fraction hash, establishes the exact correctness and $O(m^2)$ complexity of Chebyshev's mixed-moments algorithm over $\FF_P$, explains its structural rejection of low-order linear recurrences, and reports the full-catalog scan across all $402{,}424$ OEIS sequences.
+
+\subsection{Normalization and Formal J-Fractions}
+
+Let $(u_n)_{n \ge 0}$ be a sequence of integers from the OEIS catalog.  Because many combinatorially identical sequences differ by a shift of index (leading zeros) or by an overall constant factor (such as counting labeled versus symmetry-reduced objects), we first strip any maximal prefix of leading zeros to obtain $(v_n)_{n \ge 0}$ with $v_0 \neq 0$.  Fix the Mersenne prime
+\begin{equation}
+\label{eq:mersenne-prime}
+P \;=\; 2^{61} - 1 \;=\; 2{,}305{,}843{,}009{,}213{,}693{,}951,
+\end{equation}
+which fits in a signed $64$-bit word and is large enough that accidental modular collisions across $O(10^5)$ sequences are negligible.  Provided that $v_0 \not\equiv 0 \pmod{P}$ (a condition violated by $0$ of the $402{,}424$ OEIS entries), we pass to the normalized sequence
+\[
+a_n \;\equiv\; v_0^{-1} v_n \pmod{P} \qquad (n \ge 0),
+\]
+so that $a_0 = 1$, and form its ordinary generating function $F(x) = \sum_{n=0}^{\infty} a_n x^n \in \FF_P[[x]]$.
+
+\begin{definition}[Jacobi continued fraction of depth $m$]
+\label{def:jfrac}
+Let $F(x) = \sum_{n=0}^{\infty} a_n x^n \in \FF_P[[x]]$ with $a_0 = 1$, and let $m \ge 1$.  We say that $F$ admits a \emph{non-degenerate J-fraction of depth $m$} over $\FF_P$ if there exist $\alpha_0, \dots, \alpha_{m-1} \in \FF_P$ and nonzero $\beta_1, \dots, \beta_{m-1} \in \FF_P^\times$ such that
+\begin{equation}
+\label{eq:jfrac}
+F(x) \;\equiv\; \cfrac{1}{1 - \alpha_0 x - \cfrac{\beta_1 x^2}{1 - \alpha_1 x - \cfrac{\beta_2 x^2}{\ddots \,-\, \cfrac{\beta_{m-1} x^2}{1 - \alpha_{m-1} x}}}} \pmod{x^{2m}}.
+\end{equation}
+\end{definition}
+
+As shown by Flajolet~\cite{Flajolet1980}, the parameters $(\alpha_k)$ and $(\beta_k)$ encode weighted Motzkin-path step weights and equivalently the three-term recurrence of the formal orthogonal polynomials associated with the moment sequence $(a_n)$.  In our full-catalog scan we set $m = 8$, which consumes exactly $2m = 16$ nonzero-stripped terms $(a_0, a_1, \dots, a_{15})$ and produces $2m - 1 = 15$ parameters $(\alpha_0, \dots, \alpha_7;\, \beta_1, \dots, \beta_7)$.
+
+\subsection{Chebyshev's Mixed-Moments Algorithm over \texorpdfstring{$\FF_P$}{F\_P}}
+
+Direct power-series inversion of~\eqref{eq:jfrac} requires repeated polynomial division, whereas Chebyshev's classical mixed-moments algorithm~\cite{Gautschi2004} extracts $(\alpha_0, \dots, \alpha_{m-1};\, \beta_1, \dots, \beta_{m-1})$ in $O(m^2)$ field operations without constructing the orthogonal polynomials explicitly.  Because we work over the finite field $\FF_P$ rather than $\mathbb{R}$, positivity of an inner product is unavailable; we therefore verify the algorithm purely algebraically via Hankel determinants.
+
+\begin{proposition}[Chebyshev mixed-moments algorithm over $\FF_P$]
+\label{prop:chebyshev}
+Let $F(x) = \sum_{n=0}^{\infty} a_n x^n \in \FF_P[[x]]$ with $a_0 = 1$, and define the Hankel determinants $\Delta_k := \det(a_{i+j})_{0 \le i,j \le k} \in \FF_P$ (with $\Delta_{-1} := 1$).  Then $F$ admits a non-degenerate J-fraction~\eqref{eq:jfrac} of depth $m$ over $\FF_P$ if and only if $\Delta_k \neq 0$ for all $0 \le k \le m - 1$.  When this holds, the parameters $(\alpha_0, \dots, \alpha_{m-1};\, \beta_1, \dots, \beta_{m-1})$ are unique and are computed by initializing $\sigma_{0,\ell} = a_\ell$ ($0 \le \ell \le 2m-1$), $h_0 = 1$, $\alpha_0 = a_1$, $r_0 = a_1$, and iterating for $k = 1, \dots, m - 1$:
+\begin{align}
+\sigma_{k,\ell} &= \sigma_{k-1,\ell+1} - \alpha_{k-1}\sigma_{k-1,\ell} - \beta_{k-1}\sigma_{k-2,\ell}
+    \qquad (k \le \ell \le 2m - 1 - k), \label{eq:cheb-rec}\\
+h_k &= \sigma_{k,k}, \qquad \beta_k = h_k h_{k-1}^{-1}, \label{eq:cheb-beta}\\
+r_k &= \sigma_{k,k+1} h_k^{-1}, \qquad \alpha_k = r_k - r_{k-1}, \label{eq:cheb-alpha}
+\end{align}
+with the convention $\beta_0 = 0$ (so the third term in~\eqref{eq:cheb-rec} is absent when $k = 1$).  The algorithm executes $m(m-1)$ inner-loop iterations and $m-1$ field inversions.
+\end{proposition}
+
+\begin{proof}
+Define the $\FF_P$-linear moment functional $\mathcal{L} \colon \FF_P[t] \to \FF_P$ by $\mathcal{L}(t^n) = a_n$.  For each $0 \le k \le m$, a monic polynomial $P_k(t) = t^k + \sum_{i=0}^{k-1} c_{k,i} t^i$ satisfies the orthogonality conditions $\mathcal{L}(P_k(t)\, t^j) = 0$ ($0 \le j < k$) if and only if $(c_{k,0}, \dots, c_{k,k-1})$ solves the $k \times k$ linear system with Hankel matrix $H_{k-1} = (a_{i+j})_{0 \le i,j \le k-1}$.  Assuming $\Delta_0, \dots, \Delta_{m-1}$ are all nonzero in $\FF_P$, each $P_k$ ($0 \le k \le m$) exists uniquely, and cofactor expansion of $\Delta_k$ yields
+\[
+h_k \;:=\; \mathcal{L}(P_k(t)\, t^k) \;=\; \mathcal{L}(P_k(t)^2) \;=\; \frac{\Delta_k}{\Delta_{k-1}} \;\neq\; 0 \qquad (0 \le k \le m-1).
+\]
+Since $\{P_0, \dots, P_k\}$ is a basis of polynomials of degree at most $k$ and $\mathcal{L}(P_j P_\ell) = h_j \delta_{j\ell}$ for $0 \le j, \ell \le m-1$ (as well as $\mathcal{L}(P_m P_j) = 0$ for $j < m$), expanding the degree-$\le k$ polynomial $t P_k(t) - P_{k+1}(t)$ in the basis $\{P_0, \dots, P_k\}$ for $0 \le k \le m-1$ gives the three-term recurrence
+\begin{equation}
+\label{eq:three-term}
+P_{k+1}(t) \;=\; (t - \alpha_k) P_k(t) - \beta_k P_{k-1}(t),
+\end{equation}
+where $P_{-1} \equiv 0$, $\beta_0 = 0$, and testing~\eqref{eq:three-term} against $P_{k-1}$ for $k \ge 1$ gives
+\[
+\beta_k h_{k-1} \;=\; \mathcal{L}\bigl(t P_k(t)\, P_{k-1}(t)\bigr) \;=\; \mathcal{L}\bigl(P_k(t)\, t P_{k-1}(t)\bigr) \;=\; \mathcal{L}(P_k(t)^2) \;=\; h_k,
+\]
+whence $\beta_k = h_k h_{k-1}^{-1} \in \FF_P^\times$.
+
+Now set $\sigma_{k,\ell} := \mathcal{L}(P_k(t)\, t^\ell)$ for $0 \le k \le m - 1$ and $k \le \ell \le 2m - 1 - k$.  Then $\sigma_{0,\ell} = a_\ell$ and $\sigma_{k,k} = \mathcal{L}(P_k(t)\, t^k) = h_k$.  Multiplying~\eqref{eq:three-term} (with index $k-1$) by $t^\ell$ and applying $\mathcal{L}$ produces~\eqref{eq:cheb-rec} immediately.  Writing $P_k(t) = t^k - s_k t^{k-1} + O(t^{k-2})$ with $s_0 = 0$, comparing coefficients of $t^k$ in~\eqref{eq:three-term} gives $s_{k+1} = s_k + \alpha_k$.  Since $t^{k+1} - P_{k+1}(t) - s_{k+1} P_k(t)$ has degree at most $k - 1$, it is $\mathcal{L}$-orthogonal to $P_k(t)$, so
+\[
+\sigma_{k,k+1} \;=\; \mathcal{L}(P_k(t)\, t^{k+1}) \;=\; s_{k+1} \mathcal{L}(P_k(t)^2) \;=\; s_{k+1} h_k.
+\]
+Thus $r_k := \sigma_{k,k+1} h_k^{-1} = s_{k+1}$ for $0 \le k \le m - 1$, yielding $r_0 = s_1 = \alpha_0 = a_1$ and $\alpha_k = s_{k+1} - s_k = r_k - r_{k-1}$ for $1 \le k \le m - 1$, which establishes~\eqref{eq:cheb-beta}--\eqref{eq:cheb-alpha}.
+
+To connect~\eqref{eq:three-term} to the J-fraction~\eqref{eq:jfrac}, define the formal Stieltjes series $R_k(x) := \mathcal{L}\bigl(P_k(t)/(1 - xt)\bigr) = \sum_{\ell \ge k} \sigma_{k,\ell} x^\ell \in \FF_P[[x]]$ for $0 \le k \le m$, so $R_0(x) = F(x)$ and $R_k(x) = h_k x^k + O(x^{k+1})$ for $k < m$, while $R_m(x) = O(x^m)$.  Using $\frac{xt}{1-xt} = \frac{1}{1-xt} - 1$, applying $\mathcal{L}\bigl(\frac{x}{1-xt} \cdot (\cdot)\bigr)$ to~\eqref{eq:three-term}, and recalling $\mathcal{L}(P_0) = 1$ while $\mathcal{L}(P_k) = 0$ for $k \ge 1$ yields
+\begin{align*}
+(1 - \alpha_0 x) R_0(x) - x R_1(x) &= 1, \\
+(1 - \alpha_k x) R_k(x) - x R_{k+1}(x) &= \beta_k x R_{k-1}(x) \qquad (1 \le k \le m - 1).
+\end{align*}
+Setting $T_0(x) := R_0(x) = F(x)$ and $T_k(x) := R_k(x) / (\beta_k x R_{k-1}(x)) \in 1 + x\FF_P[[x]]$ for $1 \le k \le m - 1$, and dividing the $k$-th relation by $\beta_k x R_{k-1}(x)$, we obtain
+\[
+T_k(x) \;=\; \frac{1}{1 - \alpha_k x - \beta_{k+1} x^2 T_{k+1}(x)} \qquad (0 \le k \le m - 2),
+\]
+together with $T_{m-1}(x) = (1 - \alpha_{m-1} x - x R_m(x)/R_{m-1}(x))^{-1} \equiv (1 - \alpha_{m-1} x)^{-1} \pmod{x^2}$ since $x R_m(x)/R_{m-1}(x) = O(x^2)$.  Backward induction on $k = m-1, m-2, \dots, 0$ shows that each substitution multiplies the $O(x^2)$ error by $x^2$, so the depth-$m$ convergent~\eqref{eq:jfrac} agrees with $T_0(x) = F(x)$ modulo $x^{2m}$.
+
+Conversely, if $F(x)$ satisfies~\eqref{eq:jfrac} with all $\beta_1, \dots, \beta_{m-1} \in \FF_P^\times$, the recursion~\eqref{eq:three-term} defines monic polynomials $P_0, \dots, P_m$ associated to the depth-$m$ tridiagonal Jacobi matrix $J$ (whose resolvent moments $e_0^\top J^n e_0$ agree with $a_n$ for $0 \le n \le 2m-1$); formal orthogonality through degree $m-1$ yields diagonal norms $h_k = \beta_1 \cdots \beta_k \neq 0$, and unitriangular change of basis from the monomial basis preserves the Hankel determinants, forcing $\Delta_k = \prod_{j=0}^k h_j \neq 0$ for $0 \le k \le m - 1$.  Uniqueness of $(\alpha_k, \beta_k)$ follows from the uniqueness of $(P_k)$ modulo the invertible Hankel matrices $H_{k-1}$.  Finally, for each $k \in \{1, \dots, m - 1\}$, the index $\ell$ in~\eqref{eq:cheb-rec} takes $(2m - 1 - k) - k + 1 = 2(m - k)$ values, so the total inner-loop count is $\sum_{k=1}^{m-1} 2(m - k) = m(m - 1)$ with one inversion $h_k^{-1}$ per outer step (reusing $h_{k-1}^{-1}$ from the previous step).
+\end{proof}
+
+\subsection{Exact Invariance under Affine, INVERT, and Scaling Transforms}
+
+The power of the J-fraction representation for sequence discovery lies in how cleanly standard OEIS generating-function transformations~\cite{BernsteinSloane1995} act on $(\alpha_k, \beta_k)$.  We consider the three-parameter family $\mathcal{T}_{s,c,\lambda}$ acting on normalized series $F(x) = \sum_{n \ge 0} a_n x^n$ ($a_0 = 1$) by composing:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{$x$-scaling} by $s \in \FF_P^\times$: $F_1(x) = F(sx) = \sum_{n \ge 0} s^n a_n x^n$;
+\item \emph{$c$-binomial transform} ($c \in \FF_P$): $F_2(x) = \frac{1}{1 - cx} F_1\!\left(\frac{x}{1 - cx}\right) = \sum_{n \ge 0} \bigl(\sum_{k=0}^n \binom{n}{k} c^{n-k} s^k a_k\bigr) x^n$;
+\item \emph{$\lambda$-INVERT transform} ($\lambda \in \FF_P$): $F_3(x) = \frac{F_2(x)}{1 - \lambda x F_2(x)}$.
+\end{enumerate}
+In closed form, the composite transform is the fractional-linear composition
+\begin{equation}
+\label{eq:composite-scl}
+(\mathcal{T}_{s,c,\lambda} F)(x) \;=\; \frac{F\!\left(\frac{sx}{1 - cx}\right)}{1 - cx - \lambda x \, F\!\left(\frac{sx}{1 - cx}\right)}.
+\end{equation}
+Note that setting $(s, c, \lambda) = (1, \pm 1, 0)$ recovers the ordinary binomial and inverse binomial transforms, $s = -1$ incorporates alternating sign flips, and $(s, c, \lambda) = (1, 0, \pm 1)$ captures the classical Sloane INVERT and inverse INVERT transforms (shifted by one leading term via $1 + x \cdot \frac{F(x)}{1 - x F(x)} = \frac{1}{1 - x F(x)}$).
+
+\begin{theorem}[J-fraction action and complete affine/scale invariants]
+\label{thm:jcf-invariance}
+Let $F(x) \in \FF_P[[x]]$ ($a_0 = 1$) admit a non-degenerate J-fraction of depth $m \ge 3$ with parameters $(\alpha_0, \dots, \alpha_{m-1};\, \beta_1, \dots, \beta_{m-1})$.  For any $s \in \FF_P^\times$ and $c, \lambda \in \FF_P$, the transformed series $G = \mathcal{T}_{s,c,\lambda} F$ also admits a non-degenerate J-fraction of depth $m$, with parameters
+\begin{equation}
+\label{eq:jcf-action}
+\alpha'_0 \;=\; s\alpha_0 + c + \lambda, \qquad
+\alpha'_k \;=\; s\alpha_k + c \;\; (1 \le k \le m - 1), \qquad
+\beta'_k \;=\; s^2 \beta_k \;\; (1 \le k \le m - 1).
+\end{equation}
+Consequently:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The \emph{primary invariant key}
+\begin{equation}
+\label{eq:primary-key}
+\mathcal{K}_{\mathrm{prim}}(F) \;:=\; \bigl(\alpha_2 - \alpha_1,\; \alpha_3 - \alpha_2,\; \dots,\; \alpha_{m-1} - \alpha_{m-2};\; \beta_1, \beta_2, \dots, \beta_{m-1}\bigr) \in \FF_P^{2m-3}
+\end{equation}
+is invariant under leading-zero stripping, overall scalar multiplication, and every transform $\mathcal{T}_{1,c,\lambda}$.  Moreover, $\mathcal{K}_{\mathrm{prim}}$ is a complete invariant on depth-$m$ prefixes: two normalized series $F_1, F_2$ satisfy $\mathcal{K}_{\mathrm{prim}}(F_1) = \mathcal{K}_{\mathrm{prim}}(F_2)$ if and only if $F_2 \equiv \mathcal{T}_{1,c,\lambda} F_1 \pmod{x^{2m}}$ for the unique parameters
+\begin{equation}
+\label{eq:cl-recovery}
+c \;=\; \alpha_1^{(2)} - \alpha_1^{(1)}, \qquad \lambda \;=\; \alpha_0^{(2)} - \alpha_0^{(1)} - c.
+\end{equation}
+
+\item Set $\delta_k := \alpha_k - \alpha_1$ and $\tilde{\beta}_k := \beta_k \beta_1^{-1}$ for $2 \le k \le m - 1$.  Define the \emph{scale-normalized key} $\mathcal{K}_{\mathrm{scale}}(F)$ by
+\begin{equation}
+\label{eq:scale-key}
+\mathcal{K}_{\mathrm{scale}}(F) \;:=\;
+\begin{cases}
+\bigl(0;\; \tilde{\beta}_2, \dots, \tilde{\beta}_{m-1}\bigr) & \text{if } \delta_2 = \cdots = \delta_{m-1} = 0, \\[4pt]
+\bigl(1,\; r,\; \delta_r^2 \beta_1^{-1},\; (\delta_j \delta_r^{-1})_{j=r+1}^{m-1},\; (\tilde{\beta}_k)_{k=2}^{m-1}\bigr) & \text{otherwise,}
+\end{cases}
+\end{equation}
+where $r := \min\{k \in \{2, \dots, m - 1\} : \delta_k \neq 0\}$.  Then $\mathcal{K}_{\mathrm{scale}}(F)$ is invariant under leading-zero stripping, overall scalar multiplication, and every transform $\mathcal{T}_{s,c,\lambda}$ with $s \in \FF_P^\times$ and $c, \lambda \in \FF_P$.  Conversely, if $\mathcal{K}_{\mathrm{scale}}(F_1) = \mathcal{K}_{\mathrm{scale}}(F_2)$ for normalized non-degenerate depth-$m$ prefixes over $\FF_P$, then: in the generic branch ($\delta \not\equiv 0$), $F_2 \equiv \mathcal{T}_{s,c,\lambda} F_1 \pmod{x^{2m}}$ holds over $\FF_P$ for the unique parameters $s = \delta_r^{(2)}/\delta_r^{(1)} \in \FF_P^\times$, $c = \alpha_1^{(2)} - s\alpha_1^{(1)}$, and $\lambda = \alpha_0^{(2)} - s\alpha_0^{(1)} - c$; in the constant-tail branch ($\delta \equiv 0$), the congruence holds over the algebraic closure $\overline{\FF}_P$ for either square root $s \in \overline{\FF}_P^\times$ of $\beta_1^{(2)}/\beta_1^{(1)}$ (with $c, \lambda$ given by the same formulas in $\FF_P(s)$, which lies in $\FF_P$ precisely when $\beta_1^{(2)}/\beta_1^{(1)}$ is a quadratic residue modulo~$P$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write the tails of~\eqref{eq:jfrac} as $T_k(x) = \bigl(1 - \alpha_k x - \beta_{k+1} x^2 T_{k+1}(x)\bigr)^{-1}$ for $0 \le k \le m - 1$ (with $\beta_m = 0$ modulo $x^{2m}$).  We trace each elementary map in $\mathcal{T}_{s,c,\lambda}$ directly on the continued fraction:
+\begin{enumerate}[label=(\roman*)]
+\item Replacing $x$ by $sx$ substitutes $\alpha_k x \mapsto (s\alpha_k)x$ and $\beta_k x^2 \mapsto (s^2 \beta_k) x^2$ at every level, preserving non-degeneracy since $s^2 \beta_k \neq 0$.
+\item Given $F_1$ with tails $T_k^{(1)}$ and parameters $(\alpha_k^{(1)}, \beta_k^{(1)})$, define $\widetilde{T}_k(x) := \frac{1}{1-cx} T_k^{(1)}\!\bigl(\frac{x}{1-cx}\bigr)$ for $0 \le k \le m - 1$.  Multiplying the defining identity of $T_k^{(1)}\!\bigl(\frac{x}{1-cx}\bigr)$ by $\frac{1}{1-cx}$ yields
+\[
+\widetilde{T}_k(x)
+\;=\; \frac{1}{(1 - cx) - \alpha_k^{(1)} x - \beta_{k+1}^{(1)} x^2 \cdot \frac{1}{1-cx} T_{k+1}^{(1)}\!\bigl(\frac{x}{1-cx}\bigr)}
+\;=\; \frac{1}{1 - (\alpha_k^{(1)} + c) x - \beta_{k+1}^{(1)} x^2 \widetilde{T}_{k+1}(x)}.
+\]
+Since $\widetilde{T}_0(x) = F_2(x)$, every $\alpha_k^{(1)}$ shifts by $+c$ while every $\beta_k^{(1)}$ is unchanged.
+\item Finally, applying the $\lambda$-INVERT map to $F_2(x) = \bigl(1 - \alpha_0^{(2)} x - \beta_1^{(2)} x^2 \widetilde{T}_1(x)\bigr)^{-1}$ yields
+\[
+F_3(x) \;=\; \frac{1}{F_2(x)^{-1} - \lambda x} \;=\; \frac{1}{1 - (\alpha_0^{(2)} + \lambda) x - \beta_1^{(2)} x^2 \widetilde{T}_1(x)},
+\]
+which shifts $\alpha_0^{(2)}$ by $+\lambda$ and leaves all $\alpha_k^{(2)}$ ($k \ge 1$) and $\beta_k^{(2)}$ ($k \ge 1$) untouched.
+\end{enumerate}
+Composing (i)--(iii) establishes~\eqref{eq:jcf-action}.
+
+For~(a), equation~\eqref{eq:jcf-action} with $s = 1$ gives $\alpha'_k - \alpha'_{k-1} = (\alpha_k + c) - (\alpha_{k-1} + c) = \alpha_k - \alpha_{k-1}$ for all $2 \le k \le m - 1$ and $\beta'_k = \beta_k$ for all $1 \le k \le m - 1$, proving invariance of $\mathcal{K}_{\mathrm{prim}}$.  Conversely, if $\mathcal{K}_{\mathrm{prim}}(F_1) = \mathcal{K}_{\mathrm{prim}}(F_2)$, defining $(c, \lambda)$ by~\eqref{eq:cl-recovery} gives $\alpha_k^{(2)} = \alpha_k^{(1)} + c$ for $k = 1$ by definition and for $2 \le k \le m - 1$ by telescoping $\alpha_k - \alpha_1 = \sum_{j=2}^k (\alpha_j - \alpha_{j-1})$, together with $\alpha_0^{(2)} = \alpha_0^{(1)} + c + \lambda$ and $\beta_k^{(2)} = \beta_k^{(1)}$.  By Proposition~\ref{prop:chebyshev}, $\mathcal{T}_{1,c,\lambda} F_1$ and $F_2$ share the same depth-$m$ J-fraction and therefore agree modulo $x^{2m}$.
+
+For~(b), under~\eqref{eq:jcf-action} we have $\delta'_k = \alpha'_k - \alpha'_1 = s\delta_k$ and $\beta'_k = s^2 \beta_k$.  Since $s \neq 0$, the vanishing condition $\delta \equiv 0$ and the minimal nonzero index $r$ are invariant, as are the homogeneous ratios $\tilde{\beta}_k = \beta'_k/\beta'_1$, $\delta'_j/\delta'_r = \delta_j/\delta_r$, and $(\delta'_r)^2/\beta'_1 = (s^2 \delta_r^2)/(s^2 \beta_1) = \delta_r^2/\beta_1$.  Conversely, if $\mathcal{K}_{\mathrm{scale}}(F_1) = \mathcal{K}_{\mathrm{scale}}(F_2)$ in the second branch, setting $s := \delta_r^{(2)}/\delta_r^{(1)} \in \FF_P^\times$ forces $s^2 = (\delta_r^{(2)})^2/(\delta_r^{(1)})^2 = \beta_1^{(2)}/\beta_1^{(1)}$, hence $\beta_k^{(2)} = s^2 \beta_k^{(1)}$ and $\delta_k^{(2)} = s\delta_k^{(1)}$ for all $k$; choosing $c = \alpha_1^{(2)} - s\alpha_1^{(1)}$ and $\lambda = \alpha_0^{(2)} - s\alpha_0^{(1)} - c$ gives $F_2 \equiv \mathcal{T}_{s,c,\lambda} F_1 \pmod{x^{2m}}$.  In the first branch ($\delta \equiv 0$), any square root $s \in \overline{\FF}_P^\times$ of $\beta_1^{(2)}/\beta_1^{(1)}$ yields the same conclusion.
+\end{proof}
+
+Notice that $\mathcal{K}_{\mathrm{prim}}(F)$ leaves out $\alpha_0$ and $\alpha_1$ while retaining $2m - 3 = 13$ independent field coordinates ($6$ consecutive differences $\alpha_k - \alpha_{k-1}$ and $7$ coefficients $\beta_k$), and $\mathcal{K}_{\mathrm{scale}}(F)$ retains $2m - 4 = 12$ independent coordinates in the generic branch (with lower dimension on vanishing strata).  Two precision boundaries deserve explicit emphasis.  First, Theorem~\ref{thm:jcf-invariance} is a finite-field prefix statement modulo $x^{2m}$ over $\FF_P$: in the constant-tail branch ($\delta \equiv 0$), because $P = 2^{61} - 1 \equiv 3 \pmod{4}$, $-1$ is a quadratic non-residue in $\FF_P$ (and in $\QQ$), so two constant-tail J-fractions with $\alpha \equiv 0$, $\beta_k^{(1)} = 1$, and $\beta_k^{(2)} = -1$ share the same $\mathcal{K}_{\mathrm{scale}}$ yet have no connecting $s \in \FF_P$ or $\QQ$.  Second, reducing rational generating functions modulo~$P$ can conflate distinct rationals differing by a multiple of $P$, or lose a true rational equivalence if a parameter denominator or leading scale vanishes modulo~$P$; lifting modular parameters back to $\QQ$ is therefore treated separately via bounded rational reconstruction ($2B^2 < P$) and exact verification in Section~\ref{sec:verification}.  Computationally, at fixed depth $m = 8$, expected hash-table insertion scales linearly as $O(N)$ across the $N = 402{,}424$ catalog entries (the $68.40\text{ s}$ scan phase below); subsequent candidate enumeration across collision buckets $B$ costs $\sum_B \binom{|B|}{2}$, and exact verification depends on sequence lengths and integer heights.
+
+\subsection{Early Termination and Automatic Filtering of Linear Recurrences}
+
+A notable side effect of requiring full depth $m = 8$ ($\beta_1, \dots, \beta_7 \neq 0$) is that it automatically filters out low-order rational generating functions and degenerate prefixes.
+
+\begin{proposition}[Hankel termination of rational series]
+\label{prop:rational-term}
+Suppose $F(x) = P(x)/Q(x) \in \FF_P[[x]]$ is a rational generating function in lowest terms with $Q(0) = 1$, and define its Hankel-rank bound $D := \max(\deg P + 1,\, \deg Q)$ for the sequence starting at $a_0$ (note that in dynamical systems terminology, the McMillan degree of $P/Q$ can be smaller when $\deg P = \deg Q$, e.g., a constant transfer function has dynamical degree~$0$ but Hankel rank $D = 1$).  If $D < m$, then Chebyshev's algorithm terminates early with $h_k = 0$ (equivalently $\beta_k = 0$) at some step $k \le D < m$.
+\end{proposition}
+
+\begin{proof}
+Write $Q(x) = 1 + q_1 x + \cdots + q_d x^d$ with $d \le D$.  Because $\deg P \le D - 1$, comparing coefficients of $x^n$ in $Q(x) F(x) = P(x)$ gives $a_n + q_1 a_{n-1} + \cdots + q_d a_{n-d} = 0$ for every $n \ge D$.  Consequently, in the $(D+1)\times(D+1)$ Hankel matrix $H_D = (a_{i+j})_{0 \le i,j \le D}$, the last row $(a_{D+j})_{j=0}^D$ is a linear combination of the preceding $d \le D$ rows, so $\Delta_D = \det H_D = 0$.  By Proposition~\ref{prop:chebyshev}, either some earlier $\Delta_k = 0$ ($k < D$) or $h_D = \Delta_D/\Delta_{D-1} = 0$, forcing termination at or before step $D$.
+\end{proof}
+
+For $m = 8$, Proposition~\ref{prop:rational-term} guarantees that every homogeneous linear recurrence of order $d \le 7$ holding from index $n \ge d$ onward (and every polynomial of degree at most $6$) is rejected automatically, along with aerated sequences whose even/odd parity causes a leading principal Hankel minor to vanish (for instance, $a_1 = a_2 = 0$ gives $\Delta_1 = 0$).  Because elementary linear recurrences generate dense, mathematically routine collisions under affine shifts, rejecting them focuses the J-fraction index sharply on algebraic, holonomic, modular, and hypergeometric generating functions.  Sequences with low-order rational generating functions are not permanently lost, however: they remain fully eligible in our non-affine pipeline (Section~\ref{sec:nonaffine}), which does not require non-vanishing Hankel determinants.
+
+\subsection{Pre-Scan Unit-Test Benchmarks}
+
+Before scanning the OEIS catalog, our implementation (\texttt{oeis\_jacobi\_scan.py}) executes eight exact algebraic unit tests over $\FF_P$ ($P = 2^{61} - 1$, $m = 8$), all of which pass:
+\begin{enumerate}[label=\arabic*.]
+\item \emph{Catalan numbers} (\oeis{A000108}): yields $\alpha = (1,2,2,2,2,2,2,2)$ and $\beta = (1,1,1,1,1,1,1)$, with exact $16$-term round-trip reconstruction from~\eqref{eq:jfrac}.
+\item \emph{Bell numbers} (\oeis{A000110}): yields $\alpha_k = k + 1$ ($0 \le k \le 7$) and $\beta_k = k$ ($1 \le k \le 7$), matching Flajolet's classical J-fraction~\cite{Flajolet1980}, with exact round-trip reconstruction.
+\item \emph{Factorials} (\oeis{A000142}): yields $\alpha_k = 2k + 1$ and $\beta_k = k^2$.
+\item \emph{$c$-binomial shifts}: transforming Bell numbers with $c \in \{3, -5, 17\}$ shifts every $\alpha_k$ by $+c \bmod P$ and leaves every $\beta_k$ unchanged.
+\item \emph{$\lambda$-INVERT shifts}: transforming Bell numbers with $\lambda \in \{1, -4, 13\}$ shifts only $\alpha_0$ by $+\lambda \bmod P$ and leaves $\alpha_1, \dots, \alpha_7$ and $\beta_1, \dots, \beta_7$ invariant.
+\item \emph{Combined transform and parameter recovery}: applying $c = -7$ followed by $\lambda = 11$ to factorials preserves $\mathcal{K}_{\mathrm{prim}}$ identically and recovers $(c, \lambda) = (-7, 11) \bmod P$ via~\eqref{eq:cl-recovery}.
+\item \emph{Early-terminating linear recurrences}: both Fibonacci (\oeis{A000045}, $D = 2$) and the degree-$5$ recurrence $a_n = a_{n-1} + 2a_{n-2} - a_{n-3} + a_{n-4} + 3a_{n-5}$ ($D = 5$) terminate with $\beta_k = 0$ and return \texttt{None}.
+\item \emph{Random round-trip verification}: a deterministic pseudorandom $16$-term sequence with entries in $\{1, \dots, 999\}$ reconstructs identically through bottom-up continued-fraction expansion.
+\end{enumerate}
+
+\subsection{Full-Catalog Scan Statistics}
+
+On December~6, 2026, we downloaded the complete OEIS sequence catalog \texttt{stripped.gz} ($33{,}972{,}843$ bytes; $402{,}424$ sequences) and title catalog \texttt{names.gz} ($7{,}860{,}759$ bytes; $403{,}014$ entries)~\cite{OEIS}.  Scanning all $402{,}424$ sequences in pure Python took $68.40$ seconds ($\approx 5{,}883$ sequences/s), including simultaneous computation of auxiliary EGF-logarithm and inverse-Euler pre-transformed J-fractions.  Table~\ref{tab:jcf-scan} summarizes the exact accounting.
+
+\begin{table}[t]
+\centering
+\caption{Full-catalog Jacobi continued fraction scan of the OEIS (\texttt{stripped.gz}, $m = 8$, $P = 2^{61} - 1$, pure-Python wall-clock runtime $68.40\text{ s}$).}
+\label{tab:jcf-scan}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric / Stage & Count & Share \\
+\midrule
+Total sequences in \texttt{stripped.gz} & $402{,}424$ & $100.00\%$ \\
+\quad Fewer than $16$ raw terms & $56{,}960$ & $14.15\%$ \\
+\quad Fewer than $16$ terms after stripping leading zeros & $1{,}399$ & $0.35\%$ \\
+\quad Leading nonzero term divisible by $P = 2^{61} - 1$ & $0$ & $0.00\%$ \\
+Eligible sequences ($\ge 16$ nonzero-stripped terms) & $344{,}065$ & $85.50\%$ \\
+\quad Early termination ($\beta_k \equiv 0 \pmod{P}$ for some $k < 8$) & $114{,}200$ & $28.38\%$ \\
+\quad Survived full J-fraction depth $m = 8$ & $229{,}865$ & $57.12\%$ \\
+\midrule
+Unique primary invariant keys $\mathcal{K}_{\mathrm{prim}}$ & $220{,}807$ & --- \\
+Unique scale-normalized keys $\mathcal{K}_{\mathrm{scale}}$ & $219{,}684$ & --- \\
+Total primary collision groups (size $\ge 2$) & $5{,}939$ & ($14{,}997$ seqs) \\
+\quad Groups with identical normalized $16$-term prefixes only & $4{,}850$ & ($11{,}684$ seqs) \\
+\quad Non-trivial transformed groups ($\ge 2$ distinct prefixes) & $1{,}089$ & ($3{,}313$ seqs) \\
+\qquad Size $2$ / Size $3\text{--}5$ / Size $6\text{--}20$ / Size $> 20$ & $754$ / $255$ / $73$ / $7$ & --- \\
+Additional multi-primary-key scale groups (size $\le 40$) & $835$ & --- \\
+\midrule
+Auxiliary EGF-log J-fraction survivors ($m = 8$) & $289{,}010$ & ($84$ cross-hits) \\
+Auxiliary inverse-Euler J-fraction survivors ($m = 8$) & $260{,}972$ & ($171$ cross-hits) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Of the $229{,}865$ depth-$8$ survivors, exactly $14{,}997$ sequences participate in $5{,}939$ primary buckets of size at least $2$ (contributing $9{,}058 = 229{,}865 - 220{,}807$ excess bucket insertions beyond the first member of each bucket).  Removing $4{,}850$ groups whose members share identical normalized $16$-term prefixes leaves $1{,}089$ genuinely transformed equivalence classes covering $3{,}313$ sequences, led by the $36$-sequence Catalan--Motzkin--Fine family (for which $\delta_k = 0$ and $\beta_k = 1$).  As detailed in Section~\ref{sec:verification}, exact arbitrary-precision verification over \texttt{stripped.gz} (capped at $120$ common terms in the bulk Stage~I pass) of all $2{,}075$ zero-title-overlap primary pairs retains $1{,}955$ pairs ($582$ with two non-formula descriptive titles), alongside $199$ of $216$ descriptive scale-invariant pairs from the $835$ additional scale groups.  The auxiliary EGF-log and inverse-Euler probes inside this initial pass (yielding $84$ and $171$ descriptive cross-hits, respectively) motivated the dedicated, vectorized non-affine discovery engine presented next.

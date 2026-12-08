@@ -1,0 +1,138 @@
+\documentclass[11pt]{amsart}
+
+\ifdefined\XeTeXrevision\else
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\emergencystretch=2em
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  pdfauthor={Gajesh Naik},
+  pdftitle={An Algebraic Rosetta Stone for the OEIS: Canonical Orbit-Invariant Hashing, Machine-Verified Cross-Domain Bridges, and Finite-Prefix Impostors}
+]{hyperref}
+
+% Avoid hyperref PDF-bookmark warnings on math macros and OEIS links
+\pdfstringdefDisableCommands{%
+  \def\FF{F}%
+  \def\ZZ{Z}%
+  \def\QQ{Q}%
+  \def\CC{C}%
+  \def\NN{N}%
+  \def\USp{USp}%
+  \def\tr{tr}%
+  \def\leftrightarrow{<->}%
+  \def\Gamma{Gamma}%
+  \def\mathrm#1{#1}%
+  \def\mathcal#1{#1}%
+  \def\operatorname#1{#1}%
+  \def\text#1{#1}%
+  \def\times{x}%
+  \def\ge{>=}%
+  \def\le{<=}%
+}
+
+% Custom mathematical and bibliographic macros
+\newcommand{\oeis}[1]{\texorpdfstring{\href{https://oeis.org/#1}{\texttt{#1}}}{#1}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\USp}{USp}
+
+% Theorem environments (AMS numbering within sections)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+% ----------------------------------------------------------------------
+% Title, Author, Classification, and Abstract
+% ----------------------------------------------------------------------
+
+\title[An Algebraic Rosetta Stone for the OEIS]{An Algebraic Rosetta Stone for the OEIS:\\
+Canonical Orbit-Invariant Hashing, Machine-Verified Cross-Domain Bridges,\\
+and Finite-Prefix Impostors}
+
+\author{Gajesh Naik}
+\address{Eigen Labs}
+\email{gajesh@eigenlabs.org}
+
+\date{December 2026}
+
+\subjclass[2020]{Primary 11Y55; Secondary 05A15, 05A19, 11A55, 68W30}
+
+\keywords{On-Line Encyclopedia of Integer Sequences (OEIS), integer sequences,
+Jacobi continued fractions, transform-invariant hashing, Lagrange inversion,
+generating functions, symbolic proof verification, Lean 4 formalization, finite-prefix impostors}
+
+\begin{document}
+
+\begin{abstract}
+Two branches of mathematics often encounter the same underlying generating function disguised by a standard combinatorial transformation---such as a $c$-binomial shift, a $\lambda$-INVERT map, an argument rescaling $x \mapsto sx$, a series reversion, a logarithmic derivative, a convolution power, or a bosonic Euler transform---creating a ``dialect barrier'' invisible to exact prefix search and single-query sequence tools.
+To break the $O(N^2)$ comparison barrier across the entire $402{,}424$-sequence On-Line Encyclopedia of Integer Sequences (OEIS), we develop and execute a two-track canonical orbit-invariant hashing and formal verification pipeline whose hashing phase runs in expected $O(N)$ total time for $N$ records at fixed depth.
+In \emph{Track~A}, Chebyshev's $O(m^2)$ mixed-moments algorithm modulo $P = 2^{61}-1$ indexes $229{,}865$ depth-$8$ Jacobi continued fraction survivors in $68.40\text{ s}$ via invariants $\mathcal{K}_{\mathrm{prim}}$ and $\mathcal{K}_{\mathrm{scale}}$ that are complete on normalized non-degenerate depth-$8$ prefixes modulo $x^{16}$ over $\FF_P$ (with generic scale recovery in $\FF_P^\times$ and constant-tail scale recovery up to a square root in $\overline{\FF}_P$, paired separately with bounded rational reconstruction $2B^2 < P$).
+In \emph{Track~B}, a provably signed-$64$-bit overflow-free vectorized NumPy engine modulo $P = 7 \cdot 2^{26} + 1$ scans all $344{,}065$ eligible sequences across five orthogonal non-affine transform families (seven sub-families) in $30.13\text{ s}$ of local compute (capped at $40/60$ terms of \texttt{stripped.gz}), yielding $842$ directed family-verified descriptive hits of which $840$ ($99.76\%$) are missed by Track~A's operational depth-$8$ J-fraction scale-key test.
+
+Across four rate-limited, disk-cached live OEIS JSON audits totaling $101$ high-distance pairs ($204$ unique entries cached), $81/101$ ($80.2\%$) carry no direct OEIS cross-reference ($56$ completely unlinked in scanned outgoing fields).
+Because finite-prefix matching never constitutes proof, our portable Python verification suite checks $51$ curated cross-domain bridge records via symbolic generating-function or recurrence identities (where applicable), exact prefix verification, and cited external theorems---independently rediscovering prior links unreflected in OEIS cross-references (such as Bostan--Tirrell--Westbury--Zhang's $G_2$ and quarter-plane--Baxter binomial relations) while establishing new bridges linking $\USp(6)$ and $\USp(4)$ random-matrix moments to pattern-avoiding involutions and $3$D lattice walks, $\Gamma_0(2)$ modular Hauptmoduln to Ramanujan signature-$4$ Picard--Fuchs equations, QED $1$PI Feynman diagrams to Riccati double-factorial transforms, and six-step quarter-plane excursions to Baxter Hopf algebra generators.
+These bridges settle six dated OEIS conjecture targets---Peter Bala's 2025 operator conjecture on \oeis{A007549}, Bala's 2012 Dobi\'nski conjecture on \oeis{A207864}, Benjamin Phillabaum's 2011 Bessel conjecture on \oeis{A005558}, R.~J.~Mathar's 2016 and 2025 recurrence conjectures on \oeis{A151483} and \oeis{A302188}, and Wolfdieter Lang's 2013 numerator conjecture on \oeis{A130187}---and establish a closed all-$n$ Schr\"oder/Lambert-$W$ exponential generating function and reversion theorem linking John~P.~Hayes's 1976 fanout-free Boolean-function sequence \oeis{A005756} to leaf parity in labeled trees \oeis{A090347}.
+To elevate the core arguments beyond computer algebra, a companion Lean~4 formalization (\texttt{v4.28.0}/Mathlib) kernel-checks $135$ public theorems formalizing core negative-control, invariance, conjecture-step, and algebraic bridge results across four modules with zero \texttt{sorry} and zero custom axioms.
+Finally, mandatory negative controls filter $7{,}093$ modular collisions across distinct rejection categories ($120$ primary Track~A mismatches on exact checking, $17$ Track~A scale parameter-recovery/mismatch exclusions, and $6{,}956$ Track~B directed mismatches on exact checking) and expose two deep negative controls matching $100\%$ of all common published OEIS terms: a finite-domain control terminating at $n = 31$ (\oeis{A004729}~$\leftrightarrow$~\oeis{A117998}, the $32$ divisors of $2^{32}-1$) and an infinite-domain $54$-term numerical impostor breaking at $k = 54$ ($3^{12}\cdot 2 < 2^{12}\cdot 263$), quantifying why automated mathematical discovery must pair fast orbit hashing with formal all-$n$ proof.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_methods_jcf}
+\input{sections/03_methods_nonaffine}
+\input{sections/04_verification_impostors}
+\input{sections/05_proved_theorems}
+\input{sections/06_conjectures_and_hayes}
+\input{sections/07_cross_domain_atlas}
+\input{sections/07b_lean_formalization}
+\input{sections/08_discussion}
+
+% ----------------------------------------------------------------------
+% Data Availability, Reproducibility, and Acknowledgments
+% ----------------------------------------------------------------------
+
+\section*{Data Availability, Reproducibility, and Acknowledgments}
+
+It is important to distinguish the two reproducibility tiers of this study. First, \emph{every proof verification, kernel-checked Lean~4 theorem, summary table, and publication figure} is reproducible offline (given the installed Python, Lean~4/Mathlib, and LaTeX dependencies) directly from the companion repository at \url{https://github.com/Gajesh2007/oeis-rosetta}, with zero network access required:
+\begin{itemize}[leftmargin=1.5em]
+\item \path{lean/OEISRosetta/}: four Lean~4 (\texttt{v4.28.0} / Mathlib \texttt{v4.28.0}) modules (\texttt{Impostors}, \texttt{TransformInvariance}, \texttt{Conjectures}, \texttt{AlgebraicBridges}) kernel-checking $135$ public theorems with zero \texttt{sorry} and zero custom axioms via \texttt{lake build}.
+\item \path{verification/verify_all_theorems.py}: checks all $51$ curated cross-domain bridge records via symbolic identities (where applicable), exact prefix verification, and cited external results, alongside all $6$ dated OEIS conjecture targets and both flagship deep negative controls ($n = 31$ finite-domain termination and $k = 54$ numerical divergence) in SymPy and exact rational arithmetic from archived JSON snapshots under \path{data/}, emitting \path{verification/verification_summary.json}.
+\item \path{verification/check_hayes_a005756.py}: independently checks all six symbolic residuals and published term counts ($18/18$ on \oeis{A005756}, $19/19$ on \oeis{A090347}, and $45/45$ entries of rows $1$--$9$ of \oeis{A225171} via an embedded historical fixture) for Theorem~\ref{thm:hayes-1976}.
+\item \path{verification/generate_figures.py}: regenerates Figures~\ref{fig:funnel}--\ref{fig:network} directly from the archived JSON provenance files under \path{data/}.
+\item \path{verification/oeis_submission_notes.md}: provides curated, verified \texttt{FORMULA} and \texttt{CROSSREFS} notes ready for human review and submission to the OEIS.
+\end{itemize}
+
+Second, the \emph{historical December~6, 2026 whole-catalog discovery scans} (\path{data/original_scripts/}) operated offline on the bulk OEIS catalog snapshots \path{stripped.gz} ($33.97\text{ MB}$) and \path{names.gz} ($7.86\text{ MB}$)~\cite{OEIS}, which are excluded from the repository due to bulk size and referenced externally via \path{data/SOURCE_LINKS.md} (because upstream OEIS snapshots evolve daily, exact bit-for-bit replay of the historical whole-catalog scan requires the December~6, 2026 snapshot files, whereas the resulting scan aggregates, selected candidate records, $204$-entry monotonic JSON audit cache \path{data/cycle4/oeis_c4_cache.json}, and downstream proofs are archived in \path{data/}).
+
+The author gratefully acknowledges the OEIS Foundation Inc., N.~J.~A.~Sloane, and the worldwide community of OEIS editors and contributors whose decades of careful curation made this investigation possible.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

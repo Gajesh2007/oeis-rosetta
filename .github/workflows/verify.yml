@@ -1,0 +1,113 @@
+name: Verify Proofs & Formalization
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-verification:
+    name: SymPy Verification & Figures
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SHA-256 repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}" \
+            fetch --depth 1 origin "${{ github.sha }}" || \
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}" \
+            fetch --depth 1 origin "${{ github.ref }}"
+          git checkout --detach FETCH_HEAD
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Hayes (1976) standalone closure verifier
+        run: python verification/check_hayes_a005756.py
+
+      - name: Run full 51-bridge & 6-conjecture symbolic verification suite
+        run: python verification/verify_all_theorems.py
+
+      - name: Regenerate publication figures
+        env:
+          MPLBACKEND: Agg
+        run: |
+          python verification/generate_figures.py
+          for f in fig1_pipeline_funnel fig2_transform_families fig3_cross_domain_network fig4_impostor_divergence; do
+            test -s "figures/${f}.pdf"
+            test -s "figures/${f}.png"
+          done
+
+  lean4-verification:
+    name: Lean 4 Kernel Build & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SHA-256 repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init --object-format=sha256
+          git remote add origin "https://github.com/${{ github.repository }}.git"
+          AUTH=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}" \
+            fetch --depth 1 origin "${{ github.sha }}" || \
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic ${AUTH}" \
+            fetch --depth 1 origin "${{ github.ref }}"
+          git checkout --detach FETCH_HEAD
+
+      - name: Install elan and Lean 4 toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache and build OEISRosetta
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build
+
+      - name: Audit forbidden constructs and standard axioms
+        working-directory: lean
+        run: |
+          if grep -rniE '\b(sorry|admit|axiom|native_decide|unsafe|implemented_by|partial)\b' OEISRosetta.lean OEISRosetta/; then
+            echo "Forbidden construct found!"
+            exit 1
+          fi
+          lake env lean --stdin << 'EOF'
+          import OEISRosetta
+          import Lean
+
+          open Lean Elab Command in
+          #eval show CommandElabM Unit from do
+            let env ← getEnv
+            let allowed : NameSet := .ofList [``propext, ``Classical.choice, ``Quot.sound]
+            let mut count := 0
+            for (name, cinfo) in env.constants.map₁ do
+              if name.getRoot == `OEISRosetta && !name.isInternal then
+                match cinfo with
+                | .thmInfo _ =>
+                  let (_, st) := (CollectAxioms.collect name).run env {}
+                  for ax in st.axioms do
+                    if !allowed.contains ax then
+                      throwError "Theorem {name} depends on non-standard axiom {ax}"
+                  count := count + 1
+                | _ => pure ()
+            if count < 135 then
+              throwError "Expected at least 135 OEISRosetta theorems, found {count}"
+            IO.println s!"Axiom audit passed: {count} OEISRosetta theorems depend exclusively on standard axioms."
+          EOF

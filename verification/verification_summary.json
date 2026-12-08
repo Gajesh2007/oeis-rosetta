@@ -1,0 +1,1615 @@
+{
+  "metadata": {
+    "script": "verification/verify_all_theorems.py",
+    "portable_data_root": "../data/",
+    "oeis_cache_entries_loaded": 204,
+    "elapsed_seconds": 24.678,
+    "all_assertions_passed": true
+  },
+  "counts": {
+    "cycle2_proved_all_n": 10,
+    "cycle3_total_resolved": 18,
+    "cycle3_proved_all_n": 17,
+    "cycle3_domain_termination_controls": 1,
+    "wave2_standout_proved_all_n": 14,
+    "wave2_numerical_impostors_verified": 1,
+    "new_transform_standout_proved_all_n": 10,
+    "total_all_n_bridge_theorems_proved": 51,
+    "open_oeis_conjectures_proved": 3,
+    "mathar_2016_recurrence_conjecture_proved": 1,
+    "bonus_oeis_conjectures_proved": 2,
+    "hayes_a005756_status": "PROVED_ALL_N_COMPLETELY_CLOSED"
+  },
+  "cycle2_proofs": [
+    {
+      "index": 1,
+      "a1": "A045743",
+      "a2": "A236339",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": 0,
+        "lam": -1
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "ALGEBRAIC_QUARTIC",
+      "theorem": "1 + Sum_{n>=2} A045743(n) x^{n-1} = 1 / (1 - Sum_{n>=1} A236339(n) x^n) for all n.",
+      "symbolic_residual": "0",
+      "verified_terms": "21/21",
+      "available_cached_terms": {
+        "a1": 21,
+        "a2": 23,
+        "common": 21
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 21,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS algebraic quartics for A045743 and A236339"
+    },
+    {
+      "index": 2,
+      "a1": "A059712",
+      "a2": "A369432",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": -1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RADICAL_GF",
+      "theorem": "A059712(n+1) = Sum_{k=0..n} C(n,k) A369432(k) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "25/25",
+      "available_cached_terms": {
+        "a1": 25,
+        "a2": 32,
+        "common": 25
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 25,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "index": 3,
+      "a1": "A022558",
+      "a2": "A194729",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": -4,
+        "c": 32,
+        "lam": -27
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RADICAL_GF",
+      "theorem": "H(z) = (1/(1-32z))*F_{A022558}(-4z/(1-32z)) satisfies H(z)/(1+27z*H(z)) = F_{A194729}(z) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "19/19",
+      "available_cached_terms": {
+        "a1": 25,
+        "a2": 19,
+        "common": 19
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 19,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "index": 4,
+      "a1": "A130783",
+      "a2": "A292029",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 2,
+        "c": 0,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RADICAL_GF",
+      "theorem": "A292029(n) = 2^(n-2) * A130783(n-1) for all n >= 2.",
+      "symbolic_residual": "0",
+      "verified_terms": "25/25",
+      "available_cached_terms": {
+        "a1": 31,
+        "a2": 25,
+        "common": 25
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 25,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "index": 5,
+      "a1": "A073157",
+      "a2": "A258973",
+      "link_status": "DIRECTLY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": 1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "ALGEBRAIC_QUADRATIC",
+      "theorem": "A258973(n) = Sum_{k=0..n} C(n,k) A073157(k) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "23/23",
+      "available_cached_terms": {
+        "a1": 23,
+        "a2": 25,
+        "common": 23
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 23,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "index": 6,
+      "a1": "A233389",
+      "a2": "A372310",
+      "link_status": "DIRECTLY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": 0,
+        "lam": 2
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RATIONAL_IN_B",
+      "theorem": "F_{A372310}(x) = F_{A233389}(x) / (1 - 2*x*F_{A233389}(x)) via A000139 G.f. B(x) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "25/25",
+      "available_cached_terms": {
+        "a1": 25,
+        "a2": 25,
+        "common": 25
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 25,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "index": 7,
+      "a1": "A039919",
+      "a2": "A280891",
+      "link_status": "DIRECTLY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": -1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RADICAL_GF",
+      "theorem": "A039919(n+2) = Sum_{k=0..n} C(n,k) A280891(k+1) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "26/26",
+      "available_cached_terms": {
+        "a1": 26,
+        "a2": 30,
+        "common": 26
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 26,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "index": 8,
+      "a1": "A059710",
+      "a2": "A108307",
+      "link_status": "DIRECTLY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": 1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "D_FINITE_ODE",
+      "theorem": "A108307(n) = Sum_{k=0..n} C(n,k) A059710(k) for all n >= 0 (G_2 tensor invariants <-> enhanced 3-noncrossing partitions).",
+      "symbolic_residual": "0",
+      "verified_terms": "25/25",
+      "available_cached_terms": {
+        "a1": 25,
+        "a2": 26,
+        "common": 25
+      },
+      "input_prefix_terms_checked": {
+        "a1": 25,
+        "a2": 26
+      },
+      "bridge_overlap_terms_checked": 25,
+      "verification_scope": "symbolic_ode_conjugation_plus_full_recurrence_check",
+      "external_theorem": "Published D-finite recurrences (Bostan-Tirrell-Westbury-Zhang 2021)"
+    },
+    {
+      "index": 9,
+      "a1": "A151366",
+      "a2": "A217216",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": 2,
+        "lam": -1
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "D_FINITE_ODE_INVERT",
+      "theorem": "2-binomial transform of A151366 equals Baxter A001181(n+1), whose (-1)-INVERT is A217216(n+1) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "24/24",
+      "available_cached_terms": {
+        "a1": 29,
+        "a2": 24,
+        "common": 24
+      },
+      "input_prefix_terms_checked": {
+        "a1": 16,
+        "a2": 24
+      },
+      "bridge_overlap_terms_checked": 24,
+      "verification_scope": "symbolic_ode_conjugation_plus_invert_check",
+      "external_theorem": "Bostan-Tirrell-Westbury-Zhang (2021) & Giraudo (2012) Baxter/Hopf recurrences"
+    },
+    {
+      "index": 10,
+      "a1": "A151363",
+      "a2": "A281784",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": 2,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "COMBINATORIAL_STEP_BIJECTION",
+      "theorem": "A281784(n+1) = Sum_{k=0..n} C(n,k) 2^(n-k) A151363(k) for all n >= 0 (step reflection (x,y)<->(y,x) + two (0,0) steps).",
+      "symbolic_residual": "0",
+      "verified_terms": "30/30",
+      "available_cached_terms": {
+        "a1": 30,
+        "a2": 39,
+        "common": 30
+      },
+      "input_prefix_terms_checked": {
+        "a1": 30,
+        "a2": 30
+      },
+      "bridge_overlap_terms_checked": 30,
+      "verification_scope": "combinatorial_bijection_plus_full_cached_check",
+      "external_theorem": "Quarter-plane walk step sets (Bouvel et al. 2017 / Bostan-Raschel-Salvy 2014)"
+    }
+  ],
+  "cycle3_resolutions": [
+    {
+      "rank": 1,
+      "a1": "A138378",
+      "a2": "A074664",
+      "link_status": "DIRECTLY_UNLINKED",
+      "transform": {
+        "s": "1",
+        "c": "-1",
+        "lam": "-1"
+      },
+      "terms_matched_stripped": "24/24",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "EGF_OGF_BRIDGE",
+      "theorem": "(-1)-binomial of A138378(n+1) = B(n+1); (-1)-INVERT of (B(z)-1)/z = (1-1/B(z))/z = OGF(A074664)/z.",
+      "symbolic_residual": "0 (EGF) & 0 (OGF)",
+      "available_cached_terms": {
+        "a1": 24,
+        "a2": 26,
+        "common": 24
+      },
+      "input_prefix_terms_checked": {
+        "a1": 10,
+        "a2": 24
+      },
+      "bridge_overlap_terms_checked": 24,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 2,
+      "a1": "A262543",
+      "a2": "A218186",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "1",
+        "c": "4",
+        "lam": "0"
+      },
+      "terms_matched_stripped": "24/24",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RADICAL_GF",
+      "theorem": "A218186(n+2) = Sum_{k=0..n} C(n,k) 4^(n-k) (A262543(k+2)/2) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 28,
+        "a2": 24,
+        "common": 24
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 24,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 3,
+      "a1": "A006026",
+      "a2": "A052706",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "1",
+        "c": "-1",
+        "lam": "0"
+      },
+      "terms_matched_stripped": "24/24",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "ALGEBRAIC_RESULTANT",
+      "theorem": "A052706(n+2) = Sum_{k=0..n} (-1)^(n-k) C(n,k) A006026(k+1) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 24,
+        "a2": 25,
+        "common": 24
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 24,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 5,
+      "a1": "A053175",
+      "a2": "A202814",
+      "link_status": "DIRECTLY_UNLINKED",
+      "transform": {
+        "s": "1/2",
+        "c": "-2",
+        "lam": "0"
+      },
+      "terms_matched_stripped": "20/20",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "EGF_BESSEL",
+      "theorem": "A202814(n) = Sum_{k=0..n} C(n,k) (-2)^(n-k) (1/2)^k A053175(k) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 20,
+        "a2": 27,
+        "common": 20
+      },
+      "input_prefix_terms_checked": {
+        "a1": 10,
+        "a2": 10
+      },
+      "bridge_overlap_terms_checked": 20,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 6,
+      "a1": "A004729",
+      "a2": "A117998",
+      "link_status": "DIRECTLY_UNLINKED",
+      "transform": {
+        "s": "2",
+        "c": "0",
+        "lam": "0"
+      },
+      "terms_matched_stripped": "23/23",
+      "verdict": "DOMAIN_TERMINATION_AT_N32",
+      "proof_method": "FINITE_DOMAIN_NEGATIVE_CONTROL",
+      "theorem": "FINITE-DOMAIN NEGATIVE CONTROL: A004729 matches 2^(-n)*A117998(n) across all 32 defined indices (n=0..31, the 32 divisors of 2^32-1) and terminates after n=31; at n=32 only A117998 is defined (A117998(32)=18446744078004518912, F_5=4294967297=641*6700417), rejecting an infinite-domain identification.",
+      "symbolic_residual": "N/A (A004729 domain ends at n=31; A117998(32)=18446744078004518912)",
+      "available_cached_terms": {
+        "a1": 32,
+        "a2": 23,
+        "common": 23
+      },
+      "input_prefix_terms_checked": {
+        "a1": 32,
+        "a2": 23
+      },
+      "bridge_overlap_terms_checked": 23,
+      "verification_scope": "exact_finite_domain_enumeration_all_32_terms",
+      "external_theorem": "Factorization of 2^32 - 1 = F_0*F_1*F_2*F_3*F_4 (also formalized in Lean 4: Impostors.lean)",
+      "domain_last_defined_index": 31,
+      "domain_length": 32,
+      "first_undefined_index": 32,
+      "f5_factorization": "641 * 6700417",
+      "a117998_at_32": 18446744078004518912
+    },
+    {
+      "rank": 8,
+      "a1": "A005149",
+      "a2": "A308836",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "1",
+        "c": "64",
+        "lam": "0"
+      },
+      "terms_matched_stripped": "16/16",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "MODULAR_PICARD_FUCHS",
+      "theorem": "A308836(n+1) = Sum_{k=0..n} C(n,k) 64^(n-k) A005149(k+1) for all n >= 0 via M_4(Gamma_0(2)) Sturm bound = 1 & Picard-Fuchs ODE.",
+      "symbolic_residual": "0 (T_R) & 0 (T_C)",
+      "available_cached_terms": {
+        "a1": 16,
+        "a2": 16,
+        "common": 16
+      },
+      "input_prefix_terms_checked": {
+        "a1": 16,
+        "a2": 16
+      },
+      "bridge_overlap_terms_checked": 16,
+      "verification_scope": "symbolic_modular_sturm_and_picard_fuchs_plus_extended_check",
+      "external_theorem": "Sturm bound = 1 for M_4(Gamma_0(2)) and Picard-Fuchs nome normalization q ~ x/64",
+      "degrees_tested": 28,
+      "q_series_coefficients_checked": 29
+    },
+    {
+      "rank": 9,
+      "a1": "A005412",
+      "a2": "A274844",
+      "link_status": "DIRECTLY_UNLINKED",
+      "transform": {
+        "s": "2",
+        "c": "0",
+        "lam": "2"
+      },
+      "terms_matched_stripped": "17/17",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RICCATI_ODE",
+      "theorem": "F_{A274844}(z) = F_{A005412}(2z) / (1 - 2z*F_{A005412}(2z)) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 20,
+        "a2": 17,
+        "common": 17
+      },
+      "input_prefix_terms_checked": {
+        "a1": 14,
+        "a2": 14
+      },
+      "bridge_overlap_terms_checked": 17,
+      "verification_scope": "symbolic_ode_conjugation_conditional_on_published_ode",
+      "external_theorem": "Cvitanovic-Lautrup-Pearson (1978) QED Riccati equation & OEIS A274844 ODE"
+    },
+    {
+      "rank": 10,
+      "a1": "A035601",
+      "a2": "A209404",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "1",
+        "c": "1",
+        "lam": "0"
+      },
+      "terms_matched_stripped": "26/26",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RATIONAL_GF",
+      "theorem": "A209404(n) = Sum_{k=0..n} C(n,k) (A035601(k+1)/2) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 26,
+        "a2": 26,
+        "common": 26
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 26,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 11,
+      "a1": "A008269",
+      "a2": "A186246",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "-2",
+        "c": "2",
+        "lam": "0"
+      },
+      "terms_matched_stripped": "16/16",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "CLOSED_FORM_BINOMIAL",
+      "theorem": "-A186246(n) = Sum_{k=0..n} C(n,k) 2^(n-k) (-2)^k A008269(k) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 17,
+        "a2": 16,
+        "common": 16
+      },
+      "input_prefix_terms_checked": {
+        "a1": 16,
+        "a2": 16
+      },
+      "bridge_overlap_terms_checked": 16,
+      "verification_scope": "symbolic_closed_form_identity_conditional_on_published_formula",
+      "external_theorem": "Published OEIS closed-form formulas for A008269 and A186246"
+    },
+    {
+      "rank": 12,
+      "a1": "A045890",
+      "a2": "A127540",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "1",
+        "c": "-1",
+        "lam": "0"
+      },
+      "terms_matched_stripped": "25/25",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RADICAL_GF",
+      "theorem": "A127540(n+1) = Sum_{k=0..n} (-1)^(n-k) C(n,k) A045890(k) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 26,
+        "a2": 25,
+        "common": 25
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 25,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 13,
+      "a1": "A038151",
+      "a2": "A088218",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "1",
+        "c": "1",
+        "lam": "-1"
+      },
+      "terms_matched_stripped": "27/27",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RADICAL_GF",
+      "theorem": "(-1)-INVERT of 1-binomial of A038151(n+1) equals A088218(n) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 27,
+        "a2": 27,
+        "common": 27
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 27,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 14,
+      "a1": "A138541",
+      "a2": "A145870",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "-1",
+        "c": "1",
+        "lam": "0"
+      },
+      "terms_matched_stripped": "25/25",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "EGF_BESSEL",
+      "theorem": "A145870(n) = Sum_{k=0..n} C(n,k) (-1)^k A138541(k) = E_{A in USp(6)}[(1 - tr(A^2))^n] for all n >= 0.",
+      "symbolic_residual": "0 (det) & 0 (even k) & 0 (odd k)",
+      "available_cached_terms": {
+        "a1": 27,
+        "a2": 25,
+        "common": 25
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 25
+      },
+      "bridge_overlap_terms_checked": 25,
+      "verification_scope": "symbolic_bessel_watson_identity_conditional_on_published_formulas",
+      "external_theorem": "Weyl integration on USp(6) & Egge (2010) involution formula for A145870"
+    },
+    {
+      "rank": 15,
+      "a1": "A026945",
+      "a2": "A218045",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "1",
+        "c": "-1",
+        "lam": "1"
+      },
+      "terms_matched_stripped": "21/21",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "ALGEBRAIC_RESULTANT",
+      "theorem": "1-INVERT of (-1)-binomial of A026945 equals A218045(n+2) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 21,
+        "a2": 21,
+        "common": 21
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 21,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 16,
+      "a1": "A194730",
+      "a2": "A220910",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "-1/3",
+        "c": "12",
+        "lam": "-32/3"
+      },
+      "terms_matched_stripped": "18/18",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RADICAL_GF",
+      "theorem": "Under (s=-1/3, c=12, lam=-32/3), A194730 maps identically to A220910 for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 18,
+        "a2": 24,
+        "common": 18
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 18,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 17,
+      "a1": "A166587",
+      "a2": "A386670",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "2",
+        "c": "6",
+        "lam": "1"
+      },
+      "terms_matched_stripped": "22/22",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RADICAL_GF",
+      "theorem": "Under (s=2, c=6, lam=1), A166587 maps identically to A386670(n+1) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 32,
+        "a2": 22,
+        "common": 22
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 22,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 18,
+      "a1": "A030980",
+      "a2": "A121545",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "1",
+        "c": "2",
+        "lam": "-1"
+      },
+      "terms_matched_stripped": "21/21",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "ALGEBRAIC_RESULTANT",
+      "theorem": "(-1)-INVERT of 2-binomial of A030980(n+1) equals A121545(n+1) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 28,
+        "a2": 21,
+        "common": 21
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 21,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 20,
+      "a1": "A069731",
+      "a2": "A151483",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "-1",
+        "c": "6",
+        "lam": "0"
+      },
+      "terms_matched_stripped": "23/23",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RADICAL_GF",
+      "theorem": "A151483(n) = Sum_{k=0..n} C(n,k) 6^(n-k) (-1)^k A069731(k+1) for all n >= 0.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 23,
+        "a2": 28,
+        "common": 23
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 23,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 24,
+      "a1": "A055303",
+      "a2": "A380082",
+      "link_status": "DIRECTLY_UNLINKED",
+      "transform": {
+        "s": "2",
+        "c": "0",
+        "lam": "0"
+      },
+      "terms_matched_stripped": "18/18",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "CLOSED_FORM_SCALE",
+      "theorem": "A380082(n) = 2^(n-1) * A055303(n) for all n >= 3.",
+      "symbolic_residual": "0",
+      "available_cached_terms": {
+        "a1": 19,
+        "a2": 18,
+        "common": 18
+      },
+      "input_prefix_terms_checked": {
+        "a1": 19,
+        "a2": 18
+      },
+      "bridge_overlap_terms_checked": 18,
+      "verification_scope": "symbolic_closed_form_identity_conditional_on_published_formula",
+      "external_theorem": "Published OEIS closed-form formulas for A055303 and A380082"
+    }
+  ],
+  "wave2_standout_proofs": [
+    {
+      "rank": 1,
+      "a1": "A005558",
+      "a2": "A145847",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": 1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "EGF_BESSEL_WATSON",
+      "theorem": "A145847(n) = Sum_{k=0..n} C(n,k) A005558(k) for all n >= 0; proves Phillabaum (2011) E.g.f. I_1(2t)(I_0(2t)+I_1(2t))/t.",
+      "symbolic_residual": "0 (even k, odd k, EGF)",
+      "verified_terms": "26/26",
+      "available_cached_terms": {
+        "a1": 28,
+        "a2": 26,
+        "common": 26
+      },
+      "input_prefix_terms_checked": {
+        "a1": 28,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 26,
+      "verification_scope": "symbolic_bessel_watson_identity_conditional_on_published_formulas",
+      "external_theorem": "Hanna reflection formula for A005558 & Egge binomial convolution for A145847"
+    },
+    {
+      "rank": 3,
+      "a1": "A302188",
+      "a2": "A138354",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": -1,
+        "c": 3,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "USp4_HAAR_BESSEL",
+      "theorem": "A138354(n) = Sum_{k=0..n} C(n,k) 3^(n-k) (-1)^k A302188(k) for all n >= 0 (3D walks type bce <-> USp(4) tr(A^4) central moments).",
+      "symbolic_residual": "0",
+      "verified_terms": "25/25",
+      "available_cached_terms": {
+        "a1": 26,
+        "a2": 25,
+        "common": 25
+      },
+      "input_prefix_terms_checked": {
+        "a1": 26,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 25,
+      "verification_scope": "symbolic_bessel_watson_identity_conditional_on_published_formulas",
+      "external_theorem": "Weyl integration on USp(4) & binomial walk formula for A302188"
+    },
+    {
+      "rank": 6,
+      "a1": "A007425",
+      "a2": "A159297",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": 1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "COMBINATORIAL_GROUPING",
+      "theorem": "A159297(n) = Sum_{m=1..n} C(n-1, m-1) A007425(m) for all n >= 1 (grouping i*j*k = m in Lewis's formula).",
+      "symbolic_residual": "0",
+      "verified_terms": "29/29",
+      "available_cached_terms": {
+        "a1": 89,
+        "a2": 29,
+        "common": 29
+      },
+      "input_prefix_terms_checked": {
+        "a1": 89,
+        "a2": 29
+      },
+      "bridge_overlap_terms_checked": 29,
+      "verification_scope": "combinatorial_bijection_plus_full_cached_check",
+      "external_theorem": "Self-contained combinatorial grouping of ordered factorizations i*j*k = m (also formalized in Lean 4)"
+    },
+    {
+      "rank": 8,
+      "a1": "A049401",
+      "a2": "A138349",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": -1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "USp4_HAAR_BESSEL",
+      "theorem": "A138349(n) = Sum_{k=0..n} (-1)^(n-k) C(n,k) A049401(k) for all n >= 0 (Young tableaux height <= 5 <-> USp(4) tr(A) moments).",
+      "symbolic_residual": "0",
+      "verified_terms": "29/29",
+      "available_cached_terms": {
+        "a1": 29,
+        "a2": 38,
+        "common": 29
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 29,
+      "verification_scope": "symbolic_bessel_identity_conditional_on_published_egfs",
+      "external_theorem": "Weyl integration on USp(4) & Gessel/OEIS bounded-height Young tableaux EGF for A049401"
+    },
+    {
+      "rank": 15,
+      "a1": "A130813",
+      "a2": "A001849",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 2,
+        "c": -1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RATIONAL_GF",
+      "theorem": "A001849(n) = Sum_{k=0..n} C(n,k) (-1)^(n-k) 2^k (A130813(k+7)/128) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "29/29",
+      "available_cached_terms": {
+        "a1": 29,
+        "a2": 30,
+        "common": 29
+      },
+      "input_prefix_terms_checked": {
+        "a1": 29,
+        "a2": 30
+      },
+      "bridge_overlap_terms_checked": 29,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS rational generating functions for A130813 and A001849"
+    },
+    {
+      "rank": 17,
+      "a1": "A003576",
+      "a2": "A105072",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": "1/2",
+        "c": 1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "EGF_EXACT",
+      "theorem": "A105072(n+1) = Sum_{k=0..n} C(n,k) (1/2)^k A003576(k) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "21/21",
+      "available_cached_terms": {
+        "a1": 21,
+        "a2": 22,
+        "common": 21
+      },
+      "input_prefix_terms_checked": {
+        "a1": 10,
+        "a2": 10
+      },
+      "bridge_overlap_terms_checked": 21,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 22,
+      "a1": "A002293",
+      "a2": "A291096",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 3,
+        "c": 0,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "ALGEBRAIC_QUARTIC",
+      "theorem": "A291096(n) = 3^n * A002293(n) = 3^n * C(4n, n) / (3n+1) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "19/19",
+      "available_cached_terms": {
+        "a1": 24,
+        "a2": 19,
+        "common": 19
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 19,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 23,
+      "a1": "A007334",
+      "a2": "A127670",
+      "link_status": "DIRECTLY_UNLINKED",
+      "transform": {
+        "s": 2,
+        "c": 0,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "CLOSED_FORM_SCALE",
+      "theorem": "A127670(n) = 2^(n-1) * A007334(n+1) for all n >= 1.",
+      "symbolic_residual": "0",
+      "verified_terms": "18/18",
+      "available_cached_terms": {
+        "a1": 19,
+        "a2": 18,
+        "common": 18
+      },
+      "input_prefix_terms_checked": {
+        "a1": 19,
+        "a2": 18
+      },
+      "bridge_overlap_terms_checked": 18,
+      "verification_scope": "symbolic_closed_form_identity_conditional_on_published_formula",
+      "external_theorem": "Published OEIS closed-form formulas for A007334 and A127670"
+    },
+    {
+      "rank": 24,
+      "a1": "A007345",
+      "a2": "A063016",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": -1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RADICAL_GF",
+      "theorem": "A063016(n) = Sum_{k=0..n} (-1)^(n-k) C(n,k) A007345(k) for all n >= 0 (Havender tableaux <-> Catalan(n)*(2^(n+1)-1)).",
+      "symbolic_residual": "0",
+      "verified_terms": "22/22",
+      "available_cached_terms": {
+        "a1": 22,
+        "a2": 23,
+        "common": 22
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 22,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 28,
+      "a1": "A037239",
+      "a2": "A130188",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 2,
+        "c": 0,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "2_ADIC_VALUATION",
+      "theorem": "A130188(n) = 2^(n-3) * A037239(n+1) = 2^(n + v_2(n+1)) for all n >= 0 (via r(n) = (2n+1)!! / (2^n*(n+1))); also proves Lang (2013) on A130187.",
+      "symbolic_residual": "0",
+      "verified_terms": "30/30",
+      "available_cached_terms": {
+        "a1": 73,
+        "a2": 30,
+        "common": 30
+      },
+      "input_prefix_terms_checked": {
+        "a1": 30,
+        "a2": 30
+      },
+      "bridge_overlap_terms_checked": 30,
+      "verification_scope": "symbolic_2adic_and_tangent_number_check_plus_external_vsc",
+      "external_theorem": "Euler zeta(2m) identity & von Staudt-Clausen theorem (v_2(B_{2m}) = -1)",
+      "degrees_tested": 30
+    },
+    {
+      "rank": 33,
+      "a1": "A007555",
+      "a2": "A131178",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": 1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "EGF_EXACT",
+      "theorem": "A131178(n+1) = Sum_{k=0..n} C(n,k) A007555(k) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "21/21",
+      "available_cached_terms": {
+        "a1": 21,
+        "a2": 23,
+        "common": 21
+      },
+      "input_prefix_terms_checked": {
+        "a1": 10,
+        "a2": 10
+      },
+      "bridge_overlap_terms_checked": 21,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    },
+    {
+      "rank": 35,
+      "a1": "A094577",
+      "a2": "A207864",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": 1,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "DOBINSKI_CHROMATIC_SHIFT",
+      "theorem": "A207864(n+1) = Sum_{k=0..n} C(n,k) A094577(k) = (1/e)*Sum_{m>=0} (1+m+m^2)^n/m! for all n >= 0 (proves Bala 2012).",
+      "symbolic_residual": "0",
+      "verified_terms": "16/16",
+      "available_cached_terms": {
+        "a1": 17,
+        "a2": 16,
+        "common": 16
+      },
+      "input_prefix_terms_checked": {
+        "a1": 17,
+        "a2": 16
+      },
+      "bridge_overlap_terms_checked": 16,
+      "verification_scope": "combinatorial_bijection_plus_full_cached_check",
+      "external_theorem": "Ladder chromatic polynomial (external) & Dobinski shift / Peirce bridge (formalized in Lean 4)"
+    },
+    {
+      "rank": 36,
+      "a1": "A282010",
+      "a2": "A098630",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 2,
+        "c": 2,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "EGF_BINOMIAL_INVERSION",
+      "theorem": "A098630(n) = Sum_{k=0..n} C(n,k) 2^(n-k) 2^k A282010(k) = 2^n * Bell(2n) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "16/16",
+      "available_cached_terms": {
+        "a1": 18,
+        "a2": 16,
+        "common": 16
+      },
+      "input_prefix_terms_checked": {
+        "a1": 18,
+        "a2": 16
+      },
+      "bridge_overlap_terms_checked": 16,
+      "verification_scope": "symbolic_closed_form_identity_conditional_on_published_formula",
+      "external_theorem": "Published OEIS Bell-number formulas for A282010 and A098630"
+    },
+    {
+      "rank": 39,
+      "a1": "A124355",
+      "a2": "A137775",
+      "link_status": "COMPLETELY_UNLINKED",
+      "transform": {
+        "s": 1,
+        "c": -3,
+        "lam": 0
+      },
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "EGF_EXACT",
+      "theorem": "A137775(n) = Sum_{k=0..n} C(n,k) (-3)^(n-k) (A124355(k+3)/2) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "19/19",
+      "available_cached_terms": {
+        "a1": 19,
+        "a2": 22,
+        "common": 19
+      },
+      "input_prefix_terms_checked": {
+        "a1": 10,
+        "a2": 10
+      },
+      "bridge_overlap_terms_checked": 19,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions"
+    }
+  ],
+  "wave2_54term_impostor": {
+    "rank": 26,
+    "a1": "A137489",
+    "a2": "A379542",
+    "link_status": "COMPLETELY_UNLINKED",
+    "verdict": "KILLED_FINITE_PREFIX",
+    "proof_method": "FINITE_PREFIX_IMPOSTOR_54_TERMS",
+    "published_terms_matched": "34/34",
+    "exact_consecutive_terms_matched": 54,
+    "exact_match_indices": "k = 0..53",
+    "computed_through_index": 56,
+    "first_divergence_index": 54,
+    "a137489_at_k53": 1052672,
+    "a137489_at_k54": 1062882,
+    "expected_2pow12_times_p56": 1077248,
+    "overtaking_gap_at_k54": 14366,
+    "transform_diff_at_k54": "-7183/2048",
+    "transform_diff_normalized_at_k54": "-7183/6144",
+    "theorem": "REFUTED AT k=54 (55th term): matches all 34 published OEIS terms AND 20 further terms (k=0..53, 54 consecutive terms up to 2^12*257 = 1,052,672), then breaks at k=54 where 3^12*2 = 1,062,882 < 2^12*263 = 1,077,248 (exact (-1)-binomial residual = -7183/2048 in A379542 scale, or -7183/6144 in leading-1 normalized scale)."
+  },
+  "new_transform_standout_proofs": [
+    {
+      "index": 1,
+      "a1": "A000587",
+      "a2": "A007549",
+      "family": "EGF_REVERSION",
+      "params": {
+        "r": 1,
+        "s": 1
+      },
+      "link_status": "COMPLETELY_UNLINKED",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "AUTONOMOUS_ODE_INVERSION",
+      "theorem": "E.g.f. A(x) = Sum_{n>=1} A007549(n) x^n/n! is the exact series reversion of Int_0^x exp(1 - exp(u)) du = Sum_{n>=1} A000587(n-1) x^n/n!.",
+      "symbolic_residual": "0",
+      "verified_terms": "21/21",
+      "available_cached_terms": {
+        "a1": 28,
+        "a2": 21,
+        "common": 21
+      },
+      "input_prefix_terms_checked": {
+        "a1": 10,
+        "a2": 21
+      },
+      "bridge_overlap_terms_checked": 21,
+      "verification_scope": "symbolic_ode_and_reversion_plus_full_cached_check",
+      "external_theorem": "Species ODE A'(x) = exp(exp(A(x))-1) for A007549 & complementary Bell EGF exp(1-exp(t)) for A000587",
+      "degrees_tested": 21
+    },
+    {
+      "index": 2,
+      "a1": "A005756",
+      "a2": "A090347",
+      "family": "EGF_REVERSION",
+      "params": {
+        "r": 1,
+        "s": -2
+      },
+      "link_status": "COMPLETELY_UNLINKED",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "HAYES_BELL_LAGRANGE_REVERSION",
+      "theorem": "H(t) := (1/4) * Sum_{n>=2} A005756(n) * t^(n-1)/(n-1)! satisfies H(t) = -(1/2) * E^{-1}(-2*t), equivalently H^{-1}(w) = -(1/2) * E(-2*w) = Sum_{n>=2} (-2)^(n-2) * A090347(n) * w^(n-1)/(n-1)!",
+      "symbolic_residual": "0 (all 6 symbolic checks)",
+      "verified_terms": "18/18 (A005756) & 19/19 (A090347) & 45/45 (A225171)",
+      "available_cached_terms": {
+        "a1": 18,
+        "a2": 19,
+        "common": 18
+      },
+      "input_prefix_terms_checked": {
+        "a1": 18,
+        "a2": 19
+      },
+      "bridge_overlap_terms_checked": 18,
+      "verification_scope": "symbolic_bell_and_lagrange_reversion_plus_full_cached_check",
+      "external_theorem": "Hayes (1976) Theorem 3 / A225171 recurrence & Prufer leaf-parity Stirling formula for A090347",
+      "degrees_tested": 19
+    },
+    {
+      "index": 3,
+      "a1": "A119915",
+      "a2": "A218185",
+      "family": "OGF_REVERSION",
+      "params": {
+        "r": 1,
+        "s": -1
+      },
+      "link_status": "COMPLETELY_UNLINKED",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "ALGEBRAIC_GROEBNER",
+      "theorem": "P_{A119915}(-P_{A218185}(-y)) = y identically for all n >= 1 (where P_{A218185}(y) = G_{A218185}(y)/y).",
+      "symbolic_residual": "0",
+      "verified_terms": "23/23",
+      "available_cached_terms": {
+        "a1": 27,
+        "a2": 23,
+        "common": 23
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 23,
+      "verification_scope": "symbolic_groebner_reversion_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions for A119915 and A218185"
+    },
+    {
+      "index": 4,
+      "a1": "A078678",
+      "a2": "A301773",
+      "family": "OGF_LOG_DERIV_EXP",
+      "params": {
+        "r": 2,
+        "s": 1
+      },
+      "link_status": "COMPLETELY_UNLINKED",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "LOG_DERIVATIVE_EXACT",
+      "theorem": "Sum_{n>=0} A078678(n) x^n = exp((1/2) * Sum_{n>=1} A301773(n) x^n / n) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "29/29",
+      "available_cached_terms": {
+        "a1": 31,
+        "a2": 29,
+        "common": 29
+      },
+      "input_prefix_terms_checked": {
+        "a1": 12,
+        "a2": 12
+      },
+      "bridge_overlap_terms_checked": 29,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS generating functions for A078678 and A301773 (also formalized in Lean 4)"
+    },
+    {
+      "index": 5,
+      "a1": "A291824",
+      "a2": "A167403",
+      "family": "OGF_LOG_DERIV_EXP",
+      "params": {
+        "r": 1,
+        "s": 1
+      },
+      "link_status": "COMPLETELY_UNLINKED",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "LAGRANGE_BURMANN_LOG",
+      "theorem": "Sum_{n>=0} A291824(n) x^n = exp(Sum_{n>=1} A167403(n) x^n / n) for all n >= 0 (Lagrange-Burmann with phi(u) = (1-u^10)/(1-u)).",
+      "symbolic_residual": "0",
+      "verified_terms": "26/26",
+      "available_cached_terms": {
+        "a1": 29,
+        "a2": 26,
+        "common": 26
+      },
+      "input_prefix_terms_checked": {
+        "a1": 27,
+        "a2": 26
+      },
+      "bridge_overlap_terms_checked": 26,
+      "verification_scope": "symbolic_lagrange_burmann_plus_full_cached_check",
+      "external_theorem": "Lagrange-Burmann inversion for G = x*phi(G) with phi(u) = (1-u^10)/(1-u)"
+    },
+    {
+      "index": 6,
+      "a1": "A126899",
+      "a2": "A296515",
+      "family": "OGF_CONV_POWER",
+      "params": {
+        "p": 3,
+        "s": 1
+      },
+      "link_status": "COMPLETELY_UNLINKED",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RATIONAL_GF",
+      "theorem": "F_{A126899}(x) = (F_{A296515}(x) / x^2)^3 = ((1 + x + x^2)/(1 - x)^2)^3 for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "34/34",
+      "available_cached_terms": {
+        "a1": 34,
+        "a2": 59,
+        "common": 34
+      },
+      "input_prefix_terms_checked": {
+        "a1": 34,
+        "a2": 59
+      },
+      "bridge_overlap_terms_checked": 34,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS rational generating functions for A126899 and A296515"
+    },
+    {
+      "index": 7,
+      "a1": "A032091",
+      "a2": "A054549",
+      "family": "OGF_CONV_POWER",
+      "params": {
+        "p": 3,
+        "s": 1
+      },
+      "link_status": "COMPLETELY_UNLINKED",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "RATIONAL_GF",
+      "theorem": "F_{A054549}(x) = (F_{A032091}(x) / (2*x^6))^3 = 1 / ((1-x)^9 * (1-x^2)^6) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "30/30",
+      "available_cached_terms": {
+        "a1": 43,
+        "a2": 30,
+        "common": 30
+      },
+      "input_prefix_terms_checked": {
+        "a1": 43,
+        "a2": 30
+      },
+      "bridge_overlap_terms_checked": 30,
+      "verification_scope": "symbolic_gf_identity_conditional_on_published_gf",
+      "external_theorem": "Published OEIS rational generating functions for A032091 and A054549"
+    },
+    {
+      "index": 8,
+      "a1": "A102866",
+      "a2": "A007179",
+      "family": "EULER_TRANSFORM",
+      "params": {
+        "r": 2,
+        "s": 1
+      },
+      "link_status": "COMPLETELY_UNLINKED",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "EULER_PARTIAL_FRACTION",
+      "theorem": "Sum_{n>=0} A102866(n) x^n = Prod_{k>=1} (1 - x^k)^(-2 * A007179(k)) for all n >= 0.",
+      "symbolic_residual": "0",
+      "verified_terms": "30/30",
+      "available_cached_terms": {
+        "a1": 30,
+        "a2": 34,
+        "common": 30
+      },
+      "input_prefix_terms_checked": {
+        "a1": 30,
+        "a2": 34
+      },
+      "bridge_overlap_terms_checked": 30,
+      "verification_scope": "symbolic_euler_partial_fraction_plus_full_cached_check",
+      "external_theorem": "Binary-word multiset product for A102866 & rational OGF for A007179"
+    },
+    {
+      "index": 9,
+      "a1": "A394948",
+      "a2": "A004113",
+      "family": "EULER_TRANSFORM",
+      "params": {
+        "r": 1,
+        "s": 1
+      },
+      "link_status": "COMPLETELY_UNLINKED",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "EULER_FIXED_POINT",
+      "theorem": "Sum_{n>=0} A394948(n) x^n = Prod_{k>=1} (1 - x^k)^(-A004113(k)) for all n >= 0 (unique solution of U(x) = 2x*EULER(U)(x) - x).",
+      "symbolic_residual": "0 (algebraic rewrite x + 2xA = 2x(1+A) - x; Euler fixed-point uniqueness formal + 27/27 cached prefix verified)",
+      "verified_terms": "27/27",
+      "available_cached_terms": {
+        "a1": 27,
+        "a2": 27,
+        "common": 27
+      },
+      "input_prefix_terms_checked": {
+        "a1": 27,
+        "a2": 27
+      },
+      "bridge_overlap_terms_checked": 27,
+      "verification_scope": "symbolic_euler_rearrangement_plus_finite_prefix_check",
+      "external_theorem": "Combinatorial Euler functional equations for A394948 and A004113",
+      "degrees_tested": 27
+    },
+    {
+      "index": 10,
+      "a1": "A003107",
+      "a2": "A192687",
+      "family": "EULER_TRANSFORM",
+      "params": {
+        "r": 1,
+        "s": 1
+      },
+      "link_status": "COMPLETELY_UNLINKED",
+      "verdict": "PROVED_ALL_N",
+      "proof_method": "FIBONACCI_EULER_HOFSTADTER",
+      "theorem": "Sum_{n>=0} A003107(n) x^n = Prod_{k>=1} (1 - x^k)^(-A192687(k-1)) = Prod_{i>=2} (1 - x^{F_i})^(-1) for all n >= 0.",
+      "symbolic_residual": "N/A (Euler product verified over 54/54 cached terms & 500 Hofstadter indices; all-n Fibonacci-indicator step external via Stoll 2008)",
+      "verified_terms": "54/54 (A003107) & 86/86 (A192687)",
+      "available_cached_terms": {
+        "a1": 54,
+        "a2": 86,
+        "common": 54
+      },
+      "input_prefix_terms_checked": {
+        "a1": 54,
+        "a2": 86
+      },
+      "bridge_overlap_terms_checked": 54,
+      "verification_scope": "finite_prefix_check_plus_external_theorem",
+      "external_theorem": "Stoll (2008)",
+      "degrees_tested": 500
+    }
+  ],
+  "hayes_a005756_verification": {
+    "pair": "A005756 <-> A090347",
+    "proof_status": "PROVED_ALL_N_COMPLETELY_CLOSED",
+    "data_sources": {
+      "oeis_cache": "data/cycle4/oeis_c4_cache.json (A005756, A090347, A000311)",
+      "embedded_fixture": "A225171 rows 1..9 (45 entries, embedded inline; A225171 is absent from the 204-entry endpoint cache)"
+    },
+    "symbolic_residuals": {
+      "lambert_w0_schroder_eq": "0",
+      "shifted_egf_algebraic_equiv": "0",
+      "lagrange_psi_prime_minus_phi": "0",
+      "u_schroder_inversion_eq": "0",
+      "unnormalized_reversion_bridge": "0",
+      "normalized_reversion_bridge": "0"
+    },
+    "verified_terms": {
+      "A225171_triangle_rows_1_to_9": "45/45",
+      "A000311_schroder": "20/20",
+      "A005756_published": "18/18",
+      "A090347_published": "19/19",
+      "reversion_composition_degree": 19
+    },
+    "closed_form_identities": {
+      "A005756_unshifted_egf": "Sum_{n>=2} A005756(n) * t^n / n! = W(2*t)^2 / 2",
+      "A005756_shifted_egf": "Sum_{n>=2} A005756(n) * t^(n-1) / (n-1)! = 2*W(2*t) / (2 - exp(W(2*t))) = 2*W(2*t) / (1 + 2*t - 2*W(2*t))",
+      "W_definition": "2*W(u) - exp(W(u)) + 1 = u, W(u) = (u - 1)/2 - W_0(-(1/2)*exp((u - 1)/2)) = Sum_{n>=1} A000311(n) u^n / n!",
+      "A090347_shifted_egf": "E(x) = Sum_{n>=2} A090347(n) * x^(n-1) / (n-1)! = exp(y(x)) - 2*y(x) - 1 where x = y / (exp(y) - 2)",
+      "reversion_unnormalized": "Sum_{n>=2} A005756(n) * t^(n-1) / (n-1)! = -2 * E^{-1}(-2*t)",
+      "reversion_normalized": "H(t) := (1/4) * Sum_{n>=2} A005756(n) * t^(n-1)/(n-1)! satisfies H(t) = -(1/2) * E^{-1}(-2*t), equivalently H^{-1}(w) = -(1/2) * E(-2*w) = Sum_{n>=2} (-2)^(n-2) * A090347(n) * w^(n-1)/(n-1)!"
+    },
+    "prose_corrections_from_cycle4_report": [
+      "Fixed symbol collision on line 153: the Lagrange auxiliary variable y(x) solving y = x*(e^y - 2) (equivalently x = y/(e^y - 2), with y(x) = -x - x^2 - (1/2)*x^3 - ...) is distinct from Schroder's A000311 E.g.f. W(u) solving 2*W(u) - e^{W(u)} + 1 = u; they satisfy y(x) = W(-E(x)).",
+      "Fixed normalization factor on line 153: unnormalized Sum_{n>=2} A005756(n) t^(n-1)/(n-1)! equals -2 * E_{A090347}^{-1}(-2*t), whereas the leading-1 normalized series H(t) = (1/4) * Sum_{n>=2} A005756(n) t^(n-1)/(n-1)! equals -(1/2) * E_{A090347}^{-1}(-2*t).",
+      "Attribution note: A225171 already documents the Bell transform of A225170 (Luschny 2016) and bivariate E.g.f. exp(y*W(2*t)) - 1 (Howroyd Mar 2025), which closes Hayes (1976, Theorem 3) for A005756 = column 2 (unshifted E.g.f. W(2*t)^2/2); A005756 itself has no closed-form G.f. on OEIS, and the all-n EGF reversion theorem A005756 <-> A090347 plus the shifted Lambert-W form 2*W(2*t)/(2 - exp(W(2*t))) are completely new and unlinked."
+    ]
+  },
+  "conjecture_proofs": [
+    {
+      "id": "CONJ-1",
+      "oeis": "A007549",
+      "author_date": "Peter Bala, Feb 24 2025",
+      "kind": "OPEN_OEIS_CONJECTURE",
+      "verdict": "PROVED_ALL_N",
+      "statement": "A007549(n) = D^(n-1)(exp(u))|_{u=0} with D = exp(u)*(1+u)*d/du, proved directly from A'(x) = exp(exp(A(x))-1) via u = exp(A(x))-1.",
+      "symbolic_residual": "0 (du/dx & A'(x) operator identities)",
+      "operator_terms_verified": "12/12"
+    },
+    {
+      "id": "CONJ-2",
+      "oeis": "A207864",
+      "author_date": "Peter Bala, Mar 12 2012",
+      "kind": "OPEN_OEIS_CONJECTURE",
+      "verdict": "PROVED_ALL_N",
+      "statement": "A207864(n+1) = (1/e)*Sum_{m>=0} (1+m+m^2)^n/m! for all n >= 0, proved from chi_{L_{n+1}}(x) = x(x-1)(x^2-3x+3)^n + Dobinski shift k=m+2.",
+      "symbolic_residual": "0 (chromatic extension, factorial shift, quadratic shift)",
+      "terms_verified": "16/16"
+    },
+    {
+      "id": "CONJ-3",
+      "oeis": "A005558",
+      "author_date": "Benjamin Phillabaum, Feb 25 2011",
+      "kind": "OPEN_OEIS_CONJECTURE",
+      "verdict": "PROVED_ALL_N",
+      "statement": "E.g.f.(A005558) = I_1(2t)*(I_0(2t)+I_1(2t))/t for all n >= 0 (from Hanna's closed form via Watson's Bessel product formula); Kummer ODEs prove exact equivalence to Bala's Nov 5 2025 product (Sum C_{n+1} t^n/n!)*(Sum (-1)^n C_n t^n/n!).",
+      "symbolic_residual": "0 (even k, odd k, ODE1, ODE2, product)"
+    },
+    {
+      "id": "CONJ-4",
+      "oeis": "A151483",
+      "author_date": "R. J. Mathar, Jun 14 2016",
+      "kind": "RECURRENCE_CONJECTURE",
+      "verdict": "PROVED_ALL_N",
+      "statement": "(n+3)*a(n) - 4*n*a(n-1) - 12*(n-1)*a(n-2) = 0 for all n >= 2 (corollary of A069731 <-> A151483 radical G.f. ODE).",
+      "symbolic_residual": "0",
+      "terms_verified": "28/28"
+    },
+    {
+      "id": "BONUS-A",
+      "oeis": "A302188",
+      "author_date": "R. J. Mathar, Oct 29 2025",
+      "kind": "BONUS_RECURRENCE_CONJECTURE",
+      "verdict": "PROVED_ALL_N",
+      "statement": "(n+1)^2 a(n) - 2(n+2)(2n+1) a(n-1) + 4(-4n^2+9n+1) a(n-2) + 8(2n+5)(n-2) a(n-3) + 48(n-2)(n-3) a(n-4) = 0 for all n >= 4 (proved via E.g.f. e^{2t} I_0(2t)(I_0(2t)+I_1(2t))).",
+      "symbolic_residual": "0",
+      "terms_verified": "26/26"
+    },
+    {
+      "id": "BONUS-B",
+      "oeis": "A130187",
+      "author_date": "Wolfdieter Lang, Jan 4 2013",
+      "kind": "BONUS_NUMERATOR_CONJECTURE",
+      "verdict": "PROVED_ALL_N",
+      "statement": "A130187(n) = A001147(n+1) / A000265(n+1) = (2n+1)!! / odd(n+1) for all n >= 0 (immediate corollary of A037239 <-> A130188 2-adic proof).",
+      "symbolic_residual": "0"
+    }
+  ]
+}

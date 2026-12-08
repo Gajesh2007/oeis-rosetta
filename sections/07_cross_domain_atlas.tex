@@ -1,0 +1,209 @@
+\section{A Cross-Domain Atlas of Unlinked Mathematical Bridges}\label{sec:atlas}
+
+Beyond the Stage~I and Stage~II proof ledgers of Section~\ref{sec:theorems} and the resolved conjectures of Section~\ref{sec:conjectures}, the Wave~2 Jacobi continued fraction harvest (39 audited pairs; 30 without a direct OEIS link, including 21 completely unlinked) and the whole-OEIS non-affine transform scan (26 audited distinct pairs; 22 without a direct link, including 16 completely unlinked) expose a dense network of previously unlinked bridges across ostensibly distant branches of mathematics. Figure~\ref{fig:network} visualizes fourteen curated proved cross-domain bridges carrying no direct OEIS cross-reference ($12$ completely unlinked, plus the $G_2$ and QED bridges which each share a single intermediate sequence) spanning eight mathematical domains across both discovery tracks.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_cross_domain_network.pdf}
+\caption{Curated cross-domain network of fourteen proved bridges carrying no direct OEIS cross-reference ($12$ completely unlinked, plus $G_2$ and QED which are directly unlinked with one shared intermediate) illustrated across eight manually grouped mathematical domains from Track~A (Jacobi continued fraction affine and scale-affine invariants, solid blue edges) and Track~B (non-affine generating-function transforms, dashed vermilion edges). Every edge shown is proved for all $n$; edges marked with $\star$ resolve open OEIS formula conjectures (Bala 2012/2025, Phillabaum 2011) or establish the closed-form E.g.f.\ and reversion bridge for Hayes's 1976 Boolean-function sequence \oeis{A005756}.}\label{fig:network}
+\end{figure}
+
+\subsection{Standout Wave~2 Jacobi Continued Fraction Twins}\label{subsec:wave2-atlas}
+
+Table~\ref{tab:wave2-atlas} summarizes ten standout completely unlinked cross-domain discoveries from the Wave~2 J-fraction harvest (complementing the two Wave~2 conjecture proofs \oeis{A005558} $\leftrightarrow$ \oeis{A145847} and \oeis{A094577} $\leftrightarrow$ \oeis{A207864} presented in Section~\ref{sec:conjectures}, as well as the verified pairs \oeis{A007334} $\leftrightarrow$ \oeis{A127670} and \oeis{A007345} $\leftrightarrow$ \oeis{A063016}).
+
+\begin{table}[ht]
+\centering
+\caption{Ten standout completely unlinked cross-domain twins from the Wave~2 Jacobi continued fraction harvest (excluding the two conjecture pairs proved in Section~\ref{sec:conjectures}). Each bridge is proved for all $n$ in the text below and checked in \texttt{verify\_all\_theorems.py} via symbolic generating-function or recurrence identities together with exact prefix comparisons against the cached OEIS entries.}\label{tab:wave2-atlas}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllrl@{}}
+\toprule
+Pair & $(s, c, \lambda)$ & Domains Bridged & Terms & Exact Relation / Proof \\
+\midrule
+\oeis{A007425} $\leftrightarrow$ \oeis{A159297} & $(1,1,0)$ & Divisor $d_3(n)$ / 3D matrices & 29/29 & $\sum_{k=1}^n\binom{n-1}{k-1}d_3(k)$ (comb.) \\
+\oeis{A302188} $\leftrightarrow$ \oeis{A138354} & $(-1,3,0)$ & 3D walks type~\texttt{bce} / $\USp(4)$ $\tr A^4$ & 25/25 & $\mathbb{E}[(2-\tr A^4)^n]$ (Weyl/Watson) \\
+\oeis{A049401} $\leftrightarrow$ \oeis{A138349} & $(1,-1,0)$ & Tableaux ht.\ $\le 5$ / $\USp(4)$ $\tr A$ & 29/29 & $\mathbb{E}[(1+\tr A)^n]$ (Weyl det.) \\
+\oeis{A130813} $\leftrightarrow$ \oeis{A001849} & $(2,-1,0)$ & Block-free $7$-sets / 7D lattice & 29/29 & Rational G.f.\ (proved) \\
+\oeis{A003576} $\leftrightarrow$ \oeis{A105072} & $(\tfrac12,1,0)$ & Dowling ($b=4$) / local-max perms & 21/21 & E.g.f.\ $e^{(6t-1+e^{2t})/4}$ (proved) \\
+\oeis{A002293} $\leftrightarrow$ \oeis{A291096} & $(3,0,0)$ & Polygon dissect.\ / octahedra & 19/19 & $3^n \mathrm{A002293}(n)$ (quartic) \\
+\oeis{A037239} $\leftrightarrow$ \oeis{A130188} & $(2,0,0)$ & $\zeta(2n)$ num.\ / Hermite Sheffer & 30/30 & $2^{n+v_2(n+1)}$ (tangent/$2$-adic) \\
+\oeis{A007555} $\leftrightarrow$ \oeis{A131178} & $(1,1,0)$ & Comp.\ poset / 0-1-2 trees & 21/21 & E.g.f.\ hyperbolic (proved) \\
+\oeis{A282010} $\leftrightarrow$ \oeis{A098630} & $(2,2,0)$ & Tur\'an $T(2n,n)$ / multigraphs & 16/16 & $2^n B_{2n}$ (binomial inv.) \\
+\oeis{A124355} $\leftrightarrow$ \oeis{A137775} & $(1,-3,0)$ & $K_n$ Ham.\ cyc.\ / perm.\ triples & 19/19 & E.g.f.\ $e^{-3t}/(1-t)^3$ (proved) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three pairs in Table~\ref{tab:wave2-atlas} illustrate the algebraic and combinatorial breadth of the Wave~2 harvest.
+
+\begin{proposition}[Divisor function $d_3(n)$ and 3D positive-integer matrices]\label{prop:d3-matrices}
+For every integer $n \ge 1$, the number $\mathrm{A159297}(n)$ of $3$-dimensional arrays of positive integers whose entries sum to $n$ is the binomial transform of the Piltz divisor function $d_3(n) = \mathrm{A007425}(n)$:
+\[
+\mathrm{A159297}(n) = \sum_{m=1}^{n} \binom{n-1}{m-1} d_3(m).
+\]
+\end{proposition}
+
+\begin{proof}
+A $3$-dimensional positive-integer matrix of dimensions $i \times j \times k$ whose entries sum to $n$ is uniquely specified by its shape $(i,j,k) \in \NN_{>0}^3$ together with an ordered composition of $n$ into $m = ijk$ positive parts. Since there are $\binom{n-1}{m-1}$ compositions of $n$ into $m$ positive parts and exactly $d_3(m) = \#\{(i,j,k) \in \NN_{>0}^3 : ijk = m\}$ shapes of volume $m$, grouping by $m = ijk \le n$ yields the identity immediately.
+\end{proof}
+
+\begin{proposition}[Bounded-height Young tableaux and $\USp(4)$ trace moments]\label{prop:tableaux-usp4}
+For every integer $n \ge 0$, the number $\mathrm{A049401}(n)$ of standard Young tableaux of size $n$ and height at most $5$ equals the binomial transform of the trace moment sequence $\mathrm{A138349}(n) = \mathbb{E}_{A \in \USp(4)}[(\tr A)^n]$:
+\[
+\mathrm{A049401}(n) = \sum_{k=0}^{n} \binom{n}{k}\mathrm{A138349}(k) = \mathbb{E}_{A \in \USp(4)}\!\bigl[(1 + \tr A)^n\bigr].
+\]
+\end{proposition}
+
+\begin{proof}
+By the Weyl integration formula for $\USp(4)$~\cite{DiaconisShahshahani1994,KedlayaSutherland2009}, the exponential moment generating function of $\tr(A) = 2\cos\theta_1 + 2\cos\theta_2$ is the $2 \times 2$ Toeplitz--Hankel Bessel determinant
+\begin{align*}
+E_{\mathrm{A138349}}(t)
+&= \det\begin{pmatrix} I_0(2t) - I_2(2t) & I_1(2t) - I_3(2t) \\ I_1(2t) - I_3(2t) & I_0(2t) - I_4(2t) \end{pmatrix} \\
+&= I_0^2 - I_0 I_2 - I_0 I_4 - I_1^2 + 2 I_1 I_3 + I_2 I_4 - I_3^2.
+\end{align*}
+Multiplying by $e^t$ matches identically the published Gessel-determinant exponential generating function for standard Young tableaux of height at most $5$ recorded in \oeis{A049401} (Table~\ref{tab:wave2-atlas} records the inverse direction $(1,-1,0)$ from \oeis{A049401} to \oeis{A138349}).
+\end{proof}
+
+\begin{proposition}[$2$-adic valuation bridge for $\zeta(2n)$ and Hermite Sheffer denominators]\label{prop:2adic-hermite}
+Let $\mathrm{A037239}(m)$ ($m \ge 1$) be the reduced numerator of $\pi^{2m}/\bigl(\Gamma(2m)(1-2^{-2m})\zeta(2m)\bigr)$, and let $\mathrm{A130188}(n)$ ($n \ge 0$) be the reduced denominator of $-2 z_{2n+1}$ in the Sheffer $z$-sequence of the Hermite matrix \oeis{A060821}. Then $\mathrm{A037239}(m) = 8 \cdot 2^{v_2(m)}$ for all $m \ge 1$, and for all $n \ge 0$,
+\[
+\mathrm{A130188}(n) = 2^n \cdot \frac{\mathrm{A037239}(n+1)}{8} = 2^{n + v_2(n+1)}.
+\]
+\end{proposition}
+
+\begin{proof}
+From the exponential generating function $z(x) = -2(e^{x^2/4}-1)/x$ of the Hermite Sheffer $z$-sequence (\oeis{A130187}--\oeis{A130188}), the odd-indexed rationals are
+\[
+r(n) = -2 z_{2n+1} = \frac{(2n+1)!}{2^{2n}(n+1)!} = \frac{(2n+1)!!}{2^n (n+1)} = \frac{(2n+1)!!/\operatorname{odd}(n+1)}{2^{n + v_2(n+1)}},
+\]
+where $\operatorname{odd}(n+1) = (n+1)/2^{v_2(n+1)}$ is the odd part of $n+1$. Because $\operatorname{odd}(n+1)$ is an odd positive integer at most $n+1 \le 2n+1$, it divides the odd double factorial $(2n+1)!!$, leaving an odd integer numerator $(2n+1)!!/\operatorname{odd}(n+1)$ (which simultaneously proves Wolfdieter Lang's January~2013 formula conjecture on \oeis{A130187}) and reduced denominator $2^{n + v_2(n+1)}$.
+
+For the reduced numerator $\mathrm{A037239}(m)$, define the $m$-th positive integer tangent number
+\[
+T_{2m-1} := (2m-1)!\,[z^{2m-1}]\tan z = \frac{2^{2m}(2^{2m}-1)|B_{2m}|}{2m} \in \ZZ_{>0},
+\]
+whose integrality follows immediately from $(\tan z)' = 1 + \tan^2 z$ (which inductively yields positive-integer derivative polynomials in $\tan z$, evaluated at $z = 0$). By Euler's identity $\zeta(2m) = (-1)^{m+1}(2\pi)^{2m}B_{2m}/(2(2m)!)$, the rational number defining $\mathrm{A037239}(m)$ simplifies to
+\[
+\frac{\pi^{2m}}{\Gamma(2m)(1-2^{-2m})\zeta(2m)}
+= \frac{4m}{(2^{2m}-1)|B_{2m}|}
+= \frac{2^{2m+1}}{T_{2m-1}}.
+\]
+Because the numerator $2^{2m+1}$ is a pure power of $2$, every odd prime factor of the integer $T_{2m-1}$ is coprime to the numerator and cannot cancel it. By the von Staudt--Clausen theorem, $v_2(|B_{2m}|) = -1$ for all $m \ge 1$ while $v_2(2^{2m}-1) = 0$, giving $v_2(T_{2m-1}) = 2m + (-1) - (1 + v_2(m)) = 2m - 2 - v_2(m)$. Canceling the exact $2$-adic common factor leaves the reduced numerator $2^{(2m+1)-(2m-2-v_2(m))} = 2^{3 + v_2(m)} = 8 \cdot 2^{v_2(m)}$ for all $m \ge 1$, whence $\mathrm{A130188}(n) = 2^{n-3}\mathrm{A037239}(n+1)$ for all $n \ge 0$.
+\end{proof}
+
+Similarly, the remaining seven proven entries in Table~\ref{tab:wave2-atlas} follow directly from their published generating functions and Weyl integrals:
+\begin{itemize}[leftmargin=1.5em]
+\item \oeis{A302188} $\leftrightarrow$ \oeis{A138354}: by Dershowitz's classification~\cite{Dershowitz2017} (and Tebni's binomial relation to \oeis{A150500}), $\mathrm{A302188}(n) = \sum_{k=0}^n\binom{n}{k}\sum_{j=0}^k\binom{k}{j}\binom{j}{\lfloor j/2\rfloor}^2$. By Watson's product formula~\eqref{eq:watson-product}, $\binom{j}{\lfloor j/2\rfloor}^2$ has E.g.f.\ $I_0(2t)(I_0(2t)+I_1(2t))$, so $E_{\mathrm{A302188}}(t) = e^{2t} I_0(2t)(I_0(2t)+I_1(2t))$. Meanwhile, the $\USp(4)$ Weyl integral for the central moments $\mathrm{A138354}(n) = \mathbb{E}_{A \in \USp(4)}[(\tr A^4 + 1)^n]$ evaluates to $E_{\mathrm{A138354}}(t) = e^t I_0(2t)(I_0(2t)-I_1(2t)) = e^{3t} E_{\mathrm{A302188}}(-t)$, proving $\mathrm{A302188}(n) = \mathbb{E}_{A \in \USp(4)}[(2 - \tr A^4)^n]$ for all $n \ge 0$. As an immediate corollary, applying the corresponding shifted Euler-operator polynomials in $\theta = t\partial_t$ to $E_{\mathrm{A302188}}(t)$ and reducing via $\frac{d}{dt} I_0(2t) = 2 I_1(2t)$ and $\frac{d}{dt} I_1(2t) = 2 I_0(2t) - \frac{1}{t} I_1(2t)$ vanishes identically, proving R.~J.~Mathar's October~29, 2025 order-$4$ recurrence conjecture on \oeis{A302188}:
+\begin{multline*}
+(n+1)^2 a_n - 2(n+2)(2n+1)a_{n-1} + 4(-4n^2+9n+1)a_{n-2} \\
++ 8(2n+5)(n-2)a_{n-3} + 48(n-2)(n-3)a_{n-4} = 0 \qquad (n \ge 4).
+\end{multline*}
+\item \oeis{A130813} $\leftrightarrow$ \oeis{A001849}: under $(s,c)=(2,-1)$, $\frac{1}{1+z}\bigl(1 - \frac{2z}{1+z}\bigr)^{-8} = \frac{(1+z)^7}{(1-z)^8}$, identifying the $7$-subset counts $\mathrm{A130813}(k+7)/128$ with the $7$-dimensional cubic crystal ball sequence.
+\item \oeis{A003576} $\leftrightarrow$ \oeis{A105072}: under $(s,c)=(\tfrac12,1)$ in E.g.f.\ space, $e^t \exp\!\bigl(\frac{t}{2} + \frac{e^{2t}-1}{4}\bigr) = \exp\!\bigl(\frac{6t - 1 + e^{2t}}{4}\bigr)$, giving $\mathrm{A105072}(n+1) = \sum_{k=0}^n \binom{n}{k} 2^{-k} \mathrm{A003576}(k)$.
+\item \oeis{A002293} $\leftrightarrow$ \oeis{A291096}: scaling $x \mapsto 3x$ maps the quartic $A(x) = 1 + x A(x)^4$ identically to $B(x) = 1 + 3x B(x)^4$, proving $\mathrm{A291096}(n) = 3^n \mathrm{A002293}(n)$.
+\item \oeis{A007555} $\leftrightarrow$ \oeis{A131178}: multiplying $E_{\mathrm{A007555}}(t) = e^{-t}\bigl(\cosh\frac{t}{\sqrt{2}} - \sqrt{2}\sinh\frac{t}{\sqrt{2}}\bigr)^{-2}$ by $e^t$ yields $\frac{d}{dt}\frac{2(e^{\sqrt{2}t}-1)}{(2+\sqrt{2})-(2-\sqrt{2})e^{\sqrt{2}t}}$, giving $\mathrm{A131178}(n+1) = \sum_{k=0}^n \binom{n}{k}\mathrm{A007555}(k)$.
+\item \oeis{A282010} $\leftrightarrow$ \oeis{A098630}: since $\mathrm{A282010}(n) = \sum_{j=0}^n (-1)^{n-j}\binom{n}{j}B_{2j}$ and $\mathrm{A098630}(n) = 2^n B_{2n}$, binomial inversion immediately yields $\mathrm{A098630}(n) = 2^n \sum_{k=0}^n \binom{n}{k}\mathrm{A282010}(k)$.
+\item \oeis{A124355} $\leftrightarrow$ \oeis{A137775}: since $\mathrm{A124355}(k+3)/2 = (k+2)!/2$ has E.g.f.\ $(1-t)^{-3}$, multiplying by $e^{-3t}$ yields $e^{-3t}/(1-t)^3 = E_{\mathrm{A137775}}(t)$.
+\end{itemize}
+
+\subsection{Standout Non-Affine Twins Missed by Track~A}\label{subsec:nonaffine-atlas}
+
+Table~\ref{tab:nonaffine-atlas} lists eight standout completely unlinked cross-domain theorems discovered by the five non-affine transform families of Section~\ref{sec:nonaffine} (complementing the two flagship \texttt{EGF\_REVERSION} theorems \oeis{A000587} $\leftrightarrow$ \oeis{A007549} and \oeis{A005756} $\leftrightarrow$ \oeis{A090347} proved in Section~\ref{sec:conjectures}; additional verified scan hits outside our $51$-row proof ledger include the \texttt{OGF\_REVERSION} hit \oeis{A084078} $\leftrightarrow$ \oeis{A176006} in the context of Sankoff's RNA branching configurations~\cite{Sankoff1985}). Every bridge in Table~\ref{tab:nonaffine-atlas} is missed by Track~A's operational depth-$8$ J-fraction scale-key test.
+
+\begin{table}[ht]
+\centering
+\caption{Eight standout completely unlinked non-affine twins from the whole-OEIS five-family scan (excluding the two \texttt{EGF\_REVERSION} theorems in Section~\ref{sec:conjectures}). The \emph{Terms} column reports the exact number of transformed output coefficients compared in the bulk scan (after taking the minimum common prefix and dropping the constant term on logarithmic-derivative and Euler outputs; \oeis{A078678}/\oeis{A301773} and \oeis{A291824}/\oeis{A167403} have $29$ and $26$ comparable outputs in the cache). All eight bridges are proved for all $n$ in the text below (relying on Stoll~\cite{Stoll2008} for \oeis{A003107}/\oeis{A192687} and Au--Bremner~\cite{AuBremner2026} for \oeis{A394948}/\oeis{A004113}) and checked in \texttt{verify\_all\_theorems.py} via symbolic identities (where applicable) and exact prefix verification.}\label{tab:nonaffine-atlas}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllrl@{}}
+\toprule
+Family & Pair & Params & Domains Bridged & Terms & Exact Identity \\
+\midrule
+\texttt{OGF\_REV} & \oeis{A119915} $\leftrightarrow$ \oeis{A218185} & $s=-1$ & Ternary words / $m$-impl.\ truth & 23/23 & $P_1(-P_2(-y)) = y$ \\
+\texttt{OGF\_LOGD} & \oeis{A078678} $\leftrightarrow$ \oeis{A301773} & $r=2$ & Zigzag-free str.\ / M\"obius cyc. & 28/28 & $F = \exp(\tfrac12\sum b_n x^n/n)$ \\
+\texttt{OGF\_LOGD} & \oeis{A291824} $\leftrightarrow$ \oeis{A167403} & $r=1$ & Outdeg-$\le 9$ trees / digit sum & 25/25 & $F = \exp(\sum b_n x^n/n)$ \\
+\texttt{OGF\_POW} & \oeis{A126899} $\leftrightarrow$ \oeis{A296515} & $p=3$ ($\leftarrow$) & $\ZZ[\zeta_9]$ lattice / planar edges & 34/34 & $F_1 = (F_2/x^2)^3$ \\
+\texttt{OGF\_POW} & \oeis{A032091} $\leftrightarrow$ \oeis{A054549} & $p=\tfrac13$ ($\rightarrow$) & Bead strings / $D_4$ $9\times 9$ mat. & 30/30 & $F_2 = (F_1/(2x^6))^3$ \\
+\texttt{EULER} & \oeis{A102866} $\leftrightarrow$ \oeis{A007179} & $r=2$ & Binary lang.\ / rev.-comp.\ pairs & 29/29 & $\prod(1-x^k)^{-2 b_k}$ \\
+\texttt{EULER} & \oeis{A394948} $\leftrightarrow$ \oeis{A004113} & $r=1$ & Comm.\ brackets / 2-col.\ trees & 26/26 & $\prod(1-x^k)^{-b_k}$ \\
+\texttt{EULER} & \oeis{A003107} $\leftrightarrow$ \oeis{A192687} & $r=1$ & Fib.\ partitions / Hofstadter & 53/53 & $\prod(1-x^k)^{-b_{k-1}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We record formal proofs of four representative bridges spanning three of the four transform classes in Table~\ref{tab:nonaffine-atlas} (with the two rational convolution cubes and remaining two Euler bridges detailed immediately below).
+
+\begin{theorem}[Representative non-affine cross-domain equivalences]\label{thm:nonaffine-four}
+The following four identities hold as exact identities of formal power series:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \textup{(\texttt{OGF\_REVERSION}: \oeis{A119915} $\leftrightarrow$ \oeis{A218185})} Let $P_1(x) = \sum_{n \ge 1}\mathrm{A119915}(n)x^n = \frac{x(1-x^2)}{(1-2x-x^2)^2}$ count ternary words of length $n$ with exactly one odd-length run of $0$s, and let $P_2(y) = \sum_{n \ge 1}\mathrm{A218185}(n+1)y^n = \frac{-1-\sqrt{1-8y}+\sqrt{1-8y}\sqrt{1-4y}+\sqrt{1-4y}+4y}{4y}$ count \textup{\texttt{TRUE}} rows in truth tables of bracketed $m$-implication formulas (case~3). Then
+\[
+P_1\bigl(-P_2(-y)\bigr) = y.
+\]
+\item \textup{(\texttt{OGF\_LOG\_DERIV\_EXP}: \oeis{A078678} $\leftrightarrow$ \oeis{A301773})} Let $F(x) = \sum_{n \ge 0}\mathrm{A078678}(n)x^n$ count balanced binary strings avoiding $101$ and $010$, and let $b_n = \mathrm{A301773}(n)$ ($n \ge 1$) be the odd-chordless-cycle sequence of $2n$-M\"obius ladder graphs (extended to $n = 0, 1$ by the catalog recurrence, so $b_1 = 4$, accounting for the normalized scan factor $r = 2$). Then
+\[
+F(x) = \exp\!\left(\frac{1}{2}\sum_{n=1}^{\infty} b_n\,\frac{x^n}{n}\right).
+\]
+\item \textup{(\texttt{OGF\_LOG\_DERIV\_EXP}: \oeis{A291824} $\leftrightarrow$ \oeis{A167403})} Let $A(x) = \sum_{n \ge 0}\mathrm{A291824}(n)x^n$ count ordered rooted trees with $n$ non-root nodes and all outdegrees $\le 9$, and let $d_n = \mathrm{A167403}(n)$ count decimal integers with at most $n$ digits and digit sum $n$. Then
+\[
+A(x) = \exp\!\left(\sum_{n=1}^{\infty} d_n\,\frac{x^n}{n}\right).
+\]
+\item \textup{(\texttt{EULER\_TRANSFORM}: \oeis{A102866} $\leftrightarrow$ \oeis{A007179})} Let $L(x) = \sum_{n \ge 0}\mathrm{A102866}(n)x^n$ count finite languages of nonempty binary words of total length $n$, and let $r_k = \mathrm{A007179}(k)$ ($k \ge 1$) count unordered pairs of distinct reverse-complement binary words of length $k$ (equivalently, dual pairs of integrals from reflection coefficients). Then
+\[
+L(x) = \prod_{k=1}^{\infty} (1 - x^k)^{-2 r_k}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Put $s_4 = \sqrt{1+4y}$ and $s_8 = \sqrt{1+8y}$, so that $y = (s_4^2-1)/4$ and $s_8^2 = 2s_4^2 - 1$. Writing $u = -P_2(-y) = \frac{-1 - s_8 + s_4 s_8 + s_4 - (s_4^2 - 1)}{s_4^2 - 1}$ and clearing denominators in $P_1(u) - y = \frac{u(1-u^2)}{(1-2u-u^2)^2} - \frac{s_4^2-1}{4}$ yields a polynomial numerator whose remainder modulo $s_8^2 - (2s_4^2 - 1)$ vanishes identically.
+
+\emph{(b)} From the published generating functions $F(x) = \sqrt{\frac{1+x+x^2}{1-3x+x^2}}$ (\oeis{A078678}) and $G(x) = \sum_{n \ge 1} b_n x^n = \frac{4x(1-x^2)}{(1-3x+x^2)(1+x+x^2)}$ (\oeis{A301773}), logarithmic differentiation gives
+\[
+x\frac{F'(x)}{F(x)} = \frac{x}{2}\left(\frac{1+2x}{1+x+x^2} - \frac{-3+2x}{1-3x+x^2}\right) = \frac{2x(1-x^2)}{(1+x+x^2)(1-3x+x^2)} = \frac{1}{2}G(x).
+\]
+Dividing by $x$, integrating with $F(0)=1$, and exponentiating gives the result.
+
+\emph{(c)} The generating function $A(x)$ of \oeis{A291824} satisfies $G(x) := x A(x) = x\,\phi(G(x))$ where $\phi(u) = \frac{1-u^{10}}{1-u} = \sum_{j=0}^9 u^j$ satisfies $\phi(0) = 1$. Applying the Lagrange--B\"urmann inversion formula~\cite{FlajoletSedgewick2009} to $H(u) = \log \phi(u)$ yields, for every $n \ge 1$,
+\[
+[x^n]\log A(x) = [x^n]\log \phi(G(x))
+= \frac{1}{n}[u^{n-1}]\,\frac{\phi'(u)}{\phi(u)}\,\phi(u)^n
+= \frac{1}{n^2}[u^{n-1}]\,\frac{d}{du}\bigl(\phi(u)^n\bigr)
+= \frac{1}{n}[u^n]\,\phi(u)^n.
+\]
+Since $[u^n]\phi(u)^n = [u^n](1 + u + \cdots + u^9)^n$ is precisely the number $d_n = \mathrm{A167403}(n)$ of $n$-tuples in $\{0,\dots,9\}^n$ summing to $n$, exponentiation gives $A(x) = \exp(\sum_{n \ge 1} d_n x^n/n)$.
+
+\emph{(d)} Since there are $2^k$ binary words of length $k$ and a finite language selects a subset of words, $L(x) = \prod_{k \ge 1}(1+x^k)^{2^k} = \prod_{k \ge 1} \frac{(1-x^{2k})^{2^k}}{(1-x^k)^{2^k}} = \prod_{m \ge 1}(1-x^m)^{-e_m}$, where $e_m = 2^m$ for odd $m$ and $e_m = 2^m - 2^{m/2}$ for even $m$. The ordinary generating function of $e_m/2$ is
+\[
+\sum_{m=1}^{\infty} \frac{e_m}{2} x^m = \sum_{m=1}^{\infty} 2^{m-1} x^m - \sum_{j=1}^{\infty} 2^{j-1} x^{2j} = \frac{x}{1-2x} - \frac{x^2}{1-2x^2} = \frac{x(1-x)}{(1-2x)(1-2x^2)},
+\]
+which coincides identically with the generating function of $r_m = \mathrm{A007179}(m)$. Thus $e_m = 2 r_m$ for all $m \ge 1$.
+\end{proof}
+
+The remaining four entries in Table~\ref{tab:nonaffine-atlas} are equally transparent:
+\begin{itemize}[leftmargin=1.5em]
+\item \oeis{A126899} $\leftrightarrow$ \oeis{A296515}: the coordination sequence of the $6$-dimensional cyclotomic lattice $\ZZ[\zeta_9]$ has generating function $\frac{(1+x+x^2)^3}{(1-x)^6}$, while the edge count of maximal planar graphs has generating function $x^2 + \frac{3x^3}{(1-x)^2} = x^2\frac{1+x+x^2}{(1-x)^2}$, yielding an exact convolution cube.
+\item \oeis{A032091} $\leftrightarrow$ \oeis{A054549}: similarly, $\frac{1}{(1-x)^5(1+x)^2} = \frac{1}{(1-x)^3(1-x^2)^2}$ cubes identically to $\frac{1}{(1-x)^9(1-x^2)^6}$, linking non-palindromic reversible $4$-black-bead strings to $D_4$-invariant symmetric $9 \times 9$ nonnegative integer matrices (recorded as $p = 1/3$ in the ordered scan convention $F_{\mathrm{A032091}}/(2x^6) = F_{\mathrm{A054549}}^{1/3}$ and equivalently $p = 3$ when cubing the normalized \oeis{A032091} series in our verifier and Lean~4 proof).
+\item \oeis{A394948} $\leftrightarrow$ \oeis{A004113}: letting $A(x) = \sum_{m \ge 1} a_m x^m$ denote the positive-degree part of the 2026 commutative multi-operator monomial sequence of Au and Bremner~\cite{AuBremner2026}, the normalized OGF satisfies $1 + A(x) = \prod_{m \ge 1}(1-x^m)^{-b_m}$ with $b_1=1$ and $b_m = 2a_{m-1}$ ($m \ge 2$), which is the exact defining functional equation (``shifts left and halves under the Euler transform'') of 2-colored rooted trees \oeis{A004113}.
+\item \oeis{A003107} $\leftrightarrow$ \oeis{A192687}: by Stoll's exact characterization of Hofstadter's married sequences~\cite{Stoll2008}, the female minus male difference $\mathrm{A192687}(k-1) = \mathrm{A005378}(k-1) - \mathrm{A005379}(k-1)$ equals $1$ if and only if $k$ is a Fibonacci number ($k = F_i$, $i \ge 2$) and $0$ otherwise, so its Euler transform $\prod_{k \ge 1}(1-x^k)^{-\mathrm{A192687}(k-1)} = \prod_{i \ge 2}(1-x^{F_i})^{-1}$ is identically the Fibonacci partition function \oeis{A003107}.
+\end{itemize}
+
+\subsection{Three Recurring Universal Cross-Domain Bridges}\label{subsec:universal-bridges}
+
+Inspecting the full atlas of proved identities across Sections~\ref{sec:theorems}--\ref{sec:atlas} reveals three recurring structural corridors that repeatedly generate unlinked twins across independent subfields:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \emph{Compact symplectic random matrices $\leftrightarrow$ pattern-avoiding involutions, Young tableaux, and lattice walks:} Under the Weyl integration formula on $\USp(2g)$~\cite{DiaconisShahshahani1994,KedlayaSutherland2009}, trace moments $\mathbb{E}[(\tr A^r)^n]$ are governed by small Hankel--Toeplitz determinants of modified Bessel functions $I_k(2t)$. Shifting the trace variable by an affine translation $\alpha + \beta \tr(A^r)$ multiplies the E.g.f.\ by $e^{\alpha t}$ and rescales $t \mapsto \beta t$, transforming random-matrix moments directly into bounded-height tableaux (\oeis{A049401} $\leftrightarrow$ \oeis{A138349}), reverse-complement involutions avoiding $654321$ or $87654321$ (\oeis{A005558} $\leftrightarrow$ \oeis{A145847}, \oeis{A138541} $\leftrightarrow$ \oeis{A145870}), and constrained $2$D/$3$D walks (\oeis{A302188} $\leftrightarrow$ \oeis{A138354}).
+\item \emph{Boolean logic and circuit enumeration $\leftrightarrow$ chemical graphs, formal languages, and labeled trees:} Propositional truth-table counts for bracketed connectives and fanout-free Boolean circuits satisfy algebraic or autonomous functional equations whose generating functions appear---modulo binomial shifts, OGF reversion, or EGF reversion---in benzenoid chemistry (\oeis{A262543} $\leftrightarrow$ \oeis{A218186}), Motzkin bisections (\oeis{A026945} $\leftrightarrow$ \oeis{A218045}), constrained ternary words (\oeis{A119915} $\leftrightarrow$ \oeis{A218185}), and leaf-parity enumerations of labeled trees (\oeis{A005756} $\leftrightarrow$ \oeis{A090347}).
+\item \emph{Arithmetic and modular functions $\leftrightarrow$ lattice geometry and Picard--Fuchs equations:} Classical arithmetic sequences---modular Hauptmoduln, Piltz divisor functions, and $2$-adic zeta numerators---reappear in geometric and differential-equation contexts after M\"obius, binomial, or convolution-power transformations (\oeis{A005149} $\leftrightarrow$ \oeis{A308836}, \oeis{A007425} $\leftrightarrow$ \oeis{A159297}, \oeis{A126899} $\leftrightarrow$ \oeis{A296515}, \oeis{A037239} $\leftrightarrow$ \oeis{A130188}).
+\end{enumerate}
+
+\subsection{Low-Entropy and Definitional Collisions}\label{subsec:low-entropy}
+
+Scientific honesty requires distinguishing genuinely surprising structural bridges from mathematically valid yet \emph{low-entropy} or \emph{definitional} hits that also pass full-length exact verification and zero-link auditing. Among the 26 audited non-affine twins, three completely unlinked pairs fall into this category:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Definitional prime-list match (\oeis{A062876} $\leftrightarrow$ \oeis{A353155}, \texttt{EGF\_LOG\_CONNECTED}, $r=3, s=1$):} The circle-lattice-point sequence \oeis{A062876} satisfies $a(1)=4$ and $a(n) = 4 p_n$ for $n \ge 2$, so normalizing by $a(1)=4$ produces $1, 3, 5, 7, 11, \dots$, whose exponential logarithm is by definition \oeis{A353155} (``Logarithmic transform of odd primes'').
+\item \emph{Eventually-constant low-entropy match (\oeis{A124504} $\leftrightarrow$ \oeis{A266678}, \texttt{EGF\_LOG\_CONNECTED}, $r=1, s=1$):} Set partitions avoiding blocks of size $3$ (\oeis{A124504}) have E.g.f.\ $\exp(e^x - 1 - x^3/6)$, whose logarithm has coefficients $1, 1, 0, 1, 1, 1, \dots$; this collides with the middle column of the elementary cellular automaton Rule~175 (\oeis{A266678}), which stabilizes immediately at $a(n) = 1$ for all $n \ge 3$.
+\item \emph{Finite-support polynomial match (\oeis{A292748} $\leftrightarrow$ \oeis{A329678}, \texttt{EGF\_REVERSION}, $r=1, s=-1$):} The $4$-good tree sequence \oeis{A292748} is defined via the E.g.f.\ reversion of the degree-$4$ polynomial $x - \frac{x^2}{2!} + \frac{x^3}{3!} - \frac{x^4}{4!}$, so its signed reversion coefficients $(1,1,1,1,0,0,\dots)$ collide trivially with the finite-support Motzkin-excursion sequence \oeis{A329678} (G.f.\ $1 + t + t^2 + t^3$).
+\end{itemize}
+Unlike the finite-prefix impostors of Section~\ref{sec:verification}, these three identities hold for all $n$. Nevertheless, their informational content is minimal because one partner has trivial support or encodes the transform's definition directly. Incorporating an automated complexity filter (such as rejecting eventually constant, periodic, or finite-support partners prior to live auditing) is a straightforward refinement for future catalog-wide discovery runs.

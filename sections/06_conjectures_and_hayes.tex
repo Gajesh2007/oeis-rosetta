@@ -1,0 +1,247 @@
+\section{Resolution of Open OEIS Formula Conjectures and Hayes's 1976 Sequence}\label{sec:conjectures}
+
+A notable byproduct of dialect-blind sequence hashing is that connecting an entry to an unlinked twin in another subfield often imports the exact structural equation needed to settle an open conjecture recorded on one of the entries. In this section we give complete, self-contained, non-circular proofs of three open OEIS formula conjectures (by Peter Bala in 2025 and 2012, and Benjamin Phillabaum in 2011), R.~J. Mathar's 2016 recurrence conjecture on \oeis{A151483}, and a complete all-$n$ theorem closing the exponential generating function and Lagrange-reversion bridge for John~P. Hayes's 1976 Boolean-function sequence \oeis{A005756}. All symbolic identities in this section are independently verified with zero remainder in our reproducible Python suite, and their core analytic and algebraic theorems are formally kernel-checked in Lean~4 (Section~\ref{sec:lean}).
+
+\subsection{Bala's 2025 Operator Conjecture on Increasing Block Graphs (\oeis{A007549})}\label{subsec:bala-2025}
+
+The non-affine \texttt{EGF\_REVERSION} scan linked the Rao--Uppuluri--Carpenter (or complementary Bell) numbers \oeis{A000587}~\cite{RaoUppuluriCarpenter1969} to \oeis{A007549} (increasing rooted connected graphs in which every block is a complete graph), with zero direct or indirect OEIS cross-references. This bridge immediately resolves Peter Bala's February~24, 2025 open conjecture on \oeis{A007549}.
+
+\begin{theorem}[E.g.f.\ reversion \oeis{A000587} $\leftrightarrow$ \oeis{A007549} and Bala's 2025 conjecture]\label{thm:bala-2025}
+Let $a_n = \mathrm{A007549}(n)$ ($n \ge 1$) be the number of increasing rooted connected graphs on $\{1,\dots,n\}$ in which every block is a complete graph, with exponential generating function $A(x) = \sum_{n \ge 1} a_n x^n/n!$, and let $c_n = \mathrm{A000587}(n)$ ($n \ge 0$) be the Rao--Uppuluri--Carpenter numbers with exponential generating function $\sum_{n \ge 0} c_n t^n/n! = \exp(1 - e^t)$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The compositional inverse $A^{-1}(y)$ of $A(x)$ is the integrated complementary Bell exponential generating function:
+\begin{equation}\label{eq:a007549-reversion}
+A^{-1}(y) = \int_0^y \exp(1 - e^t)\,dt = \sum_{n=1}^{\infty} \mathrm{A000587}(n-1)\,\frac{y^n}{n!}.
+\end{equation}
+\item \textup{(Conjecture of Peter Bala, Feb.~24, 2025.)} Letting $D = e^u(1+u)\frac{d}{du}$, every term satisfies
+\begin{equation}\label{eq:bala-2025}
+\mathrm{A007549}(n) = \left. D^{n-1}(e^u)\right|_{u=0} \qquad (n \ge 1).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In an increasing rooted connected graph on $\{1,\dots,n\}$ whose blocks are cliques, the root must carry label $1$. Deleting the root decomposes the remaining $n-1$ labeled vertices into an unordered set of blocks incident to the root; each such block is a complete graph formed by attaching the root to a nonempty unordered set of subgraphs of the same species (each rooted at its unique block-attachment vertex, whose label is minimal within its subgraph because vertex labels increase away from the root). By the symbolic method for labeled combinatorial species~\cite{FlajoletSedgewick2009}, the exponential generating function $A(x) = \sum_{n \ge 1} a_n x^n/n!$ satisfies the autonomous differential equation
+\begin{equation}\label{eq:a007549-ode}
+A'(x) = \exp\!\bigl(e^{A(x)} - 1\bigr), \qquad A(0) = 0.
+\end{equation}
+(Note that~\eqref{eq:a007549-ode} is equivalent to the classical remark on \oeis{A007549} that $A(x)$ shifts left when exponentiated twice.)
+
+\emph{(a)} Writing $y = A(x)$, since $A'(0) = 1 \neq 0$, the inverse formal power series $x = A^{-1}(y)$ satisfies
+\[
+\frac{dx}{dy} = \frac{1}{A'(x)} = \exp(1 - e^y), \qquad x(0) = 0.
+\]
+Integrating from $0$ to $y$ yields $A^{-1}(y) = \int_0^y \exp(1 - e^t)\,dt = \sum_{n \ge 1} c_{n-1} y^n/n!$, proving~\eqref{eq:a007549-reversion}.
+
+\emph{(b)} Define the auxiliary series $u(x) := e^{A(x)} - 1$, so that $u(0) = 0$ and $A'(x) = e^{u(x)}$ by~\eqref{eq:a007549-ode}. Differentiating $u(x)$ via the chain rule gives
+\[
+\frac{du}{dx} = e^{A(x)} A'(x) = (1 + u)\,e^u.
+\]
+Therefore, on any smooth function of $u(x)$, differentiation with respect to $x$ acts as the first-order operator
+\[
+\frac{d}{dx} = \frac{du}{dx}\,\frac{d}{du} = e^u(1+u)\,\frac{d}{du} = D.
+\]
+By induction on $n \ge 1$, the $n$-th derivative of $A(x)$ equals $A^{(n)}(x) = \frac{d^{n-1}}{dx^{n-1}}\bigl(A'(x)\bigr) = D^{n-1}(e^u)\big|_{u = u(x)}$. Evaluating at $x = 0$ (where $u(0) = 0$) gives $a_n = A^{(n)}(0) = D^{n-1}(e^u)\big|_{u=0}$, establishing~\eqref{eq:bala-2025}.
+\end{proof}
+
+\subsection{Bala's 2012 Dobi\'nski Conjecture on Ladder-Graph Colorings (\oeis{A207864})}\label{subsec:bala-2012}
+
+In the Wave~2 Jacobi continued fraction harvest (Rank~35), the central Peirce numbers \oeis{A094577}~\cite{Peirce1880} collided under the $+1$-binomial transform with \oeis{A207864}, which enumerates proper colorings (up to color permutations, i.e., stable vertex partitions) of the $n \times 2$ ladder graph $L_n = P_n \square K_2$. The entry \oeis{A207864} has carried since March~12, 2012 an unproved Dobi\'nski-type observation by Peter Bala (``It appears that...''). Combining the elementary chromatic polynomial of $L_{n+1}$ with a two-step Dobi\'nski index shift proves both Bala's 2012 formula and the binomial bridge to \oeis{A094577}.
+
+\begin{theorem}[Binomial bridge \oeis{A094577} $\leftrightarrow$ \oeis{A207864} and Bala's 2012 conjecture]\label{thm:bala-2012}
+Let $\mathrm{A207864}(n)$ ($n \ge 1$) be the number of stable vertex partitions of the $n$-rung ladder graph $L_n = P_n \square K_2$, and let $\mathrm{A094577}(n)$ ($n \ge 0$) be the central Peirce numbers (set partitions of $\{1,\dots,2n+1\}$ in which $n+1$ is minimal in its block). Then for every integer $n \ge 0$,
+\begin{equation}\label{eq:bala-2012}
+\mathrm{A207864}(n+1)
+\;=\; \frac{1}{e}\sum_{m=0}^{\infty} \frac{(1 + m + m^2)^n}{m!}
+\;=\; \sum_{j=0}^{n} \binom{n}{j}\,\mathrm{A094577}(j).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first derive the chromatic polynomial $\chi_{L_{n+1}}(x)$ of the $(n+1)$-rung ladder graph $L_{n+1}$ directly by induction on $n \ge 0$. For $n = 0$, $L_1 \cong K_2$ has $\chi_{L_1}(x) = x(x-1)$. Given any proper $x$-coloring of $L_r$ whose rightmost rung has distinct colors $(c_1, c_2)$, we extend it to rung $r+1$ with colors $(d_1, d_2)$ subject to $d_1 \neq c_1$, $d_2 \neq c_2$, and $d_1 \neq d_2$:
+\begin{itemize}[leftmargin=1.5em]
+\item If $d_1 = c_2$ ($1$ choice), then $d_2$ may be any color other than $c_2$ ($x - 1$ choices).
+\item If $d_1 \notin \{c_1, c_2\}$ ($x - 2$ choices), then $d_2$ may be any color other than $c_2$ and $d_1$ ($x - 2$ choices).
+\end{itemize}
+Thus every proper $x$-coloring of $L_r$ extends in $(x-1) + (x-2)^2 = x^2 - 3x + 3$ ways to $L_{r+1}$, proving
+\[
+\chi_{L_{n+1}}(x) = x(x-1)(x^2 - 3x + 3)^n \qquad (n \ge 0).
+\]
+
+Now let $p_r(G)$ denote the number of stable partitions of a graph $G$ into exactly $r$ nonempty independent blocks. Since an ordered proper $x$-coloring using exactly $r$ colors assigns $r$ distinct colors out of $x$ to the $r$ blocks, we have the falling-factorial expansion $\chi_G(x) = \sum_{r \ge 0} p_r(G)\,x^{\underline{r}}$, while the total number of stable partitions is $\sum_{r \ge 0} p_r(G)$. Define the linear functional $\Lambda : \QQ[x] \to \QQ$ on the falling-factorial basis by $\Lambda(x^{\underline{r}}) = 1$ for all $r \ge 0$. Because $x^m = \sum_{r=0}^m S_2(m,r)\,x^{\underline{r}}$, $\Lambda(x^m) = B_m$ is the $m$-th Bell number, and by Dobi\'nski's identity $B_m = \frac{1}{e}\sum_{k \ge 0} k^m/k!$ we have $\Lambda(f(x)) = \frac{1}{e}\sum_{k=0}^{\infty} f(k)/k!$ for every polynomial $f \in \QQ[x]$. Applying $\Lambda$ to $\chi_{L_{n+1}}(x)$ yields
+\[
+\mathrm{A207864}(n+1) = \Lambda\bigl(\chi_{L_{n+1}}(x)\bigr) = \frac{1}{e}\sum_{k=0}^{\infty} \frac{k(k-1)(k^2 - 3k + 3)^n}{k!}.
+\]
+The summands at $k=0$ and $k=1$ vanish identically. Substituting $k = m + 2$ ($m \ge 0$), we observe that $\frac{(m+2)(m+1)}{(m+2)!} = \frac{1}{m!}$ and $(m+2)^2 - 3(m+2) + 3 = m^2 + m + 1 = 1 + m(m+1)$. Therefore
+\[
+\mathrm{A207864}(n+1) = \frac{1}{e}\sum_{m=0}^{\infty} \frac{(1 + m + m^2)^n}{m!},
+\]
+which proves Peter Bala's March~2012 Dobi\'nski conjecture (with absolute convergence for every $n \ge 0$ by factorial decay). Expanding $(1 + m(m+1))^n = \sum_{j=0}^n \binom{n}{j}(m(m+1))^j$ and applying the central Peirce representation---in a partition of $\{1,\dots,2j+1\}$ in which $j+1$ is minimal in its block, choosing which $r$ of the $j$ larger elements stay outside that distinguished block and partitioning them together with $\{1,\dots,j\}$ gives $\mathrm{A094577}(j) = \sum_{r=0}^j \binom{j}{r} B_{j+r} = \Lambda\bigl((x^2+x)^j\bigr) = \frac{1}{e}\sum_{m=0}^{\infty} \frac{(m(m+1))^j}{m!}$---immediately yields the second equality in~\eqref{eq:bala-2012}.
+\end{proof}
+
+\subsection{Phillabaum's 2011 Bessel Conjecture on First-Octant Walks (\oeis{A005558})}\label{subsec:phillabaum-2011}
+
+Rank~1 of the Wave~2 Jacobi continued fraction harvest paired \oeis{A005558} ($n$-step square-lattice walks remaining in the first octant $0 \le y \le x$~\cite{Guy2000,Niederhausen2005}) with the completely unlinked sequence \oeis{A145847} (reverse-complement invariant involutions of length $2n$ avoiding $654321$~\cite[\S 7, Theorem~7.2(i)]{Egge2010}) via the $+1$-binomial transform. Since February~25, 2011, \oeis{A005558} has carried an unproved Bessel exponential generating function conjectured by Benjamin Phillabaum. We prove Phillabaum's conjecture directly from the closed form for first-octant walks via Watson's Bessel product identity, establish the binomial bridge to \oeis{A145847}, and clarify its exact relationship to a subsequent November~2025 Catalan-product formula by Peter Bala.
+
+\begin{theorem}[Phillabaum's 2011 conjecture on \oeis{A005558} and binomial bridge to \oeis{A145847}]\label{thm:phillabaum-2011}
+Let $a_n = \mathrm{A005558}(n)$ ($n \ge 0$) be the number of $n$-step walks on $\ZZ^2$ starting at $(0,0)$ and remaining in the octant $0 \le y \le x$, and let $b_n = \mathrm{A145847}(n)$ ($n \ge 0$) be the number of reverse-complement invariant involutions of length $2n$ avoiding decreasing subsequences of length $6$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \textup{(Conjecture of Benjamin Phillabaum, Feb.~25, 2011.)} The exponential generating function of \oeis{A005558} is
+\begin{equation}\label{eq:phillabaum-egf}
+\sum_{n=0}^{\infty} \mathrm{A005558}(n)\,\frac{t^n}{n!} = \frac{I_1(2t)\bigl(I_0(2t) + I_1(2t)\bigr)}{t}.
+\end{equation}
+\item For every integer $n \ge 0$,
+\begin{equation}\label{eq:a005558-a145847}
+\mathrm{A145847}(n) = \sum_{k=0}^{n} \binom{n}{k}\,\mathrm{A005558}(k).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} By the reflection-principle enumeration of walks in the first octant~\cite{Guy2000,Niederhausen2005} (recorded in closed form by Paul~D. Hanna on \oeis{A005558}), $a_0 = 1$ and for all $n \ge 1$,
+\[
+a_n = \binom{n+1}{\lceil n/2 \rceil}\binom{n}{\lfloor n/2 \rfloor} - \binom{n+1}{\lceil (n-1)/2 \rceil}\binom{n}{\lfloor (n-1)/2 \rfloor}.
+\]
+We evaluate $a_n$ separately for even and odd indices and compare against Watson's Bessel product expansion~\eqref{eq:watson-product}. For even $n = 2k \ge 0$ (with the standard convention $\binom{0}{-1} = 0$), using $\binom{2k}{k} - \binom{2k}{k-1} = \frac{(2k)!}{k!(k+1)!}$, we obtain
+\[
+a_{2k} = \binom{2k+1}{k}\left[\binom{2k}{k} - \binom{2k}{k-1}\right]
+= \frac{(2k+1)!}{k!(k+1)!}\cdot\frac{(2k)!}{k!(k+1)!}
+= (2k)!\,\frac{(2k+1)!}{k!^2\,(k+1)!^2},
+\]
+which by~\eqref{eq:watson-product} with $(\mu,\nu) = (1,0)$ equals $(2k)!\,[t^{2k}]\bigl(I_1(2t)I_0(2t)/t\bigr)$. Similarly, for odd $n = 2k+1 \ge 0$, using $\binom{2k+2}{k+1} - \binom{2k+2}{k} = \frac{(2k+2)!}{(k+1)!(k+2)!}$, we obtain
+\begin{align*}
+a_{2k+1} &= \binom{2k+1}{k}\left[\binom{2k+2}{k+1} - \binom{2k+2}{k}\right]
+= \frac{(2k+1)!}{k!(k+1)!}\cdot\frac{(2k+2)!}{(k+1)!(k+2)!} \\
+&= (2k+1)!\,\frac{(2k+2)!}{k!\,(k+1)!^2\,(k+2)!},
+\end{align*}
+which by~\eqref{eq:watson-product} with $(\mu,\nu) = (1,1)$ equals $(2k+1)!\,[t^{2k+1}]\bigl(I_1(2t)^2/t\bigr)$. Since $I_1(2t)I_0(2t)/t$ is even and $I_1(2t)^2/t$ is odd, summing over all $n \ge 0$ proves~\eqref{eq:phillabaum-egf}.
+
+\emph{(b)} Multiplying~\eqref{eq:phillabaum-egf} by $e^t$ gives
+\[
+e^t \sum_{n=0}^{\infty} a_n \frac{t^n}{n!} = \left(e^t\,\frac{I_1(2t)}{t}\right)\bigl(I_0(2t) + I_1(2t)\bigr).
+\]
+The first factor is the Motzkin E.g.f.\ $\sum_{j \ge 0} M_j t^j/j!$, while the second factor is the E.g.f.\ of the central binomial sequence $\mathrm{A001405}(m) = \binom{m}{\lfloor m/2 \rfloor}$ (since $[t^{2k}/(2k)!]I_0(2t) = \binom{2k}{k}$ and $[t^{2k+1}/(2k+1)!]I_1(2t) = \binom{2k+1}{k}$). Extracting $[t^n/n!]$ yields $\sum_{j=0}^n \binom{n}{j} M_j \binom{n-j}{\lfloor (n-j)/2 \rfloor}$, which coincides with Egge's exact formula for $b_n = \mathrm{A145847}(n)$~\cite[\S 7, Theorem~7.2(i)]{Egge2010}, proving~\eqref{eq:a005558-a145847}.
+\end{proof}
+
+\begin{remark}[Equivalence to Bala's November 2025 Catalan-product E.g.f.]\label{rem:bala-kummer}
+On November~5, 2025, Peter Bala added an alternative E.g.f.\ to \oeis{A005558} without noting its equivalence to Phillabaum's 2011 conjecture (this observation is not counted as an additional conjecture target):
+\[
+E_{\mathrm{Bala}}(t) = \left(\sum_{n=0}^{\infty} C_{n+1}\,\frac{t^n}{n!}\right)\left(\sum_{n=0}^{\infty} (-1)^n C_n\,\frac{t^n}{n!}\right).
+\]
+The two expressions are identically equal via Kummer's confluent hypergeometric transformation. Specifically, $y_1(t) = \sum_{n \ge 0}(-1)^n C_n t^n/n! = {}_1F_1(\tfrac12; 2; -4t)$ satisfies $(n+2)c_{n+1} = -2(2n+1)c_n$, i.e., $t y_1'' + (4t+2)y_1' + 2y_1 = 0$ with $y_1(0) = 1$, whose indicial roots at $t=0$ are $\{0,-1\}$; direct substitution confirms that $e^{-2t}(I_0(2t)+I_1(2t))$ solves the same ODE with value $1$ at $t=0$, so $y_1(t) = e^{-2t}(I_0(2t)+I_1(2t))$ by Frobenius uniqueness. Likewise, $y_2(t) = \sum_{n \ge 0} C_{n+1} t^n/n! = {}_1F_1(\tfrac32; 3; 4t)$ solves $t y_2'' + (3-4t)y_2' - 6y_2 = 0$ (indicial roots $\{0,-2\}$) with $y_2(0)=1$, matching $e^{2t} I_1(2t)/t$. Upon multiplying $y_1(t)y_2(t)$, the exponential factors $e^{-2t}$ and $e^{2t}$ cancel identically, recovering~\eqref{eq:phillabaum-egf}.
+\end{remark}
+
+\subsection{Mathar's 2016 Recurrence Conjecture on Quarter-Plane Walks (\oeis{A151483})}\label{subsec:mathar-2016}
+
+Rank~20 of Stage~II (Table~\ref{tab:cycle3-ledger}) proved that \oeis{A151483} ($n$-step walks in $\NN^2$ starting at $(0,0)$ and ending on the vertical axis with the six-step set of Theorem~\ref{thm:baxter-bridge}) is the $(s=-1, c=6)$ transform of \oeis{A069731} (unicursal planar maps rooted at a vertex of odd valency, $\mathrm{A069731}(k) = 2^{k-2} C_{k+1}$). This resolves R.~J. Mathar's June~14, 2016 recurrence conjecture on \oeis{A151483}.
+
+\begin{corollary}[Mathar's 2016 recurrence conjecture on \oeis{A151483}]\label{cor:mathar-2016}
+Let $a_n = \mathrm{A151483}(n)$ ($n \ge 0$). Then for every integer $n \ge 0$,
+\[
+a_n = \sum_{k=0}^{n} (-1)^k 6^{n-k}\binom{n}{k}\mathrm{A069731}(k+1) = \sum_{k=0}^{n} (-1)^k 6^{n-k} 2^{k-1}\binom{n}{k} C_{k+2},
+\]
+and for all $n \ge 2$ the sequence satisfies Mathar's conjectured recurrence
+\begin{equation}\label{eq:mathar-2016}
+(n+3)a_n - 4n\,a_{n-1} - 12(n-1)\,a_{n-2} = 0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Applying $(s=-1, c=6)$ to the generating function $F_1(x) = \sum_{k \ge 0}\mathrm{A069731}(k+1)x^k = \frac{1 - 4x - 8x^2 - \sqrt{1-8x}}{32x^3}$ yields $\frac{1}{1-6z}F_1\bigl(\frac{-z}{1-6z}\bigr) = \frac{(1-6z)\sqrt{1-4z-12z^2} - 4z^2 + 8z - 1}{32z^3}$, which equals the proved generating function $F_2(z) = \sum_{n \ge 0} a_n z^n$ of \oeis{A151483}~\cite{BousquetMelouMishna2010,BostanChyzak2017} identically (verified algebraically under the rationalizing substitution $z = (w^2+2w)/(6w^2+12w+8)$). Differentiating $F_2(z)$ directly verifies the first-order inhomogeneous differential identity
+\[
+\bigl(z F_2'(z) + 3 F_2(z) - 3 - 4z\bigr) - 4z\bigl(z F_2'(z) + F_2(z) - 1\bigr) - 12z^2\bigl(z F_2'(z) + F_2(z)\bigr) = 0.
+\]
+Extracting the coefficient of $z^n$ for every $n \ge 2$ gives~\eqref{eq:mathar-2016}.
+\end{proof}
+
+\subsection{Hayes's 1976 Fanout-Free Boolean Functions and Labeled-Tree Leaf Parity (\oeis{A005756} \texorpdfstring{$\leftrightarrow$}{<->} \oeis{A090347})}\label{subsec:hayes-1976}
+
+Perhaps the most striking discovery of the non-affine \texttt{EGF\_REVERSION} scan is the completely unlinked collision between John~P. Hayes's 1976 enumeration of non-degenerate fanout-free Boolean functions of $n$ variables having AND-rank~$2$ (\oeis{A005756}~\cite{Hayes1976}, whose OEIS entry records \texttt{Column 2 of A225171} and cites Hayes's Theorem~3 recurrence, while listing no generating function and no cross-reference to \oeis{A090347} or \oeis{A000311}) and \oeis{A090347} (the excess of labeled trees on $n$ vertices with an even number of leaves over those with an odd number of leaves). We establish a complete, self-contained all-$n$ proof of both the explicit Lambert-$W$ / Schr\"oder exponential generating function of \oeis{A005756} and its exact compositional reversion equivalence to \oeis{A090347}.
+
+\begin{theorem}[Closed-form E.g.f.\ for Hayes's 1976 \oeis{A005756} and E.g.f.\ reversion to \oeis{A090347}]\label{thm:hayes-1976}
+Let $W(u) = \sum_{n \ge 1} \mathrm{A000311}(n)\frac{u^n}{n!}$ be the exponential generating function for Schr\"oder's fourth problem~\cite{Schroder1870,Stanley1999}, uniquely determined in $u\QQ[[u]]$ by
+\begin{equation}\label{eq:schroder-eq}
+2 W(u) - e^{W(u)} + 1 = u, \qquad
+W(u) = \frac{u - 1}{2} - W_0\!\left(-\frac{1}{2}e^{(u-1)/2}\right),
+\end{equation}
+where $W_0$ denotes the principal branch of the Lambert~$W$ function. Define the shifted exponential generating functions
+\[
+F(t) := \sum_{n=2}^{\infty} \mathrm{A005756}(n)\,\frac{t^{n-1}}{(n-1)!}, \qquad
+E(x) := \sum_{n=2}^{\infty} \mathrm{A090347}(n)\,\frac{x^{n-1}}{(n-1)!},
+\]
+and the leading-$1$ normalized series $H(t) := \tfrac{1}{4} F(t) = t + 3t^2 + \cdots$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \textup{(Closed-form E.g.f.s for Hayes's \oeis{A005756}.)} For all $n \ge 2$,
+\begin{align}
+\sum_{n=2}^{\infty} \mathrm{A005756}(n)\,\frac{t^n}{n!} &= \frac{W(2t)^2}{2}, \label{eq:hayes-unshifted} \\
+F(t) = \sum_{n=2}^{\infty} \mathrm{A005756}(n)\,\frac{t^{n-1}}{(n-1)!} &= \frac{2 W(2t)}{2 - e^{W(2t)}} = \frac{2 W(2t)}{1 + 2t - 2 W(2t)}. \label{eq:hayes-shifted}
+\end{align}
+\item \textup{(Lagrange representation for \oeis{A090347}.)} Let $y(x) = -x - x^2 - \tfrac{1}{2}x^3 - \cdots \in x\QQ[[x]]$ be the unique formal power series satisfying $y(x) = x\bigl(e^{y(x)} - 2\bigr)$ (equivalently $x = \frac{y}{e^y - 2}$). Then
+\begin{equation}\label{eq:a090347-egf}
+E(x) = e^{y(x)} - 2y(x) - 1.
+\end{equation}
+\item \textup{(All-$n$ E.g.f.\ reversion bridge \oeis{A005756} $\leftrightarrow$ \oeis{A090347}.)} As formal power series,
+\begin{equation}\label{eq:hayes-reversion}
+F(t) = -2\,E^{-1}(-2t),
+\end{equation}
+and equivalently, for the normalized series $H(t) = \tfrac{1}{4}F(t)$,
+\begin{equation}\label{eq:hayes-reversion-norm}
+H(t) = -\frac{1}{2}\,E^{-1}(-2t)
+\quad\Longleftrightarrow\quad
+H^{-1}(w) = -\frac{1}{2}\,E(-2w) = \sum_{n=2}^{\infty} (-2)^{n-2}\mathrm{A090347}(n)\,\frac{w^{n-1}}{(n-1)!}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(a)} Let $T(n,k)$ ($1 \le k \le n$, recorded as triangle \oeis{A225171}) denote the number of non-degenerate fanout-free Boolean functions of $n$ labeled variables $\{x_1,\dots,x_n\}$ having AND-rank~$k$, so that $\mathrm{A005756}(n) = T(n,2)$ for $n \ge 2$ and $T(1,1) = 2$ (counting the two single-variable functions $x_1$ and $\bar{x}_1$). By Hayes's canonical alternating AND/OR tree decomposition~\cite[Theorem~3]{Hayes1976}, every non-degenerate fanout-free Boolean function of $n \ge 2$ variables with AND-rank $k \ge 2$ decomposes uniquely as an unordered conjunction of $k$ fanout-free subfunctions on disjoint nonempty variable blocks, each subfunction having AND-rank~$1$. By the exponential formula for labeled sets~\cite{FlajoletSedgewick2009}, letting $g(t) = \sum_{n \ge 1} T(n,1)\,t^n/n!$ (enumerated by \oeis{A225170}), the exponential generating function of column $k$ is $g(t)^k/k!$ for every $k \ge 1$, giving the bivariate exponential generating function
+\[
+\sum_{n=1}^{\infty}\sum_{k=1}^{n} T(n,k)\,y^k\,\frac{t^n}{n!} = \exp\bigl(y\,g(t)\bigr) - 1,
+\]
+and the exact recurrence $T(n,k) = \frac{1}{k}\sum_{j=1}^{n-k+1}\binom{n}{j}T(j,1)T(n-j,k-1)$ for $2 \le k \le n$. On the other hand, for $n \ge 2$, a fanout-free function has AND-rank~$1$ if and only if its top gate is OR (with OR-rank $\ge 2$); complementing the output via De~Morgan's law establishes a bijection between AND-rank~$1$ functions and functions of AND-rank $k \ge 2$, so $T(n,1) = \sum_{k=2}^{n} T(n,k)$ for all $n \ge 2$. Summing over $n \ge 1$ in E.g.f.\ space yields
+\[
+g(t) = 2t + \sum_{k=2}^{\infty} \frac{g(t)^k}{k!} = 2t + e^{g(t)} - 1 - g(t)
+\quad\Longleftrightarrow\quad
+2g(t) - e^{g(t)} + 1 = 2t.
+\]
+Comparing with~\eqref{eq:schroder-eq} gives $g(t) = W(2t)$. To verify the Lambert-$W$ representation in~\eqref{eq:schroder-eq}, set $L(u) = W_0\bigl(-\tfrac12 e^{(u-1)/2}\bigr)$, which satisfies $L e^L = -\tfrac12 e^{(u-1)/2}$ and $L(0) = -\tfrac12 > -1$ (strictly on the principal branch). Then $\widetilde{W}(u) := \frac{u-1}{2} - L(u)$ satisfies $\widetilde{W}(0) = 0$ and $e^{\widetilde{W}(u)} = e^{(u-1)/2} e^{-L(u)} = -2 L(u)$, whence $2\widetilde{W}(u) - e^{\widetilde{W}(u)} + 1 = (u-1 - 2L) + 2L + 1 = u$. Taking column $k=2$ of $\exp(y W(2t)) - 1$ immediately proves~\eqref{eq:hayes-unshifted}. Differentiating $2g(t) - e^{g(t)} + 1 = 2t$ yields $(2 - e^{g(t)})g'(t) = 2$, so differentiating~\eqref{eq:hayes-unshifted} gives
+\[
+F(t) = \frac{d}{dt}\!\left(\frac{g(t)^2}{2}\right) = g(t)g'(t) = \frac{2 W(2t)}{2 - e^{W(2t)}} = \frac{2 W(2t)}{1 + 2t - 2 W(2t)},
+\]
+where the final equality substitutes $e^{W(2t)} = 2W(2t) + 1 - 2t$, proving~\eqref{eq:hayes-shifted}.
+
+\emph{(b)} From the Stirling-number enumeration of labeled trees by leaf count (recorded on \oeis{A090347}), for every $n \ge 2$,
+\[
+\mathrm{A090347}(n) = \sum_{k=0}^{n} (-1)^k\,\frac{n!}{k!}\,S_2(n-2, n-k).
+\]
+Setting $m = n - k$ (with $0 \le m \le n-2$) and applying the classical identity $m!\,S_2(n-2, m) = (n-2)!\,[z^{n-2}](e^z - 1)^m$ yields
+\begin{align*}
+\mathrm{A090347}(n)
+&= \sum_{m=0}^{n-2} (-1)^{n-m}\binom{n}{m}\bigl(m!\,S_2(n-2,m)\bigr) \\
+&= (n-2)!\,[z^{n-2}]\sum_{m=0}^{n}\binom{n}{m}(-1)^{n-m}(e^z - 1)^m
+= (n-2)!\,[z^{n-2}](e^z - 2)^n.
+\end{align*}
+Now set $r = n - 1 \ge 1$, $\phi(z) := e^z - 2$ (so $\phi(0) = -1 \neq 0$), and $\Psi(z) := e^z - 2z - 1$ (so $\Psi(0) = 0$ and $\Psi'(z) = \phi(z)$). Then for every $r \ge 1$,
+\[
+[x^r] E(x) = \frac{\mathrm{A090347}(r+1)}{r!} = \frac{1}{r}[z^{r-1}](e^z - 2)^{r+1} = \frac{1}{r}[z^{r-1}]\,\Psi'(z)\,\phi(z)^r.
+\]
+By the Lagrange--B\"urmann inversion formula~\cite{FlajoletSedgewick2009}, $E(x) = \Psi(y(x)) = e^{y(x)} - 2y(x) - 1$, where $y(x) = -x - x^2 - \tfrac{1}{2}x^3 - \cdots$ is the unique formal power series satisfying $y(x) = x\,\phi(y(x)) = x(e^{y(x)} - 2)$, proving~\eqref{eq:a090347-egf}.
+
+\emph{(c)} To invert $u = E(x) = e^y - 2y - 1$ (where $y = y(x)$ satisfies $x = \frac{y}{e^y - 2}$), rewrite the relation as
+\[
+2y - e^y + 1 = -u.
+\]
+Comparing with~\eqref{eq:schroder-eq} gives $y = W(-u)$ as formal power series in $u$. Substituting $y = W(-u)$ into $x = \frac{y}{e^y - 2}$ yields the exact compositional inverse
+\[
+E^{-1}(u) = \frac{W(-u)}{e^{W(-u)} - 2} = -\frac{W(-u)}{2 - e^{W(-u)}}.
+\]
+Evaluating at $u = -2t$ and comparing with~\eqref{eq:hayes-shifted} gives
+\[
+-2\,E^{-1}(-2t) = \frac{2 W(2t)}{2 - e^{W(2t)}} = F(t),
+\]
+proving~\eqref{eq:hayes-reversion}. Finally, dividing by $4$ gives $H(t) = \tfrac{1}{4}F(t) = -\tfrac{1}{2}E^{-1}(-2t)$, and inverting both sides yields $H^{-1}(w) = -\tfrac{1}{2}E(-2w) = \sum_{n \ge 2}(-2)^{n-2}\mathrm{A090347}(n)\frac{w^{n-1}}{(n-1)!}$, establishing~\eqref{eq:hayes-reversion-norm}.
+\end{proof}
+
+\begin{remark}[Attribution and OEIS record context]\label{rem:hayes-attribution}
+The auxiliary triangle \oeis{A225171} already records both Peter Luschny's 2016 Bell-transform connection to \oeis{A225170} and Andrew Howroyd's March~2025 bivariate exponential generating function $\exp(y W(2t)) - 1$, from which the unshifted formula~\eqref{eq:hayes-unshifted} follows as column $k=2$. However, the primary entry \oeis{A005756} for Hayes's 1976 sequence lists neither a closed-form generating function nor any cross-reference to \oeis{A090347} or \oeis{A000311} (recording only that it is column~$2$ of \oeis{A225171} and citing Hayes's recurrence); both the shifted Lambert-$W$ identity~\eqref{eq:hayes-shifted} and the all-$n$ E.g.f.\ reversion theorem~\eqref{eq:hayes-reversion}--\eqref{eq:hayes-reversion-norm} linking fanout-free Boolean functions to leaf parity in labeled trees are new and unlinked on the OEIS.
+\end{remark}

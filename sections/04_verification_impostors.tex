@@ -1,0 +1,149 @@
+\section{Multi-Stage Verification, Live OEIS Auditing, and Finite-Prefix Impostors}
+\label{sec:verification}
+
+A modular collision over a $16$-term prefix is never a theorem; it is merely an efficient proposal mechanism.  Even exact equality across every term published in the OEIS can fail at higher index, as we prove quantitatively below.  To prevent finite-prefix artifacts, self-referential title duplicates, or implementation bugs from entering our results, every candidate pair passes through a strict four-stage verification funnel: (i)~exact rational parameter reconstruction and full-length arbitrary-precision verification over \texttt{stripped.gz}; (ii)~lexical filtering and cross-domain conceptual distance scoring; (iii)~rate-limited live OEIS JSON cross-reference auditing; and (iv)~mandatory negative-control diagnostics and all-$n$ symbolic proof (Sections~\ref{sec:theorems}--\ref{sec:conjectures}).
+
+\subsection{Rational Reconstruction and Exact Full-Length Verification}
+
+\subsubsection{Affine and Scale J-Fraction Parameters}
+Given two sequences $A_1, A_2$ colliding under $\mathcal{K}_{\mathrm{prim}}$ in Section~\ref{sec:jcf}, equation~\eqref{eq:cl-recovery} yields candidate residues $c_{\bmod}, \lambda_{\bmod} \in \FF_P$ ($P = 2^{61} - 1$).  To lift a modular residue $u \in \FF_P$ back to a small exact rational number $p/q \in \QQ$, we apply Wang's Euclidean rational reconstruction algorithm~\cite{Wang1981} (\texttt{rational\_reconstruct} in \texttt{verify\_full\_sequences.py}): starting from $(r_0, r_1) = (P, u)$ and $(t_0, t_1) = (0, 1)$, we iterate the extended Euclidean step $(r_{k+1}, t_{k+1}) = (r_{k-1} - q_k r_k,\, t_{k-1} - q_k t_k)$ with $q_k = \lfloor r_{k-1}/r_k \rfloor$ until $r_k \le \lfloor\sqrt{P/2}\rfloor \approx 1.07 \times 10^9$.  Normalizing $t_k > 0$, we accept $p/q = r_k / t_k$ if and only if $|r_k| \le B$, $t_k \le B$, $\gcd(|r_k|, t_k) = 1$, and $r_k \equiv u t_k \pmod{P}$ (with bound $B = 1{,}000$, which satisfies $2B^2 < P$ and therefore guarantees uniqueness among rationals of height at most $B$ with invertible denominator, rather than an unrestricted all-rational search).  In Stage~I, $0$ of the $2{,}075$ zero-word-overlap primary pairs failed rational reconstruction.
+
+For scale-invariant collisions under $\mathcal{K}_{\mathrm{scale}}$, we first reconstruct $s^2 = \beta_1^{(2)} (\beta_1^{(1)})^{-1} \bmod P$ via Wang's algorithm ($B = 1{,}000$), require $s^2 \in \QQ_{>0}$ to be an exact rational square via integer square roots, and test both signs $\pm s$ against the compatibility condition $\alpha_k^{(2)} - \alpha_{k-1}^{(2)} \equiv s(\alpha_k^{(1)} - \alpha_{k-1}^{(1)}) \pmod{P}$ ($2 \le k \le 7$) before reconstructing $c$ and $\lambda$.
+
+Once exact rational parameters $(s, c, \lambda) \in \QQ^\times \times \QQ \times \QQ$ are recovered, we strip leading zeros from the raw OEIS entries in \texttt{stripped.gz}, normalize both sequences by their first nonzero terms $v_0^{(1)}, v_0^{(2)}$ inside Python's arbitrary-precision \texttt{fractions.Fraction}, apply $\mathcal{T}_{s,c,\lambda}$ in exact rational arithmetic, and check equality term by term across the common stored length in \texttt{stripped.gz} (explicitly capped at $120$ terms in \texttt{verify\_full\_sequences.py}, distinct from longer external OEIS \texttt{b}-files such as \oeis{A005756}'s $199$-term \texttt{b}-file covering indices $2$--$200$).  Of the $2{,}075$ primary zero-overlap pairs tested in Stage~I, $120$ failed exact arbitrary-precision checking, leaving $1{,}955$ pairs matching across all tested terms ($1{,}730$ with $\ge 20$ common terms; $582$ with two non-formula descriptive titles).  Among the $216$ descriptive scale-invariant candidate pairs, $199$ verified across all tested terms while $17$ were rejected by the scale verification procedure---a combined bucket encompassing parameter-recovery/selection failures (such as non-square or out-of-height-bound $s^2$ or failing sign compatibility) alongside exact-checking mismatches, rather than $17$ separately tabulated numerical discrepancies.
+
+\subsubsection{Non-Affine Exact Verification}
+In the non-affine scan (\texttt{oeis\_new\_transforms.py}), every zero-overlap descriptive modular collision is recomputed from the raw OEIS integers in exact \texttt{Fraction} arithmetic using exact analogues of~\eqref{eq:ogf-rev-rec}--\eqref{eq:egf-log-rec} across the common \texttt{stripped.gz} length capped at $40$ terms for $O(N^3)$ reversion and $60$ terms for $O(N^2)$ transforms (taking the minimum common length before dropping the leading term on shifted outputs; e.g., \oeis{A064911}/\oeis{A199331} have $102$ and $77$ terms in \texttt{stripped.gz} but $60$ comparisons, and \oeis{A078678}/\oeis{A301773} have $29$ comparable outputs with $28$ checked in the scan).  To test $u_i = r s^i v_i$ without modular ambiguity, let $k_1 < k_2$ be the first two common nonzero indices and $d = k_2 - k_1$.  We compute the exact rational $s^d = (u_{k_2}/v_{k_2}) / (u_{k_1}/v_{k_1})$, propose rational $d$-th root candidates $\pm s$ (note that while the \emph{acceptance} check $s^d = (u_{k_2}/v_{k_2}) / (u_{k_1}/v_{k_1})$ and $u_i = r s^i v_i$ is exact in \texttt{Fraction} arithmetic, the initial root guess in the archived scan used floating-point \texttt{pow}, which can miss roots exceeding $53$-bit double precision such as $(2^{53}+1)^2$; an integer $d$-th-root routine eliminates that recall limitation), set $r = (u_{k_1}/v_{k_1}) s^{-k_1}$, and require exact equality $u_i = r s^i v_i$ at every index $0 \le i < L$ together with bounded parameter height ($|r|_{\mathrm{num}}, r_{\mathrm{den}}, |s|_{\mathrm{num}}, s_{\mathrm{den}} \le 1{,}000$; for \texttt{OGF\_CONV\_POWER}, $|p|_{\mathrm{num}}, p_{\mathrm{den}} \le 100$ with $p = r/s \neq 1$).  As shown in Table~\ref{tab:nonaffine-stats}, this exact stage eliminated $6{,}956$ directed family-record divergences out of $8{,}830$ tested hits.
+
+\subsection{Lexical Filtering and Cross-Domain Distance Scoring}
+
+Many true OEIS collisions are mathematically trivial: an entry may explicitly be defined as the binomial transform, row sum, or shift of another, or both entries may describe minor variants within the same subfield.  To surface genuinely unexpected cross-field bridges prior to making any network request, we enforce three purely local filters on \texttt{names.gz}:
+
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Zero content-word and reference overlap}: From each title we extract all explicit A-number references $R(t)$ and all alphabetic tokens of length at least~$3$, apply simple plural stemming, and strip a curated list of $140$ domain-neutral mathematical stopwords (such as \texttt{number}, \texttt{sequence}, \texttt{expansion}, \texttt{generating}, \texttt{function}, \texttt{binomial}, \texttt{invert}, \texttt{triangle}, \texttt{polynomial}, \texttt{coefficients}).  A pair $(A_1, A_2)$ is retained only if $A_2 \notin R(t_1)$, $A_1 \notin R(t_2)$, $R(t_1) \cap R(t_2) = \emptyset$, and $W(t_1) \cap W(t_2) = \emptyset$.
+\item \emph{Descriptive-title and non-shift filtering}: We exclude pure-formula and explicit-transform titles (matching prefixes or phrases such as \texttt{Expansion of}, \texttt{G.f.:}, \texttt{a(n) =}, \texttt{Binomial transform of}, \texttt{INVERT transform of}, \texttt{Riordan array}, and---in the Stage~II, Wave~2, and non-affine harvests---expanded regex noise lists removing \texttt{duplicate of}, \texttt{autosequence}, \texttt{partial sums of}, \texttt{first difference}, \texttt{row sum}, \texttt{Euler transform}, \texttt{series reversion}, and \texttt{convolution}).  Simple index shifts ($v^{(1)}_{k+1} = v^{(2)}_k$ or vice versa) are also removed.
+\item \emph{Cross-domain conceptual distance scoring}: To prioritize distant mathematical worlds without manual cherry-picking, Stage~II (\texttt{oeis\_harvest.py}) classifies descriptive titles across an $11$-domain, three-tier regex taxonomy:
+\begin{itemize}
+\item \emph{Tier~3 (distant applied/structural domains)}: statistical mechanics \& physics, Lie groups \& random matrices, algebras \& operads, logic \& formal languages, cellular automata \& games, chemistry \& biology;
+\item \emph{Tier~2 (analytic/geometric domains)}: topology \& polyhedra, number theory \& special-function analysis;
+\item \emph{Tier~1 (core enumerative combinatorics)}: graphs, posets, and matrices; permutations and tableaux; walks, trees, and polygons.
+\end{itemize}
+Pairs receive higher distance scores when their domain tag sets are disjoint, span higher tiers, belong to small equivalence buckets ($\le 5$ sequences), and verify over $\ge 20$ terms; selection enforces at most one pair per scale-invariant J-fraction equivalence class $\mathcal{K}_{\mathrm{scale}}$ and at most two pairs per narrow subtheme.  From the $769$ untouched descriptive pairs remaining after Stage~I, Stage~II scored $69$ disjoint-domain pairs and selected the top $24$.  For Stage~III's Wave~2 harvest (\texttt{oeis\_wave2\_harvest.py}), we refined and consolidated the taxonomy into $10$ domains (merging logic, computer science, and games, and expanding biological, chemical, algebraic, and geometric patterns), narrowed the $379$ remaining untouched non-shift pairs outside all prior J-fraction buckets to $90$ clean cross-domain pairs, and selected the top $39$ distinct-bucket pairs (adding automatic inspection of OEIS \texttt{keyword} metadata for \texttt{fini} flags).
+\end{enumerate}
+
+\subsection{Polite Live OEIS JSON Audit Protocol}
+
+All sequence ingestion, modular hashing, exact checking, lexical filtering, and distance scoring are executed $100\%$ offline against the bulk OEIS snapshots \path{stripped.gz} and \path{names.gz}.  Live HTTP queries were restricted to the small set of top-ranked candidate pairs via the official JSON endpoint \url{https://oeis.org/search?q=id:Axxxxxx&fmt=json}, with an identifying academic \texttt{User-Agent} header, conservative inter-request delays ($0.45\text{ s}$ in Stage~I; $1.05\text{ s}$ in Stage~II; $0.65\text{ s}$ in Wave~2 and the non-affine audit), and monotonic disk caching (\path{oeis_api_cache.json} [$24$ records] $\to$ \path{oeis_c3_cache.json} [$72$ records] $\to$ \path{oeis_c4_cache.json} [$204$ unique OEIS records], comprising the $202$ distinct endpoints of the $101$ audited pairs plus the two self-caught bug-audit endpoints \oeis{A032121} and \oeis{A049332}).
+
+For every audited pair $(A_1, A_2)$, we extract the sets of outgoing referenced A-numbers $N(A_1), N(A_2)$ (excluding self-references) from the JSON record fields.  Specifically, the Stage~I pilot auditor (\texttt{check\_oeis\_links.py}) scanned the nine fields \texttt{name}, \texttt{comment}, \texttt{formula}, \texttt{xref}, \texttt{link}, \texttt{reference} (singular in the OEIS JSON schema), \texttt{maple}, \texttt{mathematica}, and \texttt{program}, while Stages~II and~III additionally included \texttt{example} and \texttt{ext}.  Each pair is assigned one of three mutually exclusive snapshot link classifications:
+\begin{itemize}
+\item \texttt{ALREADY\_LINKED} ($0$-hop): $A_2 \in N(A_1)$ or $A_1 \in N(A_2)$.
+\item \texttt{DIRECTLY\_UNLINKED} ($1$-hop only): $A_2 \notin N(A_1)$ and $A_1 \notin N(A_2)$, while $N(A_1) \cap N(A_2) \neq \emptyset$.  Within this class we also track whether the intersection $N(A_1) \cap N(A_2)$ consists solely of a $26$-sequence list of ubiquitous \emph{famous hubs} (such as \oeis{A000108} Catalan, \oeis{A000110} Bell, \oeis{A000045} Fibonacci, \oeis{A000142} factorials, \oeis{A007318} Pascal's triangle), whose shared citation does not imply awareness of a direct bridge.
+\item \texttt{COMPLETELY\_UNLINKED}: $A_2 \notin N(A_1)$, $A_1 \notin N(A_2)$, and $N(A_1) \cap N(A_2) = \emptyset$---zero direct links and zero common outgoing A-number mentions in the scanned fields of the two archived records (note that snapshot link absence cannot rule out an incoming mention from a third-party OEIS entry or an external literature proof).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Summary of all four polite live OEIS JSON cross-reference audits ($101$ total audited pairs across $204$ cached unique OEIS entries).}
+\label{tab:live-audits}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Audit Stage & Track & Audited & Completely & Directly & Already & Unlinked \\
+ & & Pairs & Unlinked & Unlinked & Linked & Rate \\
+\midrule
+Stage~I (Initial Pilot) & JCF Affine/Scale & $12$ & $6$ & $5$ & $1$ & $91.7\%$ \\
+Stage~II (Cross-Domain Harvest) & JCF Affine/Scale & $24$ & $13$ & $5$ & $6$ & $75.0\%$ \\
+Stage~III (Wave~2 Harvest) & JCF Affine/Scale & $39$ & $21$ & $9$ & $9$ & $76.9\%$ \\
+\quad \emph{Subtotal (Track A)} & \emph{JCF Affine/Scale} & $\mathit{75}$ & $\mathit{40}$ & $\mathit{19}$ & $\mathit{16}$ & $\mathit{78.7\%}$ \\
+Stage~III (5 Non-Affine Families) & Non-Affine & $26$ & $16$ & $6$ & $4$ & $84.6\%$ \\
+\midrule
+\textbf{Grand Total} & \textbf{Both Tracks} & $\mathbf{101}$ & $\mathbf{56}$ & $\mathbf{25}$ & $\mathbf{20}$ & $\mathbf{80.2\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:live-audits} summarizes all $101$ audited pairs.  Across both discovery tracks, $81$ of $101$ pairs ($80.2\%$) have no direct OEIS link, and $56$ ($55.4\%$) are completely unlinked in the scanned outgoing fields at both $0$-hop and $1$-hop distance.  Importantly, the $20$ \texttt{ALREADY\_LINKED} hits serve as \emph{positive controls} confirming that the pipeline rediscovers genuine literature connections---for example, Stage~I independently rediscovered Colin Defant's 2019 binomial-transform conjecture linking quarter-plane walks \oeis{A151347} to valid hook configurations of $312$-avoiding permutations \oeis{A307786}~\cite{Defant2019}, which was subsequently proved by Maya Sankar~\cite{Sankar2020}.
+
+\subsection{Negative Controls and Anatomy of Caught Finite-Prefix Impostors}
+
+A central methodological finding of this study is that empirical agreement over $16$, $24$, $34$, or even $54$ consecutive integer terms is insufficient to establish an infinite-domain identity.  We document five distinct failure mechanisms caught and neutralized during our experiments; the two deepest negative controls are visualized in Figure~\ref{fig:impostors}.
+
+\begin{example}[Stage~I finite breaks: primary JCF Kolakoski spirals and auxiliary inverse-Euler coins]
+\label{ex:stage1-impostors}
+Exact verification in Stage~I eliminated $120$ of $2{,}075$ zero-overlap primary J-fraction pairs ($5.78\%$) as mismatches on exact checking (the archive retains selected examples rather than a complete first-mismatch index ledger); separately, the auxiliary inverse-Euler J-fraction probe surfaced its own finite-prefix break:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Primary JCF mismatch---spiral array versus binomial Kolakoski} (\oeis{A331349}~$\leftrightarrow$~\oeis{A054355}): among the $120$ primary J-fraction breaks, the square-spiral RUNS-transform sequence \oeis{A331349} collided with the binomial transform of the Kolakoski sequence \oeis{A054355} ($c = 1, \lambda = 0$) and matched $20$ of $32$ common terms (and similarly matched the inverse binomial transform \oeis{A397648} for $20$ of $36$ terms) before diverging at zero-based index~$20$.
+\item \emph{Auxiliary inverse-Euler hit---coin change versus characteristic function of squares} (\oeis{A000008}~$\leftrightarrow$~\oeis{A010052}): outside the $120$ primary JCF mismatches, Stage~I's auxiliary inverse-Euler probe matched the number of ways to make change for $n$ cents using coins of $\{1, 2, 5, 10\}$ cents, whose OGF $\prod_{d \in \{1,2,5,10\}} (1 - x^d)^{-1}$ has $1$-indexed inverse Euler transform $b_n = \mathbf{1}_{n \in \{1,2,5,10\}}$.  Re-indexed from $0$ as $(b_{k+1})_{k=0}^{15}$, its nonzero indices are $\{0, 1, 4, 9\} = \{0^2, 1^2, 2^2, 3^2\}$, agreeing identically on the entire $16$-term window $0 \le k \le 15$ with the characteristic function of squares \oeis{A010052} and breaking precisely at $k = 16 = 4^2$ (where $\text{\oeis{A010052}}(16) = 1$ while $b_{17} = 0$).
+\end{enumerate}
+\end{example}
+
+\begin{proposition}[Stage~II finite-domain negative control: \oeis{A004729}~$\leftrightarrow$~\oeis{A117998} terminates at $n = 32$]
+\label{prop:fermat-impostor}
+Let $a(n) = \text{\oeis{A004729}}(n)$ ($0 \le n \le 31$) be the finite sequence of sorted positive divisors of $2^{32} - 1$, and let $b(n) = \text{\oeis{A117998}}(n)$ ($n \ge 0$) be the infinite sequence of decimal integers formed by the $n$-th generation of the Rule~$102$ elementary cellular automaton.  Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $b(n) = 2^n a(n)$ holds identically at every index $0 \le n \le 31$ where both OEIS sequences are defined---encompassing all $23/23$ common terms stored in \texttt{stripped.gz};
+\item an infinite-domain identification is rejected at $n = 32$ because \oeis{A004729} has domain $\{0, \dots, 31\}$ (exactly $32$ divisors of $2^{32} - 1$, flagged \texttt{fini} in the OEIS, irrespective of the primality of later Fermat numbers, although $F_5 = 2^{32} + 1 = 641 \times 6{,}700{,}417$ is also composite), whereas \oeis{A117998} continues infinitely with
+\[
+\text{\oeis{A117998}}(32) \;=\; 2^{32} (2^{32} + 1) \;=\; 18{,}446{,}744{,}078{,}004{,}518{,}912,
+\]
+creating a numerical discrepancy only under zero-extension of \oeis{A004729} past index~$31$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Rule~$102$'s additive linearity over $\FF_2$, the $n$-th generation polynomial is $(1 + x)^n \bmod 2$ evaluated at $x = 2$ and shifted by $2^n$ (equivalently $b(n) = 2^n \cdot \text{\oeis{A001317}}(n)$).  Writing $n = \sum_{j \ge 0} n_j 2^j$ in binary ($n_j \in \{0, 1\}$), Lucas's theorem gives
+\[
+\text{\oeis{A001317}}(n) \;=\; \prod_{j :\, n_j = 1} \bigl(2^{2^j} + 1\bigr) \;=\; \prod_{j :\, n_j = 1} F_j,
+\]
+where $F_j = 2^{2^j} + 1$ is the $j$-th Fermat number.  Because $F_0 = 3$, $F_1 = 5$, $F_2 = 17$, $F_3 = 257$, and $F_4 = 65{,}537$ are five distinct primes satisfying $2^{32} - 1 = \prod_{j=0}^{4} F_j$, the fixed integer $2^{32} - 1$ has exactly $2^5 = 32$ positive divisors, given by the squarefree products $\prod_{j \in S} F_j$ ($S \subseteq \{0,1,2,3,4\}$).  Moreover, since $\prod_{j=0}^{k-1} F_j = 2^{2^k} - 1 = F_k - 2 < F_k$ for every $k \ge 1$, ordering subsets $S$ by their binary integer $n = \sum_{j \in S} 2^j$ automatically sorts these $32$ divisors in strictly increasing order.  Hence $a(n) = \text{\oeis{A001317}}(n)$ and $b(n) = 2^n a(n)$ for all $0 \le n \le 31$, matching all $23$ stored terms of \oeis{A117998}.  At $n = 32$, however, \oeis{A004729} has no term (domain termination at length~$32$, whereas in the related constructible-polygon interpretation $F_5 = 641 \times 6{,}700{,}417$ fails to be prime), while $b(32) = 2^{32} F_5 = 18{,}446{,}744{,}078{,}004{,}518{,}912$.
+\end{proof}
+
+Proposition~\ref{prop:fermat-impostor} was the sole rejected infinite-domain candidate among the $18$ unlinked Stage~II pairs (Rank~$6$ of \path{oeis_harvest_results.json}), serving as a clean \emph{finite-domain negative control} that motivated automatic \texttt{fini}-keyword checking in Wave~2; the remaining $17/18$ pairs were proved for all $n \to \infty$ (Section~\ref{sec:theorems}).  In sharp contrast to this domain-termination rejection, our Wave~2 harvest uncovered a genuinely \emph{infinite-domain}, completely unlinked pair carrying zero \texttt{fini} keywords that matches all $34/34$ published OEIS terms---and $54$ consecutive terms in total---before producing two unequal OEIS values at term~$55$.
+
+\begin{proposition}[Wave~2 $54$-term prime-difference impostor: \oeis{A137489}~$\leftrightarrow$~\oeis{A379542}]
+\label{prop:54term-impostor}
+Let $a(m) = \text{\oeis{A137489}}(m)$ ($m \ge 1$, $a(1) = 12{,}288$) be the increasing sequence of positive integers with exactly $26$ divisors, and let $b(k) = \text{\oeis{A379542}}(k)$ ($k \ge 0$, $b(0) = 3$) be the second term of the $k$-th forward differences of the prime numbers,
+\[
+b(k) \;=\; \sum_{j=0}^{k} (-1)^{k-j} \binom{k}{j} p_{j+2},
+\]
+where $p_1 = 2, p_2 = 3, p_3 = 5, \dots$ are the primes.  Define the normalized $(-1)$-binomial transform of $a$ by
+\[
+\tilde{a}(k) \;:=\; \sum_{j=0}^{k} (-1)^{k-j} \binom{k}{j} \frac{a(j+1)}{a(1)} \qquad (k \ge 0).
+\]
+Then $\tilde{a}(k) = b(k)/3$ holds identically for all $0 \le k \le 53$ ($54$ consecutive terms, encompassing all $34/34$ published OEIS terms of both sequences), and fails for the first time at $k = 54$ with exact discrepancy
+\[
+\tilde{a}(54) - \frac{b(54)}{3} \;=\; \frac{3^{12} \cdot 2 - 2^{12} \cdot 263}{12{,}288} \;=\; -\frac{14{,}366}{12{,}288} \;=\; -\frac{7{,}183}{6{,}144}.
+\]
+\end{proposition}
+
+\begin{proof}
+Because $26 = 2 \cdot 13$ is semiprime, a positive integer $N$ has $\tau(N) = 26$ if and only if $N = p^{25}$ for some prime $p$, or $N = p^{12} q$ for distinct primes $p \neq q$.  The smallest prime power of the first type is $2^{25} = 33{,}554{,}432$, and the smallest number of the second type with $p \ge 3$ is
+\[
+3^{12} \cdot 2 \;=\; 531{,}441 \cdot 2 \;=\; 1{,}062{,}882.
+\]
+For $p = 2$, the numbers $2^{12} q = 4{,}096\, q$ run over all odd primes $q = p_2, p_3, \dots$.  Since
+\[
+\frac{3^{12} \cdot 2}{2^{12}} \;=\; \frac{1{,}062{,}882}{4{,}096} \;=\; 259.49267578125,
+\]
+and the $55$-th and $56$-th primes are $p_{55} = 257 < 259.49 < 263 = p_{56}$, every term $a(j+1)$ for $0 \le j \le 53$ is strictly of the form $2^{12} p_{j+2}$ (reaching $a(54) = 4{,}096 \cdot 257 = 1{,}052{,}672$).  Dividing by $a(1) = 4{,}096 \cdot 3 = 12{,}288$ therefore gives $a(j+1)/a(1) = p_{j+2}/3$ for all $0 \le j \le 53$, whose $(-1)$-binomial transform is identically $b(k)/3$ for every $0 \le k \le 53$.  At $j = 54$ ($55$-th term), however, $3^{12} \cdot 2 = 1{,}062{,}882$ overtakes $2^{12} \cdot 263 = 1{,}077{,}248$, so $a(55) = 1{,}062{,}882$ replaces $2^{12} p_{56}$, producing the exact $k = 54$ discrepancy $(a(55) - 2^{12} p_{56})/12{,}288 = -14{,}366 / 12{,}288 = -7{,}183 / 6{,}144$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_impostor_divergence.pdf}
+\caption{Anatomy of the two flagship deep negative controls that matched all common published OEIS terms.  \emph{Left}~(a): finite-domain negative control \oeis{A004729} (the $32$ divisors of $2^{32}-1$, domain $\{0,\dots,31\}$) versus \oeis{A117998} (Rule~$102$ cellular automaton, $s = 2$) agree at all $23/23$ common stored terms and all $32$ defined indices $0 \le n \le 31$, rejecting an infinite-domain identification at $n = 32$ because \oeis{A004729} ends at $n = 31$ (\texttt{fini}) while \oeis{A117998} continues with $2^{32} F_5$ ($F_5 = 641 \times 6{,}700{,}417$; Proposition~\ref{prop:fermat-impostor}).  \emph{Right}~(b): infinite-domain numerical impostor \oeis{A137489} (numbers with $26$ divisors) versus the $(-1)$-binomial dual of \oeis{A379542} ($4{,}096\, p_{k+2}$) agree identically for $54$ consecutive terms ($k = 0, \dots, 53$, covering all $34/34$ published OEIS terms) before $3^{12} \cdot 2 = 1{,}062{,}882$ overtakes $2^{12} \cdot 263 = 1{,}077{,}248$ at $k = 54$ (Proposition~\ref{prop:54term-impostor}).}
+\label{fig:impostors}
+\end{figure}
+
+\begin{example}[Non-affine finite-prefix kills: Gregorian leap days versus $q$-Catalan]
+\label{ex:nonaffine-impostors}
+Across the seven non-affine sub-families, exact \texttt{Fraction} checking eliminated $6{,}956$ directed modular collisions as mismatches on exact checking (the archived JSON retains $20$ illustrative \texttt{OGF\_REVERSION} mismatch examples rather than a complete first-mismatch index ledger across all $6{,}956$ records).  Illustrative archived near-misses include \oeis{A131921} (years between consecutive Gregorian leap days) colliding under \texttt{OGF\_REVERSION} ($r = 1, s = -1/2$) with \oeis{A090192} (Carlitz--Riordan $q$-Catalan numbers for $q = -1$) for $24$ of $40$ tested terms before diverging, and the set-partition family \oeis{A274865}, \oeis{A274866}, \oeis{A274867} colliding with \oeis{A090192} ($r = 1, s = -1$) for $17$, $19$, and $21$ of $35$ terms, respectively.
+\end{example}
+
+\begin{example}[Self-caught exponent bug in \texttt{OGF\_CONV\_POWER}: \oeis{A032121}~$\leftrightarrow$~\oeis{A049332}]
+\label{ex:conv-power-bug}
+Beyond catching mathematical coincidences, mandatory symbolic verification caught a genuine indexing bug in our initial implementation of \texttt{OGF\_CONV\_POWER}.  Recall from~\eqref{eq:conv-power} that the logarithmic derivative array \texttt{ld} stores $[x^{i+1}] L(x) = c_{i+1}$ at $0$-based index $i$, so matching $\texttt{ld}_1[i] = r s^i \texttt{ld}_2[i]$ means $c_n^{(1)} = (r/s) s^n c_n^{(2)}$ and therefore $F_1(x) = F_2(sx)^{r/s}$.  Our first run mistakenly filtered trivial powers using $r \neq 1$ instead of $p = r/s \neq 1$, allowing pure $x \mapsto s x$ scalings with $r = s \neq 1$ to pass.  When we audited the high-ranked candidate \oeis{A032121} (reversible $n$-bead strings in $4$ colors, G.f.\ $(1 - 10x^2)/((1 - 4x)(1 - 4x^2))$) against \oeis{A049332} (conjugacy classes in the Clifford group $\mathrm{CL}(n)$, G.f.\ $(2 - 5x^2)/((1 - x^2)(1 - 2x))$), SymPy immediately revealed $r = 2, s = 2 \implies p = r/s = 1$, i.e., $F_{\text{A032121}}(x) = \frac{1}{2} F_{\text{A049332}}(2x)$---a pure scaling of degree-$3$ rational generating functions (excluded from Stage~I only by Proposition~\ref{prop:rational-term}).  Fixing the filter to $p = r/s \neq 1$ changed the \texttt{OGF\_CONV\_POWER} filter output from $365$ candidates under the buggy rule to $207$ genuine non-trivial convolution-power hits (all missed by Track~A's depth-$8$ J-fraction scale key), illustrating a repaired exclusion rule rather than an additional mismatch counter.
+\end{example}
+
+Taken together, Examples~\ref{ex:stage1-impostors}--\ref{ex:conv-power-bug} and Propositions~\ref{prop:fermat-impostor}--\ref{prop:54term-impostor} establish why our discovery architecture treats modular hashing and full-length exact checking strictly as candidate generation, insisting on formal symbolic proof (Sections~\ref{sec:theorems}--\ref{sec:conjectures}) before claiming any identity for all $n$.

@@ -1,0 +1,1063 @@
+{
+  "A233389": {
+    "number": 233389,
+    "data": "1,1,3,11,46,209,1006,5053,26227,139726,760398,4211959,23681987,134869448,776657383,4516117107,26486641078,156532100029,931426814462,5576590927886,33574649282538,203169756237944,1235156720288767,7541099028832261,46222213821431646",
+    "name": "Naturally embedded ternary trees having no internal node of label greater than 1.",
+    "link": [
+      "Alois P. Heinz, <a href=\"/A233389/b233389.txt\">Table of n, a(n) for n = 0..1000</a>",
+      "Markus Kuba, <a href=\"https://doi.org/10.37236/629\">A note on naturally embedded ternary trees</a>, Electronic Journal of Combinatorics, Volume 18 (1), paper P142, 2011.",
+      "Markus Kuba, <a href=\"https://arxiv.org/abs/0902.2646\">A note on naturally embedded ternary trees</a>, arXiv:0902.2646 [math.CO], 2009."
+    ],
+    "formula": [
+      "G.f.: (T(z) - 2)*T^3(z)/(T^2(z) - 3*T(z) + 1), where T(z) = 1 + z*T^3(z) is the generating function of ternary trees - see A001764.",
+      "From _Peter Bala_, Feb 06 2022: (Start)",
+      "a(n) = (2/(n+1))*binomial(3*n,n) + Sum_{k=0..n} (-1)^(k+1)*Fibonacci(k+1)* binomial(3*n,n-k)*(n*(11*k+5)-2*k(k+1))/(n*(2*n+k+1)) for n >= 1. See Kuba, Corollary 1, p. 6.",
+      "O.g.f.: A(x) = (1/x)*(B(x) - 2)/(B(x) - 1), where B(x) = Sum_{n >= 0} 2*(3*n)!/((2*n+1)!*((n+1)!))*x^n is the o.g.f. of A000139. (End)"
+    ],
+    "maple": [
+      "a:= proc(n) option remember; `if`(n<3, 1+n*(n-1),",
+      "      ((1349*n^2-2738*n+953)*n*a(n-1) -(5567*n^3-20114*n^2",
+      "       +22439*n-7320)*a(n-2)-(3*(3*n-4))*(19*n-11)*(3*n-5)",
+      "       *a(n-3))/((2*(2*n-1))*(n+1)*(19*n-30)))",
+      "    end:",
+      "seq(a(n), n=0..30);  # _Alois P. Heinz_, Jul 03 2017"
+    ],
+    "mathematica": [
+      "a[n_] := a[n] = If[n < 3, 1 + n*(n - 1), ((1349*n^2 - 2738*n + 953)*n*a[n - 1] - (5567*n^3 - 20114*n^2 + 22439*n - 7320)*a[n - 2] - (3*(3*n - 4)) * (19*n - 11)*(3*n - 5)*a[n - 3])/((2*(2*n - 1))*(n + 1)*(19*n - 30))];",
+      "Table[a[n], {n, 0, 30}] (* _Jean-Fran\u00e7ois Alcover_, Nov 09 2017, after _Alois P. Heinz_ *)"
+    ],
+    "program": [
+      "(PARI) N=66; x='x+O('x^N); T=serreverse(x-x^3)/x; v=Vec(((T-2)*T^3/(T^2-3*T+1))); vector(#v\\2, n, v[2*n-1]) \\\\ _Joerg Arndt_, May 26 2016"
+    ],
+    "xref": [
+      "Cf. A000139, A001764."
+    ],
+    "keyword": "nonn,easy",
+    "offset": "0,3",
+    "author": "_Markus Kuba_, Dec 08 2013",
+    "ext": [
+      "More terms from _F. Chapoton_, May 26 2016"
+    ],
+    "references": 3,
+    "revision": 41,
+    "time": "2025-11-05T15:22:25-05:00",
+    "created": "2013-12-10T03:31:54-05:00"
+  },
+  "A372310": {
+    "number": 372310,
+    "data": "1,3,11,45,198,919,4446,22239,114347,601722,3229614,17632437,97707195,548538588,3115293151,17875151109,103511938302,604392787819,3555410248782,21057224371290,125484804821226,752020468811244,4530163818778839,27419805899781843,166694596163875206",
+    "name": "Number of permutations of length n avoiding the pattern 1324 and with 1 appearing before n.",
+    "comment": [
+      "This sequence counts the number of permutations of size n written in one-line notation that avoid the pattern 1324 and have the 1 appearing before the n."
+    ],
+    "link": [
+      "Juan B. Gil, Oscar A. Lopez, and Michael D. Weiner, <a href=\"https://arxiv.org/abs/2311.18227\">A positional statistic for 1324-avoiding permutations</a>, arXiv:2311.18227 [math.CO], 2024."
+    ],
+    "formula": [
+      "G.f.: A(x) = (x*(B(x)-2))/(3-B(x)), where B(x) is the g.f. for A000139. (See arxiv paper by Gil, Lopez, Weiner.)",
+      "G.f. satisfies 0 = x^4*(8*x-1) + x^2*(9*x-1)*(4*x-1)*A(x) + x*(6*x-1)*(9*x-2)*A(x)^2 + (27*x^2-9*x+1)*A(x)^3.",
+      "a(n) ~ 3^(3*n - 9/2) / (sqrt(Pi) * n^(5/2) * 2^(2*n - 5)). - _Vaclav Kotesovec_, Jul 06 2024",
+      "D-finite with recurrence 4*(n-1)*(2*n-5)*a(n) -6*(n-2)*(23*n-63)*a(n-1) +9*(99*n^2-567*n+818)*a(n-2) +81*(-31*n^2+215*n-374)*a(n-3) +243*(3*n-13)*(3*n-14)*a(n-4)=0. - _R. J. Mathar_, Sep 27 2024"
+    ],
+    "example": [
+      "For n=4, a(4)=11 is counting the permutations (in one-line notation): 1234, 1243, 1342, 1423, 1432, 2134, 2143, 2314, 3124, 3142, 3214."
+    ],
+    "maple": [
+      "f:= proc(n) f(n):= 2*(3*n)!/((2*n+1)!*(n+1)!) end:",
+      "a:= proc(n) option remember; `if`(n=1, 1,",
+      "      add(a(n-i)*f(i), i=1..n))",
+      "    end:",
+      "seq(a(n), n=2..26);  # _Alois P. Heinz_, Apr 26 2024"
+    ],
+    "mathematica": [
+      "a[1] = 1; a[n_] := a[n] = 2*Sum[a[n-k]*(3*k)!/((2*k + 1)!*(k+1)!), {k, 1, n-1}]; Table[a[n], {n, 2, 30}] (* _Vaclav Kotesovec_, Jul 06 2024 *)"
+    ],
+    "xref": [
+      "Invert of shifted A000139."
+    ],
+    "keyword": "nonn",
+    "offset": "2,2",
+    "author": "_Michael D. Weiner_, Apr 26 2024",
+    "references": 0,
+    "revision": 26,
+    "time": "2025-11-05T15:22:48-05:00",
+    "created": "2024-04-26T18:04:33-04:00"
+  },
+  "A151366": {
+    "number": 151366,
+    "data": "1,0,2,2,12,30,130,462,1946,7980,34776,153120,694056,3194334,14971242,71133062,342500730,1667918824,8208038124,40772105244,204270936480,1031413134960,5245260798960,26850869456400,138289429433200,716247599547360,3729128330979200,19510354349803200,102540704879774160",
+    "name": "Number of walks within N^2 (the first quadrant of Z^2) starting and ending at (0,0) and consisting of n steps taken from {(-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0)}.",
+    "link": [
+      "Michael De Vlieger, <a href=\"/A151366/b151366.txt\">Table of n, a(n) for n = 0..500</a>",
+      "Alin Bostan, Jordan Tirrell, Bruce W. Westbury and Yi Zhang, <a href=\"https://arxiv.org/abs/1911.10288\">On sequences associated to the invariant theory of rank two simple Lie algebras</a>, arXiv:1911.10288 [math.CO], 2019.",
+      "Alin Bostan, Jordan Tirrell, Bruce W. Westbury and Yi Zhang, <a href=\"https://arxiv.org/abs/2110.13753\">On some combinatorial sequences associated to invariant theory</a>, arXiv:2110.13753 [math.CO], 2021.",
+      "M. Bousquet-M\u00e9lou and M. Mishna, <a href=\"https://arxiv.org/abs/0810.4387\">Walks with small steps in the quarter plane</a>, arXiv:0810.4387 [math.CO], 2008-2009."
+    ],
+    "formula": [
+      "G.f.: ((2*x+1)*(hypergeom([-2/3, -1/3],[1],27*x^2*(2*x+1))+4*x*hypergeom([-1/3, 1/3],[2],27*x^2*(2*x+1)))/(3*x+1)-1-3*x-5*x^2)/(3*x^3). - _Mark van Hoeij_, Aug 17 2014",
+      "Conjecture: (n+4)*(n+3)*a(n) -n*(n-1)*a(n-1) -12*(2*n+1)*(n-1)*a(n-2) -36*(n-1)*(n-2)*a(n-3)=0. - _R. J. Mathar_, Jul 21 2017",
+      "G.f.: (-5*x^2-3*x-1)/(3*x^3)+(1+3*x)^3*hypergeom([1/4, 3/4],[2],64*x*(1+3*x)^3/(1+24*x+36*x^2)^2)/(3*x^3*(1+24*x+36*x^2)^(1/2)). - _Mark van Hoeij_, Jul 27 2021"
+    ],
+    "mathematica": [
+      "aux[i_Integer, j_Integer, n_Integer] := Which[Min[i, j, n] < 0 || Max[i, j] > n, 0, n == 0, KroneckerDelta[i, j, n], True, aux[i, j, n] = aux[-1 + i, j, -1 + n] + aux[-1 + i, 1 + j, -1 + n] + aux[i, -1 + j, -1 + n] + aux[i, 1 + j, -1 + n] + aux[1 + i, -1 + j, -1 + n] + aux[1 + i, j, -1 + n]]; Table[aux[0, 0, n], {n, 0, 25}]"
+    ],
+    "keyword": "nonn,walk",
+    "offset": "0,3",
+    "author": "_Manuel Kauers_, Nov 18 2008",
+    "references": 1,
+    "revision": 31,
+    "time": "2025-11-05T15:22:16-05:00",
+    "created": "2009-01-09T03:00:00-05:00"
+  },
+  "A217216": {
+    "number": 217216,
+    "data": "0,1,1,3,11,47,221,1113,5903,32607,186143,1092015,6555515,40137219,249984481,1580468321,10125395007,65639436955,430048061915,2844592155631,18979693010495,127641472658231,864645413540671,5896221199266519,40455246946190079",
+    "name": "Dimension of algebraic generators of the algebra \"Baxter\" of order n.",
+    "link": [
+      "G. Chatel and V. Pilaud, <a href=\"https://arxiv.org/abs/1411.3704\">Cambrian Hopf Algebras</a>, arXiv:1411.3704 [math.CO], 2014-2015.",
+      "S. Giraudo, <a href=\"https://doi.org/10.46298/dmtcs.2919\">Algebraic and combinatorial structures on Baxter permutations</a>, DMTCS proc. AO, FPSAC 2011 Rykjavik, (2011) 387-398",
+      "S. Giraudo, <a href=\"https://arxiv.org/abs/1204.4776\">Algebraic and combinatorial structures on pairs of twin binary trees</a>, arXiv:1204.4776 [math.CO], 2012.",
+      "S. Giraudo, <a href=\"https://doi.org/10.1016/j.jalgebra.2012.03.020\">Algebraic and combinatorial structures on pairs of twin binary trees</a>, Journal of Algebra, Volume 360, 15 June 2012, Pages 115-157."
+    ],
+    "formula": [
+      "Giraudo gives a generating function.",
+      "a(n) ~ c * 8^n / n^4, where c = 4.21514033443045415032... - _Vaclav Kotesovec_, Apr 27 2024"
+    ],
+    "mathematica": [
+      "nmax = 25;",
+      "1-1/(1+Sum[HypergeometricPFQ[{-1-n, 1-n, -n}, {2, 3}, -1] x^n, {n, nmax}]) + O[x]^nmax // CoefficientList[#, x]& (* _Jean-Fran\u00e7ois Alcover_, Sep 26 2018 *)"
+    ],
+    "program": [
+      "(PARI)",
+      "baxter(n) = sum(k=1, n, binomial(n+1, k-1) * binomial(n+1, k) * binomial(n+1, k+1) / (binomial(n+1, 1) * binomial(n+1, 2)));",
+      "lista(m) = {u = t + t*O(t^m); b = 1 + sum(n=1, m, baxter(n)*u^n); gfbc = 1 - 1/b; for (n=0, m, print1(polcoeff(gfbc, n, t), \", \"));}",
+      "\\\\ _Michel Marcus_, Feb 16 2013"
+    ],
+    "xref": [
+      "Cf. A001181."
+    ],
+    "keyword": "nonn",
+    "offset": "0,4",
+    "author": "_N. J. A. Sloane_, Oct 03 2012",
+    "ext": [
+      "More terms from _Michel Marcus_, Feb 16 2013"
+    ],
+    "references": 0,
+    "revision": 32,
+    "time": "2026-05-30T16:40:38-04:00",
+    "created": "2012-10-03T13:30:58-04:00"
+  },
+  "A151363": {
+    "number": 151363,
+    "data": "1,0,2,1,10,14,75,178,738,2304,8753,31186,117244,444107,1698959,6637212,25978768,103470800,413378548,1671251159,6788681873,27799009080,114434701571,473862635406,1972068523477,8246133103745,34634859230481,146059305983882,618344086849853,2627035342133955",
+    "name": "Number of walks within N^2 (the first quadrant of Z^2) starting and ending at (0,0) and consisting of n steps taken from {(-1, 0), (-1, 1), (0, -1), (0, 1), (1, 0)}.",
+    "link": [
+      "A. Bostan, K. Raschel, B. Salvy, <a href=\"https://doi.org/10.1016/j.jcta.2013.09.005\">Non-D-finite excursions in the quarter plane</a>, J. Comb. Theory A 121 (2014) 45-63, Table 1 Tag 23.",
+      "M. Bousquet-M\u00e9lou and M. Mishna, 2008. Walks with small steps in the quarter plane, <a href=\"https://arxiv.org/abs/0810.4387\">ArXiv 0810.4387</a>."
+    ],
+    "mathematica": [
+      "aux[i_Integer, j_Integer, n_Integer] := Which[Min[i, j, n] < 0 || Max[i, j] > n, 0, n == 0, KroneckerDelta[i, j, n], True, aux[i, j, n] = aux[-1 + i, j, -1 + n] + aux[i, -1 + j, -1 + n] + aux[i, 1 + j, -1 + n] + aux[1 + i, -1 + j, -1 + n] + aux[1 + i, j, -1 + n]]; Table[aux[0, 0, n], {n, 0, 25}]"
+    ],
+    "keyword": "nonn,walk",
+    "offset": "0,3",
+    "author": "_Manuel Kauers_, Nov 18 2008",
+    "references": 0,
+    "revision": 10,
+    "time": "2026-05-30T16:40:33-04:00",
+    "created": "2009-01-09T03:00:00-05:00"
+  },
+  "A281784": {
+    "number": 281784,
+    "data": "1,2,6,21,82,346,1547,7236,35090,175268,897273,4690392,24961300,134917123,739213795,4099067786,22973964976,129998127216,741951610676,4267733183951,24722711348105,144147076572858,845460619537567,4986014094568416,29553202933497989,175988793822561947,1052569034807964425,6320797287983675428,38100643422386086309,230476496238489596293,1398812189780917895946,8516159717810715750712,51999675864641162206960,318388601290603235387353,1954555567303560704554767,12028490623505389875097231,74197729371621673254309374,458706129189543207063584184,2841808950641424998337843123",
+    "name": "Number of permutations of size n avoiding the three vincular patterns 2-41-3, 3-14-2 and 3-41-2.",
+    "comment": [
+      "a(n) is the number of permutations of size n that are both Baxter and twisted Baxter.",
+      "a(n) is also the number of excursions in the positive quarter-plane, using n steps, and with step (multi-)set {(-1,0),(0,-1),(1,-1),(1,0),(0,1),(0,0),(0,0)}."
+    ],
+    "link": [
+      "Vaclav Kotesovec, <a href=\"/A281784/b281784.txt\">Table of n, a(n) for n = 1..1000</a>",
+      "A. Bostan, K. Raschel, B. Salvy, <a href=\"https://hal.archives-ouvertes.fr/hal-00697386/file/BoRaSa12.pdf\">Non D-finite excursions in the quarter plane</a>, J. Comb. Theory A, 121:45-63, 2014.",
+      "Mathilde Bouvel, Veronica Guerrini, Andrew Rechnitzer and Simone Rinaldi, <a href=\"https://arxiv.org/abs/1702.04529\">Semi-Baxter and strong-Baxter: two relatives of the Baxter sequence.</a> Arxiv preprint, 2017.",
+      "Arturo Merino and Torsten M\u00fctze, <a href=\"https://arxiv.org/abs/2103.09333\">Combinatorial generation via permutation languages. III. Rectangulations</a>, arXiv:2103.09333 [math.CO], 2021."
+    ],
+    "formula": [
+      "The generating function for a(n) is A(x;1,1) where A(x;y,z) satisfies A(x;y,z) = x*y*z + (x/(1-y))*(y*A(x;1,z) - A(x;y,z)) + x*z*A(x;y,z) + (x*y*z/(1-z))*(A(x;y,1) - A(x;y,z)).",
+      "Consequently, neither A(x;1,1) nor A(x;y,z) are D-finite (see preprint of Bouvel et al.)."
+    ],
+    "example": [
+      "For n=4, there are a(4)=21 permutations that avoid 2-41-3, 3-14-2 and 3-41-2 (all permutations of size 4 except 2413, 3142 and 3412)."
+    ],
+    "maple": [
+      "S:=x*y*z:",
+      "s[1]:=1:",
+      "for en from 2 to 200 do",
+      "x*y/(1-y)*(subs(y=1,S))-x/(1-y)*S+x*z*S+x*y*z/(1-z)*(subs(z=1,S))-x*y*z/(1-z)*S;",
+      "S:=normal(%):",
+      "s[en]:=subs(x=1,z=1,y=1,S);",
+      "od:",
+      "# Veronica Guerrini, Mar 01 2017"
+    ],
+    "xref": [
+      "Baxter and twisted Baxter permutations are both enumerated by the Baxter numbers A001181."
+    ],
+    "keyword": "easy,nonn,walk",
+    "offset": "1,2",
+    "author": "_Mathilde Bouvel_, Mar 01 2017",
+    "references": 1,
+    "revision": 38,
+    "time": "2021-05-28T00:53:26-04:00",
+    "created": "2017-03-01T04:38:38-05:00"
+  },
+  "A151347": {
+    "number": 151347,
+    "data": "1,0,1,1,3,8,19,65,177,611,1928,6648,22928,80851,292343,1063611,3957406,14818681,56339994,215943994,836246604,3265240671,12848804154,50936668789,203235590343,816070826188,3295317218038,13379003847708,54588942258042,223782828113783,921414594957514,3809576782931810",
+    "name": "Number of walks within N^2 (the first quadrant of Z^2) starting and ending at (0,0) and consisting of n steps taken from {(-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1)}.",
+    "link": [
+      "Michael De Vlieger, <a href=\"/A151347/b151347.txt\">Table of n, a(n) for n = 0..500</a>",
+      "A. Bostan, K. Raschel, B. Salvy, <a href=\"https://doi.org/10.1016/j.jcta.2013.09.005\">Non-D-finite excursions in the quarter plane</a>, J. Comb. Theory A 121 (2014) 45-63, Table 1 Tag 35, Tag 39.",
+      "M. Bousquet-M\u00e9lou and M. Mishna, 2008. Walks with small steps in the quarter plane, <a href=\"https://arxiv.org/abs/0810.4387\">ArXiv 0810.4387</a>.",
+      "Colin Defant, <a href=\"https://arxiv.org/abs/1904.10451\">Motzkin Intervals and Valid Hook Configurations</a>, arXiv:1904.10451 [math.CO], 2019.",
+      "Maya Sankar, <a href=\"https://arxiv.org/abs/1910.08895\">Further Bijections to Pattern-Avoiding Valid Hook Configurations</a>, arXiv:1910.08895 [math.CO], 2019."
+    ],
+    "mathematica": [
+      "aux[i_Integer, j_Integer, n_Integer] := Which[Min[i, j, n] < 0 || Max[i, j] > n, 0, n == 0, KroneckerDelta[i, j, n], True, aux[i, j, n] = aux[-1 + i, 1 + j, -1 + n] + aux[i, -1 + j, -1 + n] + aux[i, 1 + j, -1 + n] + aux[1 + i, -1 + j, -1 + n] + aux[1 + i, j, -1 + n]]; Table[aux[0, 0, n], {n, 0, 25}]"
+    ],
+    "keyword": "nonn,walk",
+    "offset": "0,5",
+    "author": "_Manuel Kauers_, Nov 18 2008",
+    "references": 2,
+    "revision": 17,
+    "time": "2026-05-30T16:40:33-04:00",
+    "created": "2009-01-09T03:00:00-05:00"
+  },
+  "A307786": {
+    "number": 307786,
+    "data": "1,1,2,5,14,44,148,528,1972,7647,30605,125801,529131,2270481,9914870,43973755,197744417,900327160,4145285618,19280282194,90507546094,428476211848,2044274855774,9823314566417,47516954475991,231260870664189",
+    "name": "Number of valid hook configurations of 312-avoiding permutations of [n].",
+    "comment": [
+      "The class of a Motzkin path is the set of indices i such that the i-th non-down step is an east step. For n > 0, a(n) is the number of pairs (P,Q) of Motzkin paths such that P and Q have the same class and P lies below or is equal to Q.",
+      "Conjecture: This sequence is the binomial transform of A151347.",
+      "The Defant article gives a functional equation that defines a generating function Q(x,y,z) such that Q(x,0,0) is the ordinary generating function of this sequence."
+    ],
+    "link": [
+      "Colin Defant, <a href=\"https://arxiv.org/abs/1904.10451\">Motzkin intervals and valid hook configurations</a>, arXiv preprint arXiv:1904.10451 [math.CO], 2019.",
+      "Wenjie Fang, <a href=\"https://arxiv.org/abs/1801.04809\">A partial order on Motzkin paths</a>, arXiv preprint arXiv:1801.04809 [math.CO], 2018.",
+      "Toufik Mansour, Olivia Nabawanda, and Mark Shattuck, <a href=\"https://arxiv.org/abs/2610.11271\">Distinct flattened partitions avoiding a pattern of length four</a>, arXiv:2610.11271 [math.CO], 2026. See pp. 19-20 (Table 2)."
+    ],
+    "xref": [
+      "Appears to be the binomial transform of A151347."
+    ],
+    "keyword": "nonn",
+    "offset": "0,3",
+    "author": "_Colin Defant_, Apr 28 2019",
+    "references": 1,
+    "revision": 15,
+    "time": "2026-10-11T22:50:00-04:00",
+    "created": "2019-05-08T15:54:21-04:00"
+  },
+  "A039919": {
+    "number": 39919,
+    "data": "0,1,5,21,86,355,1488,6335,27352,119547,528045,2353791,10575810,47849685,217824285,996999525,4585548680,21182609875,98236853415,457211008415,2134851575050,9997848660345,46949087361550,221022160284101,1042916456739696,4931673470809525,23367060132453323",
+    "name": "Related to enumeration of edge-rooted catafusenes.",
+    "comment": [
+      "Binomial transform of the first differences of the Catalan numbers (see A000245). - _Paul Barry_, Feb 16 2006",
+      "Starting (1, 5, 21, ...) = A002212, (1, 3, 10, 36, 137, ...) convolved with A007317, (1, 2, 5, 15, 51, ...). - _Gary W. Adamson_, May 19 2009",
+      "From _Petros Hadjicostas_, Jan 15 2019: (Start)",
+      "In Cyvin et al. (1992), sequence (N(m): m >= 1) = (A002212(m): m >= 1) is defined by eq. (1), p. 533. (We may let N(0) := A002212(0) = 1.)",
+      "In the same reference, sequence (M(m): m >= 1) is defined by eq. (13), p. 534. We have M(2*m) = M(2*m-1) =  A007317(m) for m >= 1.",
+      "In the same reference, the sequence (M'(m): m >= 3) is defined by eq. (26), p. 535; see also Cyvin et al. (1994, Monatshefte fur Chemie), eq. 5, p. 1329. We have M'(m) = Sum_{1 <= i <= floor((m-1)/2)} N(i)*M(m-2*i) for m >= 3.",
+      "It turns out that M'(m) = a(floor((m + 1)/2)) for m >= 3, where (a(n): n >= 1) is the current sequence.",
+      "If 1 + U(x) = Sum_{n >= 0} N(n)*x^n = Sum_{n >= 0} A002212(n)*x^n, then the g.f. of the sequence (M(m): m >= 1) is V(x) = x*(1-x)^(-1)*(1 + U(x^2)). See eqs. 3 and 4, p. 1329, in Cyvin et al. (1994, Monatshefte fur Chemie).",
+      "Eq. 6 in the latter reference (pp. 1329-1330) states that the g.f. of the sequence (M'(m): m >= 3) is U(x^2)*V(x) = U(x^2)*x*(1-x)^(-1)*(1 + U(x^2)).",
+      "Since M'(m) = a(floor((m + 1)/2)) for m >= 3, the latter g.f. also equals (1 + x)*A(x^2)/x, where A(x) = Sum_{n >= 1} a(n)*x^n is the g.f. of the current sequence (given below by Emeric Deutsch).",
+      "Equating the two forms of the g.f. of the (M'(m): m >= 3), we get that A(x) = x*U(x)*(1 + U(x))/(1-x), where 1 + U(x) is the g.f. of A002212 (with U(0) = 0).",
+      "The sequence (M'(m): m >= 3) = (a(floor((m + 1)/2)): m >= 3) is used in the calculation of A026298 (= numbers of polyhexes of the class PF2 with three catafusenes annelated to pyrene).",
+      "(End)"
+    ],
+    "link": [
+      "Vincenzo Librandi, <a href=\"/A039919/b039919.txt\">Table of n, a(n) for n = 1..200</a>",
+      "B. N. Cyvin, E. Brendsdal, J. Brunvoll, and S. J. Cyvin, <a href=\"https://doi.org/10.1007/BF00811082\">A class of polygonal systems representing polycyclic conjugated hydrocarbons: Catacondensed monoheptafusenes</a>, Monat. f. Chemie, 125 (1994), 1327-1337 (see Eq. 6 for the g.f. of the sequence (M'(n): n >= 3) = (a(floor((m + 1)/2)): m >= 3)).",
+      "S. J. Cyvin, Zhang Fuji, B. N. Cyvin, Guo Xiaofeng, and J. Brunvoll, <a href=\"https://doi.org/10.1021/ci00009a021\">Enumeration and classification of benzenoid systems. 32. Normal perifusenes with two internal vertices</a>, J. Chem. Inform. Comput. Sci., 32 (1992), 532-540.",
+      "S. J. Cyvin, B. N. Cyvin, J. Brunvoll, and E. Brendsdal, <a href=\"https://doi.org/10.1021/ci00021a026\">Enumeration and Classification of Certain Polygonal Systems Representing Polycyclic Conjugated Hydrocarbons: Annelated Catafusenes</a>, J. Chem. Inform. Comput. Sci., 34 (1994), 1174-1180."
+    ],
+    "formula": [
+      "G.f.: 8*x^2*(1-x)/(1 - x + sqrt(1 - 6*x + 5*x^2))^3. - _Emeric Deutsch_, Oct 24 2002",
+      "a(n) = A002212(n) - Sum_{j=0..n-1} A002212(j). Example: a(5) = 137 - (1 + 1 + 3 + 10 + 36) = 86. - _Emeric Deutsch_, Jan 23 2004",
+      "a(n+1) = Sum_{k=0..n} C(n,k)*(C(k+1) - C(k)) for n >= 0, where C(k) = A000108(k). - _Paul Barry_, Feb 16 2006 [edited by _Petros Hadjicostas_, Jan 18 2019]",
+      "Recurrence: (n-2)*(n+1)*a(n) = 2*(n-1)*(3*n-4)*a(n-1) - 5*(n-2)*(n-1)*a(n-2). - _Vaclav Kotesovec_, Oct 08 2012",
+      "a(n) ~ 3*5^(n+1/2)/(8*sqrt(Pi)*n^(3/2)). - _Vaclav Kotesovec_, Oct 08 2012",
+      "G.f.: x*U(x)*(1 + U(x))/(1-x), where 1 + U(x) is the g.f. of A002212 (using the notation in the two papers by Cyvin et al. published in 1994)."
+    ],
+    "mathematica": [
+      "Table[SeriesCoefficient[8x^2*(1-x)/(1-x+Sqrt[1-6x+5x^2])^3,{x,0,n}],{n,1,23}] (* _Vaclav Kotesovec_, Oct 08 2012 *)"
+    ],
+    "program": [
+      "(PARI) x='x+O('x^66); concat([0],Vec(8*x^2*(1-x)/(1-x+sqrt(1-6*x+5*x^2))^3)) \\\\ _Joerg Arndt_, May 04 2013"
+    ],
+    "xref": [
+      "Cf. A002212, A026298.",
+      "Cf. A007317. - _Gary W. Adamson_, May 19 2009"
+    ],
+    "keyword": "nonn,easy",
+    "offset": "1,3",
+    "author": "_N. J. A. Sloane_",
+    "ext": [
+      "More terms from _Emeric Deutsch_, Oct 24 2002"
+    ],
+    "references": 7,
+    "revision": 73,
+    "time": "2026-05-30T16:40:04-04:00",
+    "created": "1999-12-11T03:00:00-05:00"
+  },
+  "A280891": {
+    "number": 280891,
+    "data": "1,4,12,37,118,387,1298,4433,15366,53924,191216,684114,2466428,8951945,32683230,119949945,442281030,1637618400,6086481720,22699003830,84918443220,318593346630,1198421583684,4518886787802,17077448924828,64671604514552,245380598678208,932708665735364,3551238550341944,13542393822575541",
+    "name": "Number of certain noncrossing set partitions.",
+    "comment": [
+      "Let X_n be the set of all noncrossing set partitions of an n-element set that do not contain {n-1, n} as a block, and also do not contain the block {n} whenever 1 and n-1 are in the same block. a(n) is the number of elements of X_{n+2} in which n-2 and n-1 lie in the same block.",
+      "Equivalently, a(n) is the number of noncrossing set partitions of {1, 2, ..., n+2} such that n and n+1 belong to the same block, and if 1 also belongs to this block then n+2 does as well. This leads to the formula a(n) = C(n + 1) - C(n - 1), where C(n) is the n-th Catalan number (A000108): there are C(n + 1) noncrossing set partitions with n and n + 1 in the same block, and C(n - 1) noncrossing set partitions with {n + 2} a singleton block and 1, n, and n + 1 in the same block. - _Joel B. Lewis_, Apr 19 2017"
+    ],
+    "link": [
+      "Andrew Howroyd, <a href=\"/A280891/b280891.txt\">Table of n, a(n) for n = 1..500</a>",
+      "H. Gao and R. Schiffler, <a href=\"https://doi.org/10.3842/SIGMA.2020.058\">On the Number of \u03c4-Tilting Modules over Nakayama Algebras</a>, SIGMA 16 (2020), 058.",
+      "H. M\u00fchle, <a href=\"https://arxiv.org/abs/1701.02109\">Two Posets of Noncrossing Partitions Coming From Undesired Parking Spaces</a>, arXiv:1701.02109 [math.CO], 2017.",
+      "Murray Tannock, <a href=\"https://skemman.is/bitstream/1946/25589/1/msc-tannock-2016.pdf\">Equivalence classes of mesh patterns with a dominating pattern</a>, MSc Thesis, Reykjavik Univ., May 2016.",
+      "Qi Wang, <a href=\"https://arxiv.org/abs/1910.01937\">Tau-tilting finite simply connected algebras</a>, arXiv:1910.01937 [math.RT], 2019."
+    ],
+    "formula": [
+      "a(n) = C(n + 1) - C(n - 1) where C(n) is the n-th Catalan number (A000108). - _Joel B. Lewis_, Apr 19 2017",
+      "G.f.: (1 + x)*(1 - 3*x - (1 - x)*sqrt(1 - 4*x))/(2*x^2). - _Ilya Gutkovskiy_, Apr 20 2017"
+    ],
+    "example": [
+      "X_4 has the following 10 elements: 1|2|3|4, 12|3|4, 1|23|4, 1|24|3, 14|2|3, 1|234, 124|3, 14|23, 134|2, 1234. The a(2)=4 elements in which 2 and 3 are in the same block are 1|23|4, 1|234, 14|23, 1234."
+    ],
+    "mathematica": [
+      "CoefficientList[Series[(1 + x) (1 - 3 x - (1 - x) Sqrt[1 - 4 x])/(2 x^2), {x, 0, 30}], x] (* _Michael De Vlieger_, Jan 03 2020 *)"
+    ],
+    "program": [
+      "(PARI) C(n)=binomial(2*n,n)/(n+1);",
+      "vector(66,n,C(n + 1) - C(n - 1)) \\\\ _Joerg Arndt_, Apr 19 2017"
+    ],
+    "xref": [
+      "Cf. A000108, A071718."
+    ],
+    "keyword": "nonn",
+    "offset": "1,2",
+    "author": "_Henri M\u00fchle_, Jan 10 2017",
+    "references": 42,
+    "revision": 44,
+    "time": "2024-09-11T08:57:44-04:00",
+    "created": "2017-01-11T03:36:36-05:00"
+  },
+  "A059710": {
+    "number": 59710,
+    "data": "1,0,1,1,4,10,35,120,455,1792,7413,31780,140833,641928,3000361,14338702,69902535,346939792,1750071307,8958993507,46484716684,244187539270,1297395375129,6965930587924,37766629518625",
+    "name": "Dimension of space of invariants of n-th tensor power of 7-dimensional irreducible representation of G_2. Also the number of n-leaf, otherwise trivalent graphs in a disk such that all faces have at least 6 sides.",
+    "comment": [
+      "Related to triangulations of an n-gon such that all internal vertices have valence at least 6.",
+      "This sequence arises from the sequence G_2 polynomials in q when q is replaced by 1. The sequence of degrees of these q-polynomials (Westbury 2010) is A227849. - _Michael Somos_, Nov 01 2013"
+    ],
+    "reference": [
+      "Alec Mihailovs, A Combinatorial Approach to Representations of Lie Groups and Algebras, Birkh\u00e4user Boston (2003)."
+    ],
+    "link": [
+      "Michael De Vlieger, <a href=\"/A059710/b059710.txt\">Table of n, a(n) for n = 0..1200</a>",
+      "Georgia Benkart and A. Elduque, <a href=\"https://arxiv.org/abs/1606.07588\">Cross products, invariants, and centralizers</a>, arXiv preprint arXiv:1606.07588 [math.RT], 2016.",
+      "Alin Bostan, Jordan Tirrell, Bruce W. Westbury, and Yi Zhang, <a href=\"https://arxiv.org/abs/1911.10288\">On sequences associated to the invariant theory of rank two simple Lie algebras</a>, arXiv:1911.10288 [math.CO], 2019.",
+      "Alin Bostan, Jordan Tirrell, Bruce W. Westbury, and Yi Zhang, <a href=\"https://arxiv.org/abs/2110.13753\">On some combinatorial sequences associated to invariant theory</a>, arXiv:2110.13753 [math.CO], 2021.",
+      "Juan B. Gil and Jordan O. Tirrell, <a href=\"https://arxiv.org/abs/1806.09065\">A simple bijection for classical and enhanced k-noncrossing partitions</a>, arXiv:1806.09065 [math.CO], 2018. Also Discrete Mathematics (2019) Article 111705. doi:10.1016/j.disc.2019.111705",
+      "G. Kuperberg, <a href=\"https://arxiv.org/abs/q-alg/9712003\">Spiders for rank 2 Lie algebras</a>, arXiv:q-alg/9712003, 1997.",
+      "G. Kuperberg, <a href=\"http://projecteuclid.org/euclid.cmp/1104287237\">Spiders for rank 2 Lie algebras</a>, Comm. Math. Phys. 180 (1996), 109-151.",
+      "Gilles Lachaud, <a href=\"https://doi.org/10.1090/conm/722/14536\">The distribution of the trace in the compact group of type G_2</a>, in Arithmetic Geometry: Contemporary Mathematics (2019) Vol. 722, 79-103.",
+      "Q. Lu, W. Zheng, and Z. Zheng, <a href=\"https://arxiv.org/abs/1305.3405\">On the distribution of Jacobi sums</a>, arXiv:1305.3405 [math.NT], 2013.",
+      "Robert Scherer, <a href=\"https://arxiv.org/abs/2003.07984\">A criterion for asymptotic sharpness in the enumeration of simply generated trees</a>, arXiv:2003.07984 [math.CO], 2020.",
+      "Robert Scherer, <a href=\"https://www.math.ucdavis.edu/~tdenena/dissertations/202101_Scherer_Dissertation.pdf\">Topics in Number Theory and Combinatorics</a>, Ph. D. Dissertation, Univ. of California Davis (2021).",
+      "Bruce W. Westbury, <a href=\"https://arxiv.org/abs/math/0507112\">Enumeration of non-positive planar trivalent graphs</a>, arXiv:math/0507112 [math.CO], 2005.",
+      "Bruce W. Westbury, <a href=\"https://doi.org/10.1007/s10801-006-0041-4\">Enumeration of non-positive planar trivalent graphs</a>, J. Algebraic Combin. 25 (2007).",
+      "Bruce W. Westbury, <a href=\"http://mathoverflow.net/questions/32020/\">Finding recurrence relation for a sequence of polynomials</a> (2010).",
+      "Bruce W. Westbury, <a href=\"https://doi.org/10.37236/4569\">Invariant tensors and the cyclic sieving phenomenon</a>, El. J. Combinat. 23 (4) (2016) P4.2"
+    ],
+    "formula": [
+      "Limit_{n->oo} a(n+1)/a(n) = 7.",
+      "a(0)=1, a(1)=0, a(2)=1 and (n+5)*(n+6)*a(n) = 2*(n-1)*(2*n+5)*a(n-1)+(n-1)*(19*n+18)*a(n-2)+14*(n-1)*(n-2)*a(n-3) for n > 2. - Alec Mihailovs (alec(AT)mihailovs.com), Feb 12 2005",
+      "Let f(n) = a(n+3)*a(n+4)*a(n+5) - 15 * a(n+4)^2*a(n+3) ... - 2744 * a(n+2)*a(n+1)*a(n), a homogeneous cubic polynomial in {a(n), a(n+1), ..., a(n+5)} with 40 terms. Then f(n) = 0 unless n = -3. - _Michael Somos_, Nov 01 2013",
+      "Let g(n) = 30 * a(n+3)^2*a(n+4) - 450 * a(n+3)^4 ... - 76832 * a(n+2)*a(n+1)*a(n)^2, a homogeneous quartic polynomial in {a(n), a(n+1), ..., a(n+4)} with 56 terms. Then g(n) = 0 unless n = -3. - _Michael Somos_, Nov 01 2013",
+      "O.g.f.: -(1-7*x)^(4/3)*(x+1)^2*(1+2*x)^(2/3)*hypergeom([-2/3, 7/3],[2],-27*x*(x+1)^2/((1+2*x)*(7*x-1)^2))/(6*x^5)+(28*x^4+66*x^3+46*x^2+15*x+1)/(6*x^5). - _Mark van Hoeij_, Jul 26 2021"
+    ],
+    "example": [
+      "G.f. = 1 + x^2 + x^3 + 4*x^4 + 10*x^5 + 35*x^6 + 120*x^7 + 455*x^8 + ..."
+    ],
+    "maple": [
+      "c := x^2*y+x^3*y+x*y+x*y^2+y^2+x^3+x^4: mc := p->expand((p*c-subs(x=0,p*c)-subs(y=0,p*c))/x/y): g2 := proc(n) option remember; global x,y,c,mc; expand((mc(g2(n-1))-subs(x=0,mc(g2(n-1))))/x-subs(x=0,g2(n-1))) end: g2(0) := 1: a := seq(subs(x=0,y=0,g2(n)),n=0..50);",
+      "A059710:=rsolve({(n+5)*(n+6)*A(n)=2*(n-1)*(2*n+5)*A(n-1)+(n-1)*(19*n+18)*A(n-2)+14*(n-1)*(n-2)*A(n-3),A(0)=1,A(1)=0,A(2)=1},A(n),makeproc);",
+      "# See Mihailovs reference for proof that this program is correct.",
+      "# Alec Mihailovs, Jun 17 2003"
+    ],
+    "mathematica": [
+      "a[0] = 1; a[1] = 0; a[2] = 1; a[n_] := a[n] = (2*(n-1)*(2*n + 5)*a[n-1] + (n-1)*(19*n + 18)*a[n-2] + 14*(n-1)*(n-2)*a[n-3])/((n + 5)*(n + 6));",
+      "Table[a[n], {n, 0, 24}] (* _Jean-Fran\u00e7ois Alcover_, Nov 17 2017 *)"
+    ],
+    "program": [
+      "(PARI) {a(n) = if( n<1, n==0, (2*(n-1)*(2*n+5) * a(n-1) + (n-1)*(19*n+18) * a(n-2) + 14*(n-1)*(n-2) * a(n-3)) / ((n+5)*(n+6)))}; /* _Michael Somos_, Oct 28 2013 */"
+    ],
+    "xref": [
+      "The analogous sequence for A_1 is A000108.",
+      "See A060049 for related primitive diagrams, A227849."
+    ],
+    "keyword": "easy,nonn",
+    "offset": "0,5",
+    "author": "_Greg Kuperberg_, Feb 08 2001",
+    "ext": [
+      "Removed \"word\" keyword because it is not appropriate. - Kang Seonghoon (lifthrasiir(AT)gmail.com), Oct 10 2008"
+    ],
+    "references": 7,
+    "revision": 93,
+    "time": "2026-05-30T16:40:07-04:00",
+    "created": "2003-05-16T03:00:00-04:00"
+  },
+  "A108307": {
+    "number": 108307,
+    "data": "1,1,2,5,15,51,191,772,3320,15032,71084,348889,1768483,9220655,49286863,269346822,1501400222,8519796094,49133373040,287544553912,1705548000296,10241669069576,62201517142632,381749896129920,2365758616886432,14793705539872672",
+    "name": "Number of set partitions of {1, ..., n} that avoid enhanced 3-crossings (or enhanced 3-nestings).",
+    "comment": [
+      "Also the number of 2-regular 3-noncrossing partitions. There is a bijection from 2-regular 3-noncrossing partitions of n to enhanced partition of n-1. - Jing Qin (qj(AT)cfc.nankai.edu.cn), Oct 30 2007",
+      "It appears that this is the number of sequences of length n, starting with a(1) = 1 and 1 <= a(2) <= 2, with 1 <= a(n) <= max(a(n-1),a(n-2)) + 1 for n > 2. - _Franklin T. Adams-Watters_, May 27 2008",
+      "From _Eric M. Schmidt_, Jul 17 2017: (Start)",
+      "Conjecturally, the number of sequences (e(1), ..., e(n)), 0 <= e(i) < i, such that there is no triple i < j < k with e(j) <= e(k) and e(i) >= e(k). [Martinez and Savage, 2.16]",
+      "Conjecturally, the number of sequences (e(1), ..., e(n)), 0 <= e(i) < i, such that there is no triple i < j < k with e(i) >= e(j) >= e(k). [Martinez and Savage, 2.16]",
+      "(End)",
+      "The second of the above-mentioned conjectures is proved in Zhicong Lin's paper. - _Eric M. Schmidt_, Nov 25 2017"
+    ],
+    "link": [
+      "Alois P. Heinz, <a href=\"/A108307/b108307.txt\">Table of n, a(n) for n = 0..1000</a>",
+      "Nicholas R. Beaton, Mathilde Bouvel, Veronica Guerrini and Simone Rinaldi, <a href=\"https://arxiv.org/abs/1808.04114\">Enumerating five families of pattern-avoiding inversion sequences; and introducing the powered Catalan numbers</a>, arXiv:1808.04114 [math.CO], 2018.",
+      "Alin Bostan, Jordan Tirrell, Bruce W. Westbury and Yi Zhang, <a href=\"https://arxiv.org/abs/1911.10288\">On sequences associated to the invariant theory of rank two simple Lie algebras</a>, arXiv:1911.10288 [math.CO], 2019.",
+      "Alin Bostan, Jordan Tirrell, Bruce W. Westbury and Yi Zhang, <a href=\"https://arxiv.org/abs/2110.13753\">On some combinatorial sequences associated to invariant theory</a>, arXiv:2110.13753 [math.CO], 2021.",
+      "M. Bousquet-M\u00e9lou and G. Xin, <a href=\"https://arxiv.org/abs/math/0506551\">On partitions avoiding 3-crossings</a>, arXiv:math/0506551 [math.CO], 2005-2006.",
+      "Sophie Burrill, Sergi Elizalde, Marni Mishna and Lily Yen, <a href=\"https://arxiv.org/abs/1108.5615\">A generating tree approach to k-nonnesting partitions and permutations</a>, arXiv preprint arXiv:1108.5615 [math.CO], 2011.",
+      "W. Chen, E. Deng, R. Du, R. Stanley, and C. Yan, <a href=\"https://arxiv.org/abs/math/0501230\">Crossings and nestings of matchings and partitions</a>, arXiv:math/0501230 [math.CO], 2005.",
+      "Emma Y. Jin, Jing Qin and Christian M. Reidys, <a href=\"https://arxiv.org/abs/0710.5014\">On 2-regular k-noncrossing partitions</a>, arXiv:0710.5014 [math.CO], 2007.",
+      "Juan B. Gil and Jordan O. Tirrell, <a href=\"https://arxiv.org/abs/1806.09065\">A simple bijection for classical and enhanced k-noncrossing partitions</a>, arXiv:1806.09065 [math.CO], 2018.",
+      "Zhicong Lin, <a href=\"https://arxiv.org/abs/1706.07213\">Restricted inversion sequences and enhanced 3-noncrossing partitions</a>, arXiv:1706.07213 [math.CO], 2017.",
+      "Megan A. Martinez and Carla D. Savage, <a href=\"https://arxiv.org/abs/1609.08106\">Patterns in Inversion Sequences II: Inversion Sequences Avoiding Triples of Relations</a>, arXiv:1609.08106 [math.CO], 2016.",
+      "Sherry H. F. Yan, <a href=\"https://doi.org/10.1016/j.ejc.2013.12.007\">Ascent sequences and 3-nonnesting set partitions</a>, Eur. J. Comb. 39, 80-94 (2014), remark 3.6."
+    ],
+    "formula": [
+      "D-finite with recurrence: 8*(n+3)*(n+1)*a(n)+(7*n^2+53*n+88)*a(n+1)-(n+8)*(n+7)*a(n+2)=0. - Jing Qin (qj(AT)cfc.nankai.edu.cn), Oct 26 2007",
+      "G.f.: -(6*x^4-15*x^3-7*x^2-11*x-1)/(6*x^5)+(224*x^3-60*x^2+45*x+5) * hypergeom([1/3, 2/3],[2],27*x^2/(1-2*x)^3) / (30*x^5*(2*x-1))+(32*x^2+64*x+5) * hypergeom([2/3, 4/3],[3],27*x^2/(1-2*x)^3)/(5*x^3*(2*x-1)^2). - _Mark van Hoeij_, Oct 24 2011",
+      "a(n) ~ 5*sqrt(3)*2^(3*n+16)/(27*Pi*n^7). - _Vaclav Kotesovec_, Aug 16 2013",
+      "G.f.: (-6*x^4+15*x^3+7*x^2+11*x+1)/(6*x^5)-(1-8*x)^(4/3)*(1+x)^(2/3)*hypergeom([-2/3, 7/3],[2],-27*x/((1+x)*(-1+8*x)^2))/(6*x^5). - _Mark van Hoeij_, Jul 26 2021"
+    ],
+    "example": [
+      "There are 52 partitions of 5 elements, but a(5)=51 because the partition (1,5)(2,4)(3) has an enhanced 3-nesting."
+    ],
+    "maple": [
+      "a:= proc(n) option remember; if n<=1 then 1 elif n=2 then 2 else (8*(n+1) *(n-1) *a(n-2)+ (7*(n-2)^2 +53*(n-2) +88) *a(n-1))/(n+6)/(n+5) fi end: seq(a(n), n=0..20);  # _Alois P. Heinz_, Sep 05 2008"
+    ],
+    "mathematica": [
+      "a[n_] := a[n] = If[n <= 1, 1, If[n==2, 2, (8*(n+1)*(n-1)*a[n-2]+(7*(n-2)^2+53*(n-2)+88)*a[n-1])/(n+6)/(n+5)]]; Table[a[n], {n, 0, 20}] (* _Jean-Fran\u00e7ois Alcover_, Mar 30 2015, after _Alois P. Heinz_ *)"
+    ],
+    "xref": [
+      "Cf. A124303, A073525, A007317.",
+      "Cf. A000110, A000108."
+    ],
+    "keyword": "easy,nonn",
+    "offset": "0,3",
+    "author": "_Mireille Bousquet-M\u00e9lou_, Jun 29 2005",
+    "ext": [
+      "Edited by _N. J. A. Sloane_ at the suggestion of _Franklin T. Adams-Watters_, Apr 27 2008"
+    ],
+    "references": 6,
+    "revision": 73,
+    "time": "2025-11-05T15:22:04-05:00",
+    "created": "2005-07-19T03:00:00-04:00"
+  },
+  "A073157": {
+    "number": 73157,
+    "data": "1,2,5,18,70,293,1283,5808,26960,127628,613814,2990681,14730713,73229291,366936231,1851352820,9397497758,47957377934,245903408244,1266266092112,6545667052320,33954266444498,176689391245146",
+    "name": "Number of Schroeder n-paths containing no FFs.",
+    "comment": [
+      "Number of Schroeder n-paths containing no FFs. A Schroeder n-path (A006318) consists of steps U=(1,1),F=(2,0),D=(1,-1) starting at (0,0), ending at (2n,0), and never going below the x-axis. Example: a(2)=5 counts UFD, UUDD, UDF, FUD, UDUD. - _David Callan_, Aug 23 2011"
+    ],
+    "link": [
+      "Muniru A Asiru, <a href=\"/A073157/b073157.txt\">Table of n, a(n) for n = 0..300</a>"
+    ],
+    "formula": [
+      "A073155(n+1) = Sum_{k=0..n} a(k)*a(n-k), that is, convolution yields sequence A073155 minus the 0th term.",
+      "G.f.: A(x) = (1 - sqrt(1 - 4*x*(1+x)^2))/(2*x*(1+x)) satisfies A(x) = (1+x)*(1 + x*A(x)^2);",
+      "G.f.: A(x) = (1+x)*C(x*(1+x)^2) where C(x) is the Catalan g.f. of A000108. - _Paul D. Hanna_, Mar 03 2008",
+      "a(n) = Sum_{j=0..n}((Sum_{k=0..j}((binomial(2*k+2,j-k)*C(k))))*(-1)^(n-j)), where C(k) = A000108(k). - _Vladimir Kruchinin_, Mar 13 2016",
+      "a(n) = Sum_{i=0..n} C(2*i+1,i)*C(2*i+1,n-i)/(2*i+1). - _Vladimir Kruchinin_, Oct 11 2018",
+      "Recurrence: (n+1)*a(n) = 3*(n-1)*a(n-1) + 6*(2*n - 3)*a(n-2) + 6*(2*n - 5)*a(n-3) + 2*(2*n - 7)*a(n-4). - _Vaclav Kotesovec_, Oct 11 2018",
+      "From _Peter Bala_, Aug 25 2024: (Start)",
+      "(1/x) * series_reversion(x/A(x)) = 1 + 2*x + 9*x^2 + 56*x^3 + 400*x^4 + 3095*x^5 + 25240*x^6 + ... is the g.f. of A198953.",
+      "(1/x) * series_reversion(x*A(-x)) = 1 + 2*x + 3*x^2 + 8*x^3 + 25*x^4 + 83*x^5 + 289*x^6 + ... = G(x) + x, where G(x) = (1 - x^2 - sqrt(1 - 4*x - 2*x^2 + x^4))/(2*x) is the g.f. of A143330. (End)",
+      "Define a sequence operator R: {u(n): n >= 0} -> {v(n): n >= 0} by Sum_{n >= 0} v(n)*x^n = (1/x) * series_reversion(x/Sum_{n >= 0} u(n)*x^n). Then R({a(n)}) = A198953, R^2({a(n)}) = A215715 and R^3({a(n)}) = A364335. Cf. A216359. - _Peter Bala_, Sep 13 2024"
+    ],
+    "example": [
+      "G.f.: A(x) = 1 + 2*x + 5*x^2 + 18*x^3 + 70*x^4 + 293*x^5 + 1283*x^6 + ..."
+    ],
+    "maple": [
+      "a:=n->add(binomial(2*i+1,i)*binomial(2*i+1,n-i)/(2*i+1),i=0..n): seq(a(n),n=0..25); # _Muniru A Asiru_, Oct 11 2018"
+    ],
+    "mathematica": [
+      "Table[Sum[Binomial[2*i + 1, i]*Binomial[2*i + 1, n - i]/(2*i + 1), {i, 0, n}], {n, 0, 25}] (* _Vaclav Kotesovec_, Oct 11 2018 *)"
+    ],
+    "program": [
+      "(PARI) {a(n)=local(A=1); for(i=0,n-1,A=(1+x)*(1+x*(A+x*O(x^n))^2));polcoeff(A,n)} /* _Paul D. Hanna_, Mar 03 2008 */",
+      "(Maxima)",
+      "a(n):=sum((sum((binomial(2*k+2,j-k)*binomial(2*k,k)/(k+1)),k,0,j))*(-1)^(n-j),j,0,n); /* _Vladimir Kruchinin_, Mar 13 2016 */",
+      "(GAP) List([0..25],n->Sum([0..n],i->Binomial(2*i+1,i)*Binomial(2*i+1,n-i)/(2*i+1))); # _Muniru A Asiru_, Oct 11 2018"
+    ],
+    "xref": [
+      "Leftmost column of triangle A073154 (was previous name).",
+      "Cf. A000108, A073155, A073156, A073153, A143330, A198953, A215715, A216359, A364335, A364371."
+    ],
+    "keyword": "easy,nonn",
+    "offset": "0,2",
+    "author": "_Paul D. Hanna_, Jul 29 2002",
+    "ext": [
+      "More terms from _Paul D. Hanna_, Mar 03 2008",
+      "New name using a comment from _David Callan_, _Peter Luschny_, Oct 14 2018"
+    ],
+    "references": 30,
+    "revision": 56,
+    "time": "2024-09-14T06:53:04-04:00",
+    "created": "2003-05-16T03:00:00-04:00"
+  },
+  "A258973": {
+    "number": 258973,
+    "data": "1,3,10,40,181,884,4539,24142,131821,734577,4160626,23881695,138610418,812104884,4796598619,28529555072,170733683579,1027293807083,6211002743144,37713907549066,229894166951757,1406310771154682,8630254073158599,53117142215866687,327800429456036588",
+    "name": "The number of plain lambda terms presented by de Bruijn indices, see Bendkowski et al., where zeros have no weight.",
+    "link": [
+      "Alois P. Heinz, <a href=\"/A258973/b258973.txt\">Table of n, a(n) for n = 0..1000</a>",
+      "Maciej Bendkowski, Katarzyna Grygiel, Pierre Lescanne, and Marek Zaionc, <a href=\"https://arxiv.org/abs/1609.08106\">Combinatorics of \u03bb-terms: a natural approach</a>, arXiv:1609.08106 [cs.LO], 2016.",
+      "Maciej Bendkowski, Katarzyna Grygiel, Pierre Lescanne, and Marek Zaionc, <a href=\"https://arxiv.org/abs/1506.02367\">A Natural Counting of Lambda Terms</a>, arXiv preprint arXiv:1506.02367 [cs.LO], 2015.",
+      "Maciej Bendkowski and Pierre Lescanne, <a href=\"https://doi.org/10.23638/LMCS-15(4:3)2019\">On the enumeration of closures and environments with an application to random generation</a>, Logical Methods in Computer Science (2019) Vol. 15, No. 4, 3:1-3:21.",
+      "K. Grygiel and P. Lescanne, <a href=\"http://perso.ens-lyon.fr/pierre.lescanne/PUBLICATIONS/natural_counting.pdf\">A natural counting of lambda terms</a>, Preprint 2015."
+    ],
+    "formula": [
+      "G.f. G(z) satisfies z*G(z)^2 - (1-z)*G(z) + 1/(1-z) = 0 (see Bendkowski link Appendix B, p. 23). - _Michel Marcus_, Jun 30 2015",
+      "a(n) ~ 3^(n+1/2) * sqrt(43/(2*((43*(3397 - 261*sqrt(129)))^(1/3) + (43*(3397 + 261*sqrt(129)))^(1/3) - 86)*Pi)) / (3 - (2*6^(2/3)) / (sqrt(129)-9)^(1/3) + (6*(sqrt(129)-9))^(1/3))^n / (2*n^(3/2)). - _Vaclav Kotesovec_, Jul 01 2015",
+      "a(n) = 1 + a(n-1) + Sum_{i=0..n-1} a(i)*a(n-1-i). - _Vladimir Kruchinin_, May 03 2018",
+      "a(n) = Sum_{i=0..n} Sum_{k=1..n-i} binomial(k+i-1,k-1)*binomial(2*k+i-2,k+i-1)*binomial(n-i-1,n-k-i)/k. - _Vladimir Kruchinin_, May 03 2018",
+      "a(n) = Sum_{i=0..n-1} hypergeom([(i+1)/2, i/2+1, i-n+1], [1, 2], -4). - _Peter Luschny_, May 03 2018",
+      "From _Peter Bala_, Sep 02 2024: (Start)",
+      "a(n) = Sum_{k = 0..n} 1/(k + 1) * binomial(2*k, k)*binomial(n+2*k+1, 3*k+1).",
+      "Partial sums of A360102. Cf. A086616.",
+      "a(n) = (n + 1)*hypergeom([1/2, -n, (n+2)/2, (n+3)/2], [2, 2/3, 4/3], -16/27).",
+      "P-recursive: (n + 1)*a(n) = (8*n - 3)*a(n-1) - (10*n - 13)*a(n-2) + (4*n - 11)*a(n-3) - (n - 4)*a(n-4) with a(0) = 1, a(1) = 3, a(2) = 10 and a(3) = 40.",
+      "G.f. A(x) = 1/(1 - x)^2 * c(x/(1-x)^3) = (1 - x - sqrt((1 - 7*x + 3*x^2 - x^3)/(1 - x)))/(2*x), where c(x) = (1 - sqrt(1 - 4*x))/(2*x) is the g.f. of the Catalan numbers A000108. (End)"
+    ],
+    "maple": [
+      "a:= proc(n) option remember; `if`(n<4, [1, 3, 10, 40][n+1],",
+      "      ((8*n-3)*a(n-1)-(10*n-13)*a(n-2)",
+      "     +(4*n-11)*a(n-3)-(n-4)*a(n-4))/(n+1))",
+      "    end:",
+      "seq(a(n), n=0..25);  # _Alois P. Heinz_, Jun 30 2015",
+      "# Alternative:",
+      "a := n -> add(hypergeom([(i+1)/2, i/2+1, i-n+1], [1, 2], -4), i=0..n-1):",
+      "seq(simplify(a(n)), n=1..25); # _Peter Luschny_, May 03 2018"
+    ],
+    "mathematica": [
+      "a[n_] := a[n] = If[n<4, {1, 3, 10, 40}[[n+1]], ((8*n-3)*a[n-1] - (10*n-13)*a[n-2] + (4*n-11)*a[n-3] - (n-4)*a[n-4])/(n+1)]; Table[a[n], {n, 0, 25}] (* _Jean-Fran\u00e7ois Alcover_, Jul 22 2015, after _Alois P. Heinz_ *)"
+    ],
+    "program": [
+      "(PARI) lista(nn) = {z = y + O(y^nn); Vec(((1-z)^2 - sqrt((1-z)^4-4*z*(1-z))) / (2*z*(1-z)));} \\\\ _Michel Marcus_, Jun 30 2015",
+      "(Maxima)",
+      "a(n):=sum(sum((binomial(k+i-1,k-1)*binomial(2*k+i-2,k+i-1)*binomial(n-i-1,n-k-i))/k,k,1,n-i),i,0,n); /* _Vladimir Kruchinin_, May 03 2018 */"
+    ],
+    "xref": [
+      "Cf. A086616, A105633, A114851, A360102."
+    ],
+    "keyword": "nonn,easy",
+    "offset": "0,2",
+    "author": "_Kellen Myers_, Jun 15 2015",
+    "ext": [
+      "More terms from _Michel Marcus_, Jun 30 2015"
+    ],
+    "references": 4,
+    "revision": 64,
+    "time": "2026-03-22T15:09:17-04:00",
+    "created": "2015-06-16T13:50:46-04:00"
+  },
+  "A045743": {
+    "number": 45743,
+    "data": "1,3,13,66,367,2164,13293,84157,545270,3598244,24100375,163416748,1119592052,7738412716,53894849437,377851866954,2664570714233,18887568709788,134501247038230,961774761388430,6903072966224220",
+    "name": "Number of noncrossing connected graphs on n nodes on a circle having no triangular faces.",
+    "link": [
+      "Andrew Howroyd, <a href=\"/A045743/b045743.txt\">Table of n, a(n) for n = 2..200</a>"
+    ],
+    "formula": [
+      "a(n) = Sum_{i=0..floor((n-2)/2)} binomial(n-2+i, i)*binomial(3*n-3-i, n-2-2*i)/(n-1).",
+      "From _Paul D. Hanna_, Mar 09 2010: (Start)",
+      "G.f. A(x): Let F(x) = 1 + A(x)/x = 1 + x + 3*x^2 + 13*x^3 + 66*x^4 +...",
+      "then F(x) satisfies: x*F(x)^4 = (1 - F(x))*(1 - 3*F(x) + F(x)^2). (End)",
+      "Conjecture D-finite with recurrence 5*n*(n-1)*(n-2)*(1353818*n-3651663)*a(n) +16*(n-1)*(n-2)*(2236406*n^2-6864025*n+2014500)*a(n-1) -16*(n-2)*(46338048*n^3-326486432*n^2+734160494*n-506411475)*a(n-2) +8*(2*n-7)*(26592864*n^3-436441232*n^2+2071128458*n-3030735075)*a(n-3) +128*(94246*n-334675)*(4*n-19)*(2*n-9)*(4*n-17)*a(n-4)=0. - _R. J. Mathar_, Jul 26 2022"
+    ],
+    "program": [
+      "(PARI) {a(n)=local(A=1+x+x*O(x^n));for(i=1,n,A=1-x*A^4/(1-3*A+A^2));polcoeff(A,n)} \\\\ _Paul D. Hanna_, Mar 09 2010",
+      "(PARI) a(n) = if(n>1, sum(i=0, floor(n/2)-1, binomial(n-2+i, i)*binomial(3*n-3-i, n-2-2*i))/(n-1)); \\\\ _Andrew Howroyd_, Nov 12 2017"
+    ],
+    "xref": [
+      "Column k=0 of A089435.",
+      "Cf. A045744."
+    ],
+    "keyword": "nonn",
+    "offset": "2,2",
+    "author": "_Emeric Deutsch_",
+    "references": 4,
+    "revision": 14,
+    "time": "2022-07-26T14:31:19-04:00",
+    "created": "1999-12-11T03:00:00-05:00"
+  },
+  "A236339": {
+    "number": 236339,
+    "data": "1,2,8,39,212,1232,7492,47082,303336,1992826,13299624,89912992,614474252,4238138216,29463047072,206234876287,1452319244772,10281935334928,73138728191724,522475643860940,3746698673538480,26961197787989220,194626504416928080",
+    "name": "Association types in 2-dimensional algebra.",
+    "comment": [
+      "A kind of two-dimensional Catalan number.",
+      "This sequence has two equivalent descriptions:",
+      "(1) This sequence enumerates the number of decompositions of the unit square into n rectangles obtained by the following algorithm.",
+      "(a) Start with the unit square.",
+      "(b) Perform the following operation n-1 times:",
+      "    Choose a rectangle in the current decomposition.",
+      "    Bisect this rectangle into two rectangles horizontally or vertically.",
+      "Different sequences of bisections can produce the same decomposition.",
+      "(2) Consider the universal algebra with two nonassociative binary products *1 and *2 related only by the interchange law from 2-category theory:",
+      "( a *1 b ) *2 ( c *1 d ) = ( a *2 c ) *1 ( b *2 d )",
+      "This sequence enumerates the number of distinct monomials of degree n."
+    ],
+    "reference": [
+      "J.-L. Loday and B. Vallette, Algebraic Operads, Grundlehren 346, Springer, 2012, section 13.10.4, page 544 (for the interchange law)",
+      "S. Mac Lane, Categories for the Working Mathematician, second edition, Springer, 1978, equation (5), page 43 (also for the interchange law)."
+    ],
+    "link": [
+      "Alois P. Heinz, <a href=\"/A236339/b236339.txt\">Table of n, a(n) for n = 1..400</a>",
+      "Yu Hin (Gary) Au, Fatemeh Bagherzadeh, and Murray R. Bremner, <a href=\"https://arxiv.org/abs/1903.00813\">Enumeration and Asymptotic Formulas for Rectangular Partitions of the Hypercube</a>, arXiv:1903.00813 [math.CO], Mar 03 2019.",
+      "Murray R. Bremner, <a href=\"/A236339/a236339.pdf\">Diagrams representing 2-dimensional Catalan numbers for n = 2,3,4,5</a>",
+      "Murray Bremner and Sara Madariaga, <a href=\"https://arxiv.org/abs/1405.2889\">Permutation of elements in double semigroups</a>, arXiv:1405.2889 [math.RA], 2014-2015.",
+      "Murray Bremner and Sara Madariaga, <a href=\"https://doi.org/10.1007/s00233-015-9711-7\">Permutation of elements in double semigroups</a>, Semigroup Forum 92 (2016), no. 2, 335--360. MR3472020.",
+      "El\u017cbieta Liszewska and Wojciech M\u0142otkowski, <a href=\"https://arxiv.org/abs/1907.10725\">Some relatives of the Catalan sequence</a>, arXiv:1907.10725 [math.CO], 2019."
+    ],
+    "formula": [
+      "Recurrence relation:",
+      "C(1) = 1,",
+      "C(n) = 2 Sum_{i,j} C(i)C(j) - Sum_{i,j,k,l} C(i)C(j)C(k)C(l).",
+      "The first sum is over all 2-compositions of n into positive integers (i+j=n), and the second sum is over all 4-compositions of n into positive integers (i+j+k+l=n).",
+      "Generating function G(x) = Sum_{n>=1} C(n) x^n satisfies a quartic polynomial equation: G(x)^4 - 2*G(x)^2 + G(x) - x = 0.",
+      "a(n) ~ (1/r)^(n-1/2) / (2 * sqrt(2*Pi*(1-3*s^2)) * n^(3/2)), where s = 0.2695944364054445582... is the root of the equation 4*s*(1-s^2) = 1, and r = s*(1-2*s+s^3) = 0.1295146671633141285... - _Vaclav Kotesovec_, Feb 16 2014",
+      "From _Seiichi Manyama_, Jan 10 2023: (Start)",
+      "G.f.: Series_Reversion( x * (1-x) * (1-x-x^2) ).",
+      "a(n+1) = (1/(n+1)) * Sum_{k=0..floor(n/2)} binomial(n+k,k) * binomial(3*n-k+1,n-2*k). (End)"
+    ],
+    "maple": [
+      "c := table():",
+      "c[1] := 1:",
+      "printf( \"\\n\" ):",
+      "for n from 2 to 50 do",
+      "c[n] := 0:",
+      "for ij in combinat[composition](n,2) do",
+      "    c[n] := c[n] + 2*c[ij[1]]*c[ij[2]]",
+      "od:",
+      "for ijkl in combinat[composition](n,4) do",
+      "    c[n] := c[n] - c[ijkl[1]]*c[ijkl[2]]*c[ijkl[3]]*c[ijkl[4]]",
+      "od:",
+      "   printf( \"%2d      %d \\n\", n, c[n] )",
+      "od:",
+      "# Alternative:",
+      "a:= proc(n) option remember; `if`(n<3, n, (",
+      "      8*(2*n-5)*(148*n-243)*(4*n-13)*(4*n-11)*a(n-3)",
+      "      +16*(n-2)*(4736*n^3-31456*n^2+68444*n-48609)*a(n-2)",
+      "      -32*(n-1)*(n-2)*(148*n^2-613*n+594)*a(n-1)) /",
+      "      (5*n*(n-1)*(n-2)*(148*n-391)))",
+      "    end:",
+      "seq(a(n), n=0..25);  # _Alois P. Heinz_, Jan 22 2014"
+    ],
+    "mathematica": [
+      "max = 30; c[1] = 1; c[2] = 2; g = Sum[c[k]*x^k, {k, 1, max}]; eq = Take[Thread[CoefficientList[g^4 - 2*g^2 + g - x, x] == 0], max+1]; sol = Solve[eq] // First; Array[c, max] /. sol (* _Jean-Fran\u00e7ois Alcover_, Jan 27 2014 *)",
+      "(* Alternative: *)",
+      "Rest[CoefficientList[InverseSeries[Series[x^4-2*x^2+x, {x, 0, 20}], x],x]] (* _Vaclav Kotesovec_, Feb 16 2014 *)"
+    ],
+    "xref": [
+      "Cf. A000108 (Catalan numbers), A236342.",
+      "Cf. A001002, A046736.",
+      "Column k=2 of A237018."
+    ],
+    "keyword": "easy,nonn,nice",
+    "offset": "1,2",
+    "author": "_Murray R. Bremner_, Jan 22 2014",
+    "ext": [
+      "a(17)-a(23) from _Alois P. Heinz_, Jan 22 2014"
+    ],
+    "references": 12,
+    "revision": 70,
+    "time": "2026-10-21T10:32:18-04:00",
+    "created": "2014-01-22T18:04:21-05:00"
+  },
+  "A187848": {
+    "number": 187848,
+    "data": "1,4,20,120,836,6608,58324,568296,6060340,70245856,879937892,11853424536,170963881892,2629912684784,42995842035316,744683072665416,13624184625098644,262594854417561856,5319099368762699012,112977659152942035192,2511041582408699358980",
+    "name": "a(n) is the moment of order n for the probability density function defined by rho(x)=exp(x-1)/((Ei(x-1))^2+Pi^2) over the interval 1..infinity, with Ei the exponential integral.",
+    "comment": [
+      "a(n) is also the binomial transform of A003319(n+1)."
+    ],
+    "link": [
+      "Alois P. Heinz, <a href=\"/A187848/b187848.txt\">Table of n, a(n) for n = 0..200</a>"
+    ],
+    "formula": [
+      "Let c(n)=A000522(n) and An the square matrix of order n+2 defined by: if j<=i A[i,j]=c(i-j+1); A(i,i+1)=1; if j>i+1 A[i,j]=0; then a(n)=(-1)^(n+1)*det(An).",
+      "G.f.: (1 - 2*x - U(0))/x^2 where U(k)=  1 - x - x*(k+1)/(1 - x*(k+1)/U(k+1)) ; (continued fraction, 2-step). - _Sergei N. Gladkovskii_, Oct 14 2012",
+      "G.f.: 1/x^2 - 1/x  -1/(x^2*W(0)) , where W(k) = 1 - x*(k+1)/( x*(k+1) - 1/(1 - x*(k+1)/( x*(k+2) - 1/W(k+1) ))); (continued fraction). - _Sergei N. Gladkovskii_, Aug 25 2013",
+      "G.f.: W(0)/x - 1/x, where W(k) = 1 - x*(k+1)/( x*(k+2) - 1/(1 - x*(k+1+R)/( x*(k+1+R) - 1/W(k+1) ))); R=1 (continued fraction). - _Sergei N. Gladkovskii_, Aug 26 2013",
+      "a(n) ~ exp(1) * n! * n^2 * (1 - 1/n - 4/n^3 - 23/n^4 - 175/n^5 - 1615/n^6 - 17375/n^7 - 212607/n^8 - 2909007/n^9 - 43953071/n^10). - _Vaclav Kotesovec_, Sep 02 2014, updated Aug 01 2015"
+    ],
+    "maple": [
+      "with(LinearAlgebra):",
+      "c:= proc(n) option remember; add(n!/k!, k=0..n) end:",
+      "a:= n-> (-1)^(n+1) *Determinant(Matrix(n+2,",
+      "        (i, j)-> `if`(0<=i+1-j, c(i+1-j), 0))):",
+      "seq(a(n), n=0..20);  # _Alois P. Heinz_, Mar 24 2011",
+      "# Alternative:",
+      "b:= proc(n) option remember;",
+      "      `if`(n<0, -1, -add(b(n-i)*i!, i=1..n+1))",
+      "    end:",
+      "a:= n-> add(b(k+1)*binomial(n, k), k=0..n):",
+      "seq(a(n), n=0..20);  # _Alois P. Heinz_, Aug 26 2013"
+    ],
+    "mathematica": [
+      "b[n_] := b[n] = If[n<0, -1, -Sum[b[n-i]*i!, {i, 1, n+1}]]; a[n_] := Sum[b[k+1] * Binomial[n, k], {k, 0, n}]; Table[a[n], {n, 0, 20}] (* _Jean-Fran\u00e7ois Alcover_, Jun 30 2015, after _Alois P. Heinz_ *)"
+    ],
+    "keyword": "nonn",
+    "offset": "0,2",
+    "author": "_Groux Roland_, Mar 14 2011",
+    "references": 2,
+    "revision": 31,
+    "time": "2026-03-13T20:15:39-04:00",
+    "created": "2011-03-14T05:37:03-04:00"
+  },
+  "A233824": {
+    "number": 233824,
+    "data": "0,1,3,13,71,461,3447,29093,273343,2829325,31998903,392743957,5201061455,73943424413,1123596277863,18176728317413,311951144828863,5661698774848621,108355864447215063,2181096921557783605,46066653228356851631,1018705098450570562877",
+    "name": "A recurrent sequence in Panaitopol's formula for pi(x), where pi(x) is the number of primes <= x.",
+    "comment": [
+      "Sum_{k=0..n} k!*a(n-k) = n*n!.",
+      "Panaitopol proved that x/pi(x) = log(x) - 1 - Sum_{k=1..m} a(k)/log(x)^k + O(1/log(x)^{m+1}) for m > 0."
+    ],
+    "link": [
+      "G. C. Greubel, <a href=\"/A233824/b233824.txt\">Table of n, a(n) for n = 0..445</a>",
+      "Safia Aoudjit and Djamel Berkane, <a href=\"https://cs.uwaterloo.ca/journals/JIS/VOL24/Berkane/berkane8.html\">Explicit Estimates Involving the Primorial Integers and Applications</a>, J. Int. Seq., Vol. 24 (2021), Article 21.7.8.",
+      "M. Hassani, <a href=\"http://www.nlaa8.ir/EN-Final.pdf#page=147\">Some remarks on a determinant related to the prime counting function</a>, The 8th Seminar on Linear Algebra and its Applications, 13-14th May 2015, University of Kurdistan, Iran.",
+      "A. Ivi\u0107, <a href=\"http://zbmath.org/?q=an:0982.11003\">Review of \"A formula for pi(x) applied to a result of Koninck-Ivi\u0107\" by L. Panaitopol</a>, Zbl 0982.11003.",
+      "A. Kourbatov, <a href=\"https://cs.uwaterloo.ca/journals/JIS/VOL18/Kourbatov/kourb7.html\">Upper Bounds for Prime Gaps Related to Firoozbakht's Conjecture</a>, J. Integer Sequences, 18 (2015), Article 15.11.2. arXiv:1506.03042",
+      "A. Kourbatov, <a href=\"https://arxiv.org/abs/1603.00855\">On the geometric mean of the first n primes</a>, arXiv:1603.00855 [math.NT], 2016.",
+      "L. Panaitopol, <a href=\"http://www.nieuwarchief.nl/serie5/toonnummer.php?deel=01&amp;nummer=1&amp;taal=0\">A formula for pi(x) applied to a result of Koninck-Ivi\u0107</a>, Nieuw Arch. Wiskd., (5) 1, No. 1 (2000), 55-56."
+    ],
+    "formula": [
+      "a(n) = n*n! - Sum_{k=1..n-1} k!*a(n-k).",
+      "a(n) = A003319(n+1) if n > 0. (Proof. Set b(n) = A003319(n), so that b(n) = n! - Sum_{k=1..n-1} k!*b(n-k). To get b(n+1) = a(n) for n > 0, induct on n, use (n+1)! = n*n! + n!, and replace k with k+1 in the sum.)"
+    ],
+    "example": [
+      "0!*a(0) = a(0) = 0*0!, so a(0) = 0.",
+      "0!*a(1) + 1!*a(0) = a(1) + a(0) = 1*1!, so a(1) = 1.",
+      "0!*a(2) + 1!*a(1) + 2!*a(0) = a(2) + a(1) + 2*a(0) = 2*2!, so a(2) = 4 - 1 = 3."
+    ],
+    "maple": [
+      "a:= proc(n) option remember; n*n!-add(k!*a(n-k), k=1..n-1) end:",
+      "seq(a(n), n=0..23);  # _Alois P. Heinz_, Dec 27 2025"
+    ],
+    "mathematica": [
+      "a[0] = 0; a[n_] := a[n] = n*n! - Sum[ k! a[n - k], {k, n - 1}]; Table[a@ n, {n, 0, 19}] (* _Michael De Vlieger_, Mar 26 2016 *)"
+    ],
+    "xref": [
+      "Cf. A000720, A003319, A062049."
+    ],
+    "keyword": "nonn",
+    "offset": "0,3",
+    "author": "_Jonathan Sondow_, Dec 17 2013",
+    "references": 7,
+    "revision": 49,
+    "time": "2025-12-27T20:28:56-05:00",
+    "created": "2013-12-18T19:55:35-05:00"
+  },
+  "A059712": {
+    "number": 59712,
+    "data": "1,2,6,19,63,213,729,2513,8703,30232,105236,366849,1280131,4470354,15619386,54595869,190891131,667590414,2335121082,8168950665,28580354769,100000811433,349918126509,1224476796543,4285005630969",
+    "name": "Number of stacked directed animals on the square lattice.",
+    "comment": [
+      "The generating function is simply derived from the generating function for directed animals. A triangular lattice version exists."
+    ],
+    "link": [
+      "M. Bousquet-M\u00e9lou and A. Rechnitzer, <a href=\"https://www.labri.fr/Perso/~bousquet/Articles/Klarner/article.ps.gz\">Lattice animals and heaps of dimers</a>",
+      "M. Bousquet-M\u00e9lou and A. Rechnitzer, <a href=\"https://doi.org/10.1016/S0012-365X(02)00352-7\">Lattice animals and heaps of dimers</a>, Discrete Math. 258 (2002), no. 1-3, 235-274.",
+      "Florian Schager and Michael Wallner, <a href=\"https://arxiv.org/abs/2406.16417\">A Bijection between Stacked Directed Polyominoes and Motzkin Paths with Alternative Catastrophes</a>, arXiv:2406.16417 [math.CO], 2024. See p. 5."
+    ],
+    "formula": [
+      "G.f.: ((1-2x)(1-3x)-(1-4x)sqrt((1-3x)(1+x)))/(2x(2-7x)).",
+      "G.f. A(x) satisfies 0 = f(x, A(x)) where f(x ,y) = (7*x^2 - 2*x) * y^2 + (6*x^2 - 5*x + 1) * y + (3*x^2 - x). - _Michael Somos_, Apr 17 2012",
+      "0 = (105*n^2 + 861*n) * a(n) + (40*n^2 + 433*n + 672) * a(n+1) - (55*n^2 + 586*n + 1200) * a(n+2) + (10*n^2 + 112*n + 288) * a(n+3). - _Michael Somos_, Apr 17 2012",
+      "BINOMIAL transform is A059714. HANKEL transform is A001519(n+1). - _Michael Somos_, Apr 17 2012"
+    ],
+    "example": [
+      "x + 2*x^2 + 6*x^3 + 19*x^4 + 63*x^5 + 213*x^6 + 729*x^7 + ..."
+    ],
+    "maple": [
+      "gf := ((1-2*x)*(1-3*x)-(1-4*x)*sqrt((1-3*x)*(1+x)))/(2*x*(2-7*x)): s := series(gf, x, 50): for i from 1 to 100 do printf(`%d,`,coeff(s,x,i)) od:"
+    ],
+    "mathematica": [
+      "CoefficientList[ ((1-2*x)*(1-3*x)-(1-4*x)*Sqrt[(1-3*x)*(1+x)])/(2*x*(2-7*x)) + O[x]^30, x] // Rest (* _Jean-Fran\u00e7ois Alcover_, Jun 19 2015 *)"
+    ],
+    "program": [
+      "(PARI) {a(n) = local(A); if( n<1, 0, A = O(x); for( k=1, ceil(n/2), A = 1/( 1/x - 2 - (2 - 7*x) / (1 - 3*x) * A)); polcoeff(A, n))} /* _Michael Somos_, Apr 17 2012 */"
+    ],
+    "xref": [
+      "Directed animals: A005773.",
+      "Cf. A001519, A059714."
+    ],
+    "keyword": "nonn",
+    "offset": "1,2",
+    "author": "_Mireille Bousquet-M\u00e9lou_, Feb 08 2001",
+    "ext": [
+      "More terms from _James Sellers_, Feb 09 2001"
+    ],
+    "references": 0,
+    "revision": 28,
+    "time": "2026-05-30T16:40:07-04:00",
+    "created": "2003-05-16T03:00:00-04:00"
+  },
+  "A369432": {
+    "number": 369432,
+    "data": "1,1,3,6,16,37,95,230,582,1434,3606,8952,22446,55917,140007,349374,874150,2183230,5460506,13643972,34118328,85270626,213205958,532926716,1332420796,3330739972,8327221380,20816939100,52043684970,130105200765,325267849335,813155081070",
+    "name": "Number of Dyck excursions with catastrophes from (0,0) to (n,0).",
+    "comment": [
+      "A Dyck excursion is a lattice path with steps U = (1,1) and D = (1,-1) that does not go below the x-axis and ends at the x-axis.",
+      "A catastrophe is a step C = (1,-k) from altitude k to altitude 0 for k >= 0."
+    ],
+    "link": [
+      "Alois P. Heinz, <a href=\"/A369432/b369432.txt\">Table of n, a(n) for n = 0..2514</a>",
+      "Cyril Banderier and Michael Wallner, <a href=\"https://arxiv.org/abs/1707.01931\">Lattice paths with catastrophes</a>, arXiv:1707.01931 [math.CO], 2017, p.7."
+    ],
+    "formula": [
+      "G.f.: (1 - sqrt(1 - 4*z^2))*(2*z - 1)/(z^2*(6*z - 3 + sqrt(1 - 4*z^2))).",
+      "a(n) ~ 3/8*(5/2)^n."
+    ],
+    "example": [
+      "For n = 3 the a(3) = 6 solutions are UUC, UDC, UCC, CUD, CUC, CCC.",
+      "For n = 4 the a(4) = 16 solutions are UUUC, UUDD, UUDC, UUCC, UDUD, UDUC, UDCC, UCUD, UCUC, UCCC, CUUC, CUDC, CUCC, CCUD, CCUC, CCCC."
+    ],
+    "maple": [
+      "u1 := solve(1 - z*(1/u + u), u)[2];",
+      "M := (1 - u1)/(1 - 2*z);",
+      "E := u1/z;",
+      "F := E/(-M*z + 1);",
+      "series(F, z, 33);",
+      "# Alternative:",
+      "b:= proc(x, y) option remember; `if`(x=0, `if`(y=0, 1, 0),",
+      "      b(x-1, 0)+`if`(y>0, b(x-1, y-1), 0)+b(x-1, y+1))",
+      "    end:",
+      "a:= n-> b(n, 0):",
+      "seq(a(n), n=0..31);  # _Alois P. Heinz_, Jan 23 2024"
+    ],
+    "mathematica": [
+      "b[x_, y_] := b[x, y] = If[x == 0, If[y == 0, 1, 0], b[x-1, 0] + If[y > 0, b[x-1, y-1], 0] + b[x-1, y+1]];",
+      "a[n_] := b[n, 0];",
+      "Table[a[n], {n, 0, 31}] (* _Jean-Fran\u00e7ois Alcover_, Jul 24 2025, after _Alois P. Heinz_ *)"
+    ],
+    "program": [
+      "(PARI) my(N=44,z='z+O('z^N)); Vec((1 - sqrt(1 -4*z^2))*(2*z - 1)/(z^2*(6*z - 3 + sqrt(1 - 4*z^2))))"
+    ],
+    "xref": [
+      "Cf. A054341 (Dyck meanders with catastrophes).",
+      "Cf. A224747 (different model of catastrophes)."
+    ],
+    "keyword": "nonn,walk",
+    "offset": "0,3",
+    "author": "_Florian Schager_, Jan 23 2024",
+    "references": 1,
+    "revision": 20,
+    "time": "2026-03-13T19:06:20-04:00",
+    "created": "2024-01-23T08:41:32-05:00"
+  },
+  "A022558": {
+    "number": 22558,
+    "data": "1,1,2,6,23,103,512,2740,15485,91245,555662,3475090,22214707,144640291,956560748,6411521056,43478151737,297864793993,2059159989914,14350039389022,100726680316559,711630547589023,5057282786190872,36132861123763276,259423620328055093",
+    "name": "Number of permutations of length n avoiding the pattern 1342.",
+    "comment": [
+      "Differs from A117156 which counts permutations avoiding the *consecutive* pattern 1342. - _Ray Chandler_, Dec 06 2011",
+      "Also, number of permutation of length n avoiding the pattern 3142 (see Stankova (1994) below). - _Alexander Burstein_, Aug 09 2013",
+      "Conjecture: a(n) is the number of permutations of length n simultaneously avoiding patterns 2143 and 415263. - _Alexander Burstein_, Mar 21 2019"
+    ],
+    "reference": [
+      "Miklos Bona, editor, Handbook of Enumerative Combinatorics, CRC Press, 2015, page 768, Th. 12.1.14.",
+      "R. P. Stanley, Enumerative Combinatorics, Cambridge, Vol. 2, 1999; see Problem 6.48."
+    ],
+    "link": [
+      "Alois P. Heinz, <a href=\"/A022558/b022558.txt\">Table of n, a(n) for n = 0..1116</a> (first 201 terms from Vincenzo Librandi)",
+      "Daniel Birmajer, Juan B. Gil, and Michael D. Weiner, <a href=\"https://arxiv.org/abs/1803.07727\">A family of Bell transformations</a>, arXiv:1803.07727 [math.CO], 2018.",
+      "Miklos Bona, <a href=\"https://arxiv.org/abs/math/9702223\">Exact enumeration of 1342-avoiding permutations: A close link with labeled trees and planar maps</a>, arXiv:math/9702223 [math.CO], 1997.",
+      "Miklos Bona, <a href=\"https://doi.org/10.1006/jcta.1997.2800\">Exact enumeration of 1342-avoiding permutations; A close link with labeled trees and planar maps</a>, J. Combinatorial Theory, A80 (1997), 257-272.",
+      "Alin Bostan, Andrew Elvey Price, Anthony John Guttmann, and Jean-Marie Maillard, <a href=\"https://arxiv.org/abs/2001.00393\">Stieltjes moment sequences for pattern-avoiding permutations</a>, arXiv:2001.00393 [math.CO], 2020.",
+      "Alin Bostan, Andrew Elvey Price, Anthony John Guttmann, and Jean-Marie Maillard, <a href=\"https://doi.org/10.37236/9402\">Stieltjes Moment Sequences for Pattern-Avoiding Permutations</a>, Electron. J. Combin., Vol. 27, No. 4 (2020), p. 19.",
+      "Alexander Burstein and Jay Pantone, <a href=\"https://doi.org/10.4310/JOC.2015.v6.n1.a4\">Two examples of unbalanced Wilf-equivalence</a>, J. Combin. 6 (2015), no. 1-2, 55-67.",
+      "A. R. Conway and A. J. Guttmann, <a href=\"https://doi.org/10.1016/j.aam.2014.12.004\">On 1324-avoiding permutations</a>, Adv. Appl. Math. 64 (2015), 50-69.",
+      "A. L. L. Gao, S. Kitaev, and P. B. Zhang. <a href=\"https://arxiv.org/abs/1605.05490\">On pattern avoiding indecomposable permutations</a>, arXiv:1605.05490 [math.CO], 2016.",
+      "Elizabeth Hartung, Hung Phuc Hoang, Torsten M\u00fctze, and Aaron Williams, <a href=\"https://arxiv.org/abs/1906.06069\">Combinatorial generation via permutation languages. I. Fundamentals</a>, arXiv:1906.06069 [cs.DM], 2019.",
+      "C. Homberger, <a href=\"https://arxiv.org/abs/1410.2657\">Patterns in Permutations and Involutions: A Structural and Enumerative Approach</a>, arXiv preprint arXiv:1410.2657 [math.CO], 2014.",
+      "Hsien-Kuei Hwang, Mihyun Kang, and Guan-Huei Duh, <a href=\"https://doi.org/10.4230/LIPIcs.AofA.2018.29\">Asymptotic Expansions for Sub-Critical Lagrangean Forms</a>, LIPIcs Proceedings of Analysis of Algorithms 2018, Vol. 110. Schloss Dagstuhl-Leibniz-Zentrum f\u00fcr Informatik, 2018.",
+      "W. Mlotkowski, K. A. Penson, <a href=\"https://arxiv.org/abs/1507.07312\">A Fuss-type family of positive definite sequences</a>, arXiv:1507.07312 (2015), eq. (36).",
+      "Z. E. Stankova, <a href=\"https://doi.org/10.1016/0012-365X(94)90242-9\">Forbidden subsequences</a>, Discrete Math., 132 (1994), no. 1-3, 291-316.",
+      "Zvezdelina Stankova-Frenkel and Julian West, <a href=\"https://arxiv.org/abs/math/0103152\">A new class of Wilf-equivalent permutations</a>, arXiv:math/0103152 [math.CO], 2001. See Fig. 11."
+    ],
+    "formula": [
+      "a(n) = (7*n^2-3*n-2)/2 * (-1)^(n-1) + 3*Sum_{i=2..n} 2^(i+1) * (2*i-4)!/(i!*(i-2)!) * binomial(n-i+2, 2) * (-1)^(n-i).",
+      "G.f.: 32*x/(1 + 20*x - 8*x^2 - (1 - 8*x)^(3/2)). - _Emeric Deutsch_, Mar 13 2004",
+      "Recurrence: n*a(n) = (7*n-22)*a(n-1) + 4*(2*n-1)*a(n-2). - _Vaclav Kotesovec_, Oct 07 2012",
+      "a(n) ~ 2^(3*n+6)/(243*sqrt(Pi)*n^(5/2)). - _Vaclav Kotesovec_, Oct 07 2012"
+    ],
+    "example": [
+      "a(4) = 23 because obviously all permutations of length 4 with the exception of 1342 avoid 1342."
+    ],
+    "maple": [
+      "a := proc (n) options operator, arrow: (1/2)*(-1)^(n-1)*(7*n^2-3*n-2)+3*(sum((-1)^(n-i)*2^(i+1)*factorial(2*i-4)*binomial(n-i+2, 2)/(factorial(i)*factorial(i-2)), i = 2 .. n)) end proc: seq(a(n), n = 0 .. 30); # _Emeric Deutsch_, Oct 15 2014"
+    ],
+    "mathematica": [
+      "Table[SeriesCoefficient[32*x/(1+20*x-8*x^2-(1-8*x)^(3/2)),{x,0,n}],{n,0,20}] (* _Vaclav Kotesovec_, Oct 07 2012 *)",
+      "Table[1/2*(-1)^(n-1) * (-2-3*n+7*n^2) + 1/4*(-1)^n * (1+n) * (-2-13*n+(n+2) * Hypergeometric2F1[-3/2,-n,-2-n,-8]),{n,0,20}] (* _Vaclav Kotesovec_, Aug 24 2014 *)"
+    ],
+    "program": [
+      "(PARI) x='x+O('x^66); Vec( 32*x/(1+20*x-8*x^2-(1-8*x)^(3/2)) ) \\\\ _Joerg Arndt_, May 04 2013"
+    ],
+    "xref": [
+      "Essentially the same as A004040.",
+      "Cf. A117158.",
+      "A005802, A022558, A061552 are representatives for the three Wilf classes for length-four avoiding permutations (cf. A099952)."
+    ],
+    "keyword": "nonn,easy",
+    "offset": "0,3",
+    "author": "_Miklos Bona_",
+    "ext": [
+      "Minor edits by _Vaclav Kotesovec_, Aug 24 2014"
+    ],
+    "references": 18,
+    "revision": 105,
+    "time": "2026-09-30T19:05:14-04:00",
+    "created": "1998-06-14T03:00:00-04:00"
+  },
+  "A194729": {
+    "number": 194729,
+    "data": "1,1,17,353,8113,198401,5060433,133071009,3581326065,98156060225,2730108129937,76862217117665,2186096427128369,62718004238927233,1812849590253944273,52742324721313632033,1543272031837984426353,45386639860532255882433,1340844916965007902013713",
+    "name": "Number of 9-ary words either empty or beginning with the first character of the alphabet, that can be built by inserting n doublets into the initially empty word.",
+    "link": [
+      "Alois P. Heinz, <a href=\"/A194729/b194729.txt\">Table of n, a(n) for n = 0..200</a>"
+    ],
+    "formula": [
+      "G.f.: 8/9 + 16/(9*(7+9*sqrt(1-32*x))).",
+      "a(0) = 1, a(n) = 1/n * Sum_{j=0..n-1} C(2*n,j)*(n-j)*8^j for n>0.",
+      "a(n) ~ 8 * 32^n / (49 * sqrt(Pi) * n^(3/2)). - _Vaclav Kotesovec_, Sep 07 2014",
+      "n*a(n) +(-113*n+48)*a(n-1) +1296*(2*n-3)*a(n-2)=0. - _R. J. Mathar_, Mar 14 2015",
+      "From _Karol A. Penson_, Jul 15 2015: (Start)",
+      "Special values of the hypergeometric function 2F1, in Maple notation:",
+      "a(n+1) = 2^8*32^n*GAMMA(n+3/2)*hypergeom([1,n+3/2],[n+3],32/81)/(81*sqrt(Pi)*(n+2)!), n=0,1,... .",
+      "Integral representation as the n-th moment of a positive function W(x) = sqrt(x*(32-x))/(2*Pi*(81-x)) on (0,32): a(n+1) = Integral_{x=0..32} x^n*W(x) dx, n=0,1,... . This representation is unique as W(x) is the solution of the Hausdorff moment problem. (End)"
+    ],
+    "example": [
+      "a(2) = 17: aaaa, aabb, aacc, aadd, aaee, aaff, aagg, aahh, aaii, abba, acca, adda, aeea, affa, agga, ahha, aiia (with 9-ary alphabet {a,b,c,d,e,f,g,h,i})."
+    ],
+    "maple": [
+      "a:= n-> `if`(n=0, 1, add(binomial(2*n, j) *(n-j) *8^j, j=0..n-1) /n):",
+      "seq(a(n), n=0..20);"
+    ],
+    "mathematica": [
+      "CoefficientList[Series[8/9 + 16/(9 (7 + 9 Sqrt[1 - 32 x])), {x, 0, 33}], x] (* _Vincenzo Librandi_, Jul 16 2015 *)"
+    ],
+    "xref": [
+      "Column k=9 of A183134.",
+      "Cf. A194723, A194726, A174728."
+    ],
+    "keyword": "nonn",
+    "offset": "0,3",
+    "author": "_Alois P. Heinz_, Sep 02 2011",
+    "references": 5,
+    "revision": 25,
+    "time": "2025-02-15T20:22:01-05:00",
+    "created": "2011-09-02T21:06:22-04:00"
+  },
+  "A130783": {
+    "number": 130783,
+    "data": "0,1,3,10,25,66,154,372,837,1930,4246,9516,20618,45332,97140,210664,447661,960858,2028478,4319100,9070110,19188796,40122028,84438360,175913250,368603716,765561564,1598231992,3310623412,6889682280,14238676712,29551095248",
+    "name": "Maximum value of the n-th difference of a permutation of 0..n.",
+    "comment": [
+      "For n>1, a(n) is also the maximum value of the n-th difference of a permutation of 1..n. - _Michel Marcus_, Apr 15 2017"
+    ],
+    "link": [
+      "Fung Lam, <a href=\"/A130783/b130783.txt\">Table of n, a(n) for n = 0..3000</a>",
+      "F. Disanto, A. Frosini, and S. Rinaldi, <a href=\"https://cs.uwaterloo.ca/journals/JIS/VOL14/Rinaldi/square.html\">Square involutions</a>, J. Int. Seq. 14 (2011) # 11.3.5."
+    ],
+    "formula": [
+      "a(n) = (n+1)*(2^(n-1)-binomial(n-1,n/2)) if n is even else ((n+1)/2)*(2^n-binomial(n,(n+1)/2)). - _Vladeta Jovovic_, Aug 23 2007",
+      "a(n) = (n+1)*(2^n-binomial(n,[n/2]))/2, where [x] is floor. - _Graeme McRae_, Jan 30 2012",
+      "G.f.: (1-sqrt((1-2*x)/(1+2*x)))/(2*(1-2*x)^2). - _Vladeta Jovovic_, Aug 24 2007",
+      "Asymptotics: a(n) ~ 2^(n-1)*(n+1-sqrt(2*n/Pi)). - _Fung Lam_, Mar 28 2014",
+      "D-finite with recurrence (n-1)*n*a(n) = 2*(n-1)*(n+1)*a(n-1) + 4*(n-2)*n*a(n-2) - 8*(n-1)*n*a(n-3). - _Vaclav Kotesovec_, Mar 28 2014",
+      "a(2n) = A303602(n). a(2n+1) = A033504(n). - _R. J. Mathar_, Nov 20 2020"
+    ],
+    "example": [
+      "a(1)=1 because 0 1 has a first difference of 1;",
+      "a(2)=3 because 2 0 1 has a second difference of 3."
+    ],
+    "maple": [
+      "A130783:=n->(n+1)*(2^n-binomial(n,floor(n/2)))/2; seq(A130783(n), n=0..50); # _Wesley Ivan Hurt_, Nov 25 2013"
+    ],
+    "mathematica": [
+      "Table[(n + 1) (2^n - Binomial[n, Floor[n/2]])/2, {n, 0, 50}] (* _Wesley Ivan Hurt_, Nov 25 2013 *)"
+    ],
+    "program": [
+      "(PARI) a(n)=(n+1)*(2^n-binomial(n,n\\2))/2 \\\\ _Charles R Greathouse IV_, Jan 30 2012",
+      "(Python)",
+      "from math import comb",
+      "def A130783(n): return (n+1)*((1<<n)-comb(n,n>>1))>>1 # _Chai Wah Wu_, Jun 04 2024"
+    ],
+    "xref": [
+      "Cf. A000346, A033504."
+    ],
+    "keyword": "nonn,easy",
+    "offset": "0,3",
+    "author": "_R. H. Hardin_, Aug 19 2007",
+    "references": 5,
+    "revision": 48,
+    "time": "2024-06-05T01:25:05-04:00",
+    "created": "2007-11-10T03:00:00-05:00"
+  },
+  "A292029": {
+    "number": 292029,
+    "data": "1,6,40,200,1056,4928,23808,107136,494080,2173952,9744384,42225664,185679872,795770880,3451518976,14668955648,62970789888,265876668416,1132226150400,4755349831680,20120910954496,84141991264256,354160151101440,1475667296256000,6184144161734656",
+    "name": "Wiener index of the n-folded cube graph.",
+    "link": [
+      "Andrew Howroyd, <a href=\"/A292029/b292029.txt\">Table of n, a(n) for n = 2..1000</a>",
+      "Eric Weisstein's World of Mathematics, <a href=\"https://mathworld.wolfram.com/FoldedCubeGraph.html\">Folded Cube Graph</a>.",
+      "Eric Weisstein's World of Mathematics, <a href=\"https://mathworld.wolfram.com/WienerIndex.html\">Wiener Index</a>."
+    ],
+    "formula": [
+      "G.f.: (1 + 4*x - sqrt(1 - 16*x^2))/(4*(1 - 4*x)^2 (1 + 4*x)).",
+      "D-finite with recurrence: (-n+1)*a(n) + 4*(2*n-3)*a(n-1) + 64*(-2*n+5)*a(n-3) + 256*(n-3)*a(n-4) = 0. - Adapted to offset by _R. J. Mathar_, Feb 21 2020",
+      "a(n) = 2^(n-3)*n*(2^(n-1) - binomial(n-1, floor((n-1)/2))). - _Andrew Howroyd_, Sep 08 2017"
+    ],
+    "mathematica": [
+      "Table[2^(n - 3) n (2^(n - 1) - Binomial[n - 1, Floor[(n - 1)/2]]), {n, 2, 20}]",
+      "CoefficientList[Series[(1 + 4 x - Sqrt[1 - 16 x^2])/(4 x (1 - 4 x)^2 (1 + 4 x)), {x, 0, 20}], x]"
+    ],
+    "program": [
+      "(PARI) a(n) = 2^(n-3)*n*(2^(n-1) - binomial(n-1, floor((n-1)/2))); \\\\ _Andrew Howroyd_, Sep 08 2017"
+    ],
+    "xref": [
+      "Cf. A192826."
+    ],
+    "keyword": "nonn",
+    "offset": "2,2",
+    "author": "_Eric W. Weisstein_, Sep 07 2017",
+    "references": 1,
+    "revision": 31,
+    "time": "2025-12-12T07:01:35-05:00",
+    "created": "2017-09-07T21:29:32-04:00"
+  }
+}

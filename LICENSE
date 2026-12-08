@@ -1,0 +1,53 @@
+# Licensing
+
+This repository uses a clear separation of licenses for software/formal proofs,
+manuscript/figures, and archived OEIS metadata excerpts:
+
+## 1. Software & Lean 4 Formalization (MIT License)
+
+Applies to all Python source code (`verification/`, `data/original_scripts/`),
+Lean 4 proof modules (`lean/`), build scripts (`Makefile`), and CI workflows.
+
+MIT License
+
+Copyright (c) 2026 Gajesh Naik
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## 2. Manuscript & Figures (CC BY 4.0)
+
+Applies to `paper.tex`, `paper.pdf`, `paper.md`, `sections/`, `references.bib`,
+`figures/`, and `verification/astra_verification_report.md`.
+
+Licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+---
+
+## 3. Cached OEIS Metadata Excerpts (CC BY-SA 4.0 — OEIS Foundation Inc.)
+
+The cached OEIS JSON entries and metadata excerpts under `data/` (including
+`data/cycle2/oeis_api_cache.json`, `data/cycle3/oeis_c3_cache.json`, and
+`data/cycle4/oeis_c4_cache.json`) are derived from the On-Line Encyclopedia of
+Integer Sequences (https://oeis.org), published by The OEIS Foundation Inc.,
+and are redistributed in accordance with the OEIS End-User License Agreement
+under the Creative Commons Attribution-ShareAlike 4.0 International License
+(CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/

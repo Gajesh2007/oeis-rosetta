@@ -1,0 +1,325 @@
+\section{Formally Proved Cross-Domain Theorems}\label{sec:theorems}
+
+As the finite-prefix impostors analyzed in Section~\ref{sec:verification} demonstrate, even exact agreement across every published term of two OEIS entries provides only heuristic evidence for an identity. To separate genuine mathematical equivalences from prolonged coincidences, each candidate pair selected for the Stage~I (Cycle~2) and Stage~II (Cycle~3) Jacobi continued fraction proof ledgers was subjected to symbolic all-$n$ verification. Specifically, our verification suite takes the published or derived generating functions, closed forms, algebraic equations, or differential operators for both sequences, checks their finite Taylor expansions against the cached OEIS prefixes to catch transcription errors, and symbolically verifies equivalence under the reconstructed affine or scale-affine transformation with exact zero residual (while clearly distinguishing this symbolic equivalence certification from external combinatorial or enumerative derivations of the input formulas).
+
+\subsection{Complete Formal Proof Ledgers}\label{subsec:ledgers}
+
+In Stage~I, twelve high-scoring cross-domain Jacobi continued fraction pairs (ten primary, two scale-invariant) were audited against live OEIS records. One pair (\oeis{A151347} $\leftrightarrow$ \oeis{A307786}) was already cross-referenced, independently rediscovering Defant's 2019 binomial-transform conjecture~\cite{Defant2019}, subsequently proved by Sankar~\cite{Sankar2020}. A second pair (\oeis{A187848} $\leftrightarrow$ \oeis{A233824}) was directly unlinked but shared the parent sequence \oeis{A003319} and was set aside from the ten-pair Stage~I proof ledger. All ten remaining directly unlinked pairs---including all six completely unlinked pairs, spanning non-D-finite quarter-plane walks~\cite{BostanRaschelSalvy2014} and $1342$-avoiding permutations~\cite{Bona2015}---were formally verified for all $n \ge 0$, as summarized in Table~\ref{tab:cycle2-ledger}. Note that three of these unlinked OEIS pairs independently rediscover relations with prior literature derivations: \oeis{A151363} $\leftrightarrow$ \oeis{A281784} was previously derived by Bouvel, Guerrini, Rechnitzer, and Rinaldi~\cite[eqs.~(17)--(18) and Lemma~26]{BouvelGuerriniRechnitzerRinaldi2017} (who insert two colors of idle step; both OEIS records cite~\cite{BostanRaschelSalvy2014} in their external links while sharing zero A-number references), and both \oeis{A059710} $\leftrightarrow$ \oeis{A108307} and the central binomial factor \oeis{A151366} $\leftrightarrow$ \oeis{A001181} were previously proved by Bostan, Tirrell, Westbury, and Zhang~\cite{BostanTirrellWestburyZhang2022}, as detailed in Section~\ref{subsec:deep-bridges}.
+
+\begin{table}[ht]
+\centering
+\caption{Formal all-$n$ proof ledger for the ten directly unlinked cross-domain pairs proved in Stage~I (Cycle~2). Link status distinguishes completely unlinked pairs (Comp., zero direct or 1-hop shared references) from directly unlinked pairs sharing one intermediate sequence (Dir.).}\label{tab:cycle2-ledger}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllrl@{}}
+\toprule
+Pair & Link & $(s, c, \lambda)$ & Domains Bridged & Terms & Proof Method \\
+\midrule
+\oeis{A045743} $\leftrightarrow$ \oeis{A236339} & Comp. & $(1,0,-1)$ & Noncrossing graphs / 2D algebra & 21/21 & Quartic alg.\ eq. \\
+\oeis{A059712} $\leftrightarrow$ \oeis{A369432} & Comp. & $(1,-1,0)$ & Directed animals / Dyck catast. & 25/25 & Radical G.f. \\
+\oeis{A151366} $\leftrightarrow$ \oeis{A217216} & Comp. & $(1,2,-1)$ & Quarter-plane walks / Baxter alg. & 24/24 & D-finite ODE + INV. \\
+\oeis{A151363} $\leftrightarrow$ \oeis{A281784} & Comp. & $(1,2,0)$ & 5-step walks / vincular perms. & 30/30 & Step-set bijection \\
+\oeis{A022558} $\leftrightarrow$ \oeis{A194729} & Comp. & $(-4,32,-27)$ & $1342$-avoid.\ perms.\ / 9-ary words & 19/19 & Radical G.f. \\
+\oeis{A130783} $\leftrightarrow$ \oeis{A292029} & Comp. & $(2,0,0)$ & Max perm.\ diff.\ / folded cube & 25/25 & Closed-form G.f. \\
+\oeis{A059710} $\leftrightarrow$ \oeis{A108307} & Dir.\ (\oeis{A000108}) & $(1,1,0)$ & $G_2$ invariants / 3-nc.\ partitions & 25/25 & D-finite ODE \\
+\oeis{A073157} $\leftrightarrow$ \oeis{A258973} & Dir.\ (\oeis{A000108}) & $(1,1,0)$ & Schr\"oder paths / $\lambda$-terms & 23/23 & Quadratic alg.\ eq. \\
+\oeis{A233389} $\leftrightarrow$ \oeis{A372310} & Dir.\ (\oeis{A000139}) & $(1,0,2)$ & Ternary trees / $1324$-avoid. & 25/25 & Rational in \oeis{A000139} \\
+\oeis{A039919} $\leftrightarrow$ \oeis{A280891} & Dir.\ (\oeis{A000108}) & $(1,-1,0)$ & Catafusenes / nc.\ partitions & 26/26 & Radical G.f. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Stage~II, all 18 unlinked twins surfaced by the expanded Cycle~3 cross-domain harvest (13 completely unlinked and 5 directly unlinked) were resolved exhaustively. Seventeen of the eighteen---including all 13/13 completely unlinked pairs---were proved symbolically for all $n$ across nine distinct symbolic techniques: radical generating-function rationalization (6), algebraic resultant elimination with nonvanishing Jacobian branch certification (3), modified Bessel exponential generating functions (2), mixed E.g.f.--O.g.f.\ bridging (1), modular $\Gamma_0(2)$ Picard--Fuchs differential algebra (1), Riccati ODE equivalence (1), rational generating functions (1), closed-form binomial inversion (1), and closed-form scaling (1). The sole remaining pair (Rank~6, \oeis{A004729} $\leftrightarrow$ \oeis{A117998}) was resolved as a finite-domain negative control: the two sequences agree on all $32$ defined indices $0 \le n \le 31$, rejecting an infinite-domain identification at $n = 32$ where \oeis{A004729} terminates (\texttt{fini}, the $32$ divisors of $2^{32}-1$; $F_5 = 2^{32}+1 = 641 \times 6{,}700{,}417$ is also composite), as detailed in Proposition~\ref{prop:fermat-impostor}. Table~\ref{tab:cycle3-ledger} records the complete 18-row resolution ledger.
+
+\begin{table}[ht]
+\centering
+\caption{Complete 18-row resolution ledger for all unlinked Stage~II (Cycle~3) cross-domain twins. Ranks correspond to the pre-audit cross-domain distance ranking; 17 pairs are symbolically proved equivalent for all $n$ with exact zero residual, and Rank~6 is rejected as an infinite-domain bridge at $n=32$ (finite-domain negative control).}\label{tab:cycle3-ledger}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rllllrl@{}}
+\toprule
+Rk & Pair & Link & $(s, c, \lambda)$ & Terms & Verdict & Proof Technique \\
+\midrule
+1 & \oeis{A138378} $\leftrightarrow$ \oeis{A074664} & Dir.\ (\oeis{A000110}) & $(1,-1,-1)$ & 24/24 & Proved & E.g.f.--O.g.f.\ bridge \\
+2 & \oeis{A262543} $\leftrightarrow$ \oeis{A218186} & Comp. & $(1,4,0)$ & 24/24 & Proved & Radical G.f. \\
+3 & \oeis{A006026} $\leftrightarrow$ \oeis{A052706} & Comp. & $(1,-1,0)$ & 24/24 & Proved & Algebraic resultant \\
+5 & \oeis{A053175} $\leftrightarrow$ \oeis{A202814} & Dir.\ (\oeis{A081085}) & $(\tfrac12,-2,0)$ & 20/20 & Proved & E.g.f.\ Bessel \\
+6 & \oeis{A004729} $\leftrightarrow$ \oeis{A117998} & Dir.\ (\oeis{A001317}) & $(2,0,0)$ & 23/23 & \textbf{Finite} ($n=32$) & Finite-domain ($F_5$) \\
+8 & \oeis{A005149} $\leftrightarrow$ \oeis{A308836} & Comp. & $(1,64,0)$ & 16/16 & Proved & Modular Picard--Fuchs \\
+9 & \oeis{A005412} $\leftrightarrow$ \oeis{A274844} & Dir.\ (\oeis{A005411}) & $(2,0,2)$ & 17/17 & Proved & Riccati ODE \\
+10 & \oeis{A035601} $\leftrightarrow$ \oeis{A209404} & Comp. & $(1,1,0)$ & 26/26 & Proved & Rational G.f. \\
+11 & \oeis{A008269} $\leftrightarrow$ \oeis{A186246} & Comp. & $(-2,2,0)$ & 16/16 & Proved & Closed-form binomial \\
+12 & \oeis{A045890} $\leftrightarrow$ \oeis{A127540} & Comp. & $(1,-1,0)$ & 25/25 & Proved & Radical G.f. \\
+13 & \oeis{A038151} $\leftrightarrow$ \oeis{A088218} & Comp. & $(1,1,-1)$ & 27/27 & Proved & Radical G.f. \\
+14 & \oeis{A138541} $\leftrightarrow$ \oeis{A145870} & Comp. & $(-1,1,0)$ & 25/25 & Proved & E.g.f.\ Bessel (Watson) \\
+15 & \oeis{A026945} $\leftrightarrow$ \oeis{A218045} & Comp. & $(1,-1,1)$ & 21/21 & Proved & Algebraic resultant \\
+16 & \oeis{A194730} $\leftrightarrow$ \oeis{A220910} & Comp. & $(-\tfrac13,12,-\tfrac{32}{3})$ & 18/18 & Proved & Radical G.f. \\
+17 & \oeis{A166587} $\leftrightarrow$ \oeis{A386670} & Comp. & $(2,6,1)$ & 22/22 & Proved & Radical G.f. \\
+18 & \oeis{A030980} $\leftrightarrow$ \oeis{A121545} & Comp. & $(1,2,-1)$ & 21/21 & Proved & Algebraic resultant \\
+20 & \oeis{A069731} $\leftrightarrow$ \oeis{A151483} & Comp. & $(-1,6,0)$ & 23/23 & Proved & Radical G.f. \\
+24 & \oeis{A055303} $\leftrightarrow$ \oeis{A380082} & Dir.\ (2 refs) & $(2,0,0)$ & 18/18 & Proved & Closed-form scaling \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Six Deep Cross-Domain Bridges}\label{subsec:deep-bridges}
+
+We now present self-contained proofs of the six deepest cross-domain equivalences established in Tables~\ref{tab:cycle2-ledger} and~\ref{tab:cycle3-ledger}, spanning compact Lie groups and random matrices, modular forms and Picard--Fuchs equations, perturbative quantum electrodynamics, algebraic operads, quarter-plane lattice walks, and exceptional Lie invariant theory.
+
+\begin{theorem}[Symplectic random matrices and reverse-complement involutions]\label{thm:usp6-involutions}
+Let $a_n = \mathrm{A138541}(n) = \mathbb{E}_{A \in \USp(6)}[(\tr A^2)^n]$ be the $n$-th moment of $\tr(A^2)$ for a Haar-random matrix $A \in \USp(6)$, and let $b_n = \mathrm{A145870}(n)$ be the number of involutions of length $2n$ that are invariant under the reverse-complement map and avoid decreasing subsequences of length $8$. Then for every integer $n \ge 0$,
+\begin{equation}\label{eq:usp6-identity}
+b_n \;=\; \sum_{k=0}^{n} (-1)^k \binom{n}{k} a_k \;=\; \mathbb{E}_{A \in \USp(6)}\!\bigl[(1 - \tr A^2)^n\bigr].
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By the Weyl integration formula on the compact symplectic group $\USp(2g)$ with $g=3$ (cf.~\cite{DiaconisShahshahani1994,KedlayaSutherland2009}), the moment generating function $E_{\USp(6)}(t) = \sum_{n \ge 0} a_n t^n/n!$ is the $3 \times 3$ Hankel determinant
+\[
+E_{\USp(6)}(t) = \det\!\bigl[F_{i+j-2}(t)\bigr]_{1 \le i,j \le 3},
+\]
+where
+\[
+F_m(t) = \sum_{j=0}^{m} \binom{m}{j}\bigl(B_{(2j-m)/2}(t) - B_{(2j-m+2)/2}(t)\bigr),
+\]
+with $B_\nu(t) = I_\nu(2t)$ (the modified Bessel function of the first kind) when $\nu \in \ZZ$ and $B_\nu(t) = 0$ otherwise. Using the symmetry $I_{-k}(z) = I_k(z)$ and the contiguous recurrence $I_{k+1}(2t) = I_{k-1}(2t) - \frac{k}{t}I_k(2t)$ to express every $F_m$ in terms of $I_0 = I_0(2t)$ and $I_1 = I_1(2t)$, we obtain explicitly:
+\begin{gather*}
+F_0(t) = I_0 - I_1, \qquad F_1(t) = 0, \qquad F_2(t) = \frac{I_1}{t}, \\
+F_3(t) = 0, \qquad F_4(t) = \frac{2\bigl(t I_0 + t I_1 - I_1\bigr)}{t^2}.
+\end{gather*}
+Because $F_1 = F_3 = 0$, the Hankel matrix $[F_{i+j-2}(t)]_{1 \le i,j \le 3}$ decouples into a $1\times 1$ block $F_2(t)$ and a $2 \times 2$ block, giving
+\[
+E_{\USp(6)}(t) = F_2(t)\bigl(F_0(t)F_4(t) - F_2(t)^2\bigr).
+\]
+
+Applying the signed binomial transformation $(s=-1, c=1)$ in exponential generating function space replaces $E_{\USp(6)}(t)$ by $e^t E_{\USp(6)}(-t)$. Since $I_0(-2t) = I_0(2t)$ and $I_1(-2t) = -I_1(2t)$, we have $F_2(-t) = I_1/t$, $F_0(-t) = I_0 + I_1$, and $F_4(-t) = \frac{2I_1}{t^2} - \frac{2(I_0 - I_1)}{t}$. Substituting these into the determinant factorization yields
+\begin{align}
+e^t E_{\USp(6)}(-t)
+&= \left(e^t\,\frac{I_1(2t)}{t}\right)\left[(I_0 + I_1)\!\left(\frac{2I_1}{t^2} - \frac{2(I_0 - I_1)}{t}\right) - \frac{I_1^2}{t^2}\right] \nonumber \\
+&= \left(e^t\,\frac{I_1(2t)}{t}\right)\left[\frac{I_1^2}{t^2} + \frac{2 I_0 I_1}{t^2} - \frac{2(I_0^2 - I_1^2)}{t}\right]. \label{eq:usp6-factor}
+\end{align}
+The first factor is the exponential generating function $E_M(t) = \sum_{n \ge 0} M_n t^n/n!$ of the Motzkin numbers $M_n = \mathrm{A001006}(n)$, since $[t^n/n!]\bigl(e^t I_1(2t)/t\bigr) = \sum_{j=0}^{\lfloor n/2\rfloor}\binom{n}{2j} C_j = M_n$.
+
+To extract the coefficients of the bracketed factor $Q(t)$ in~\eqref{eq:usp6-factor}, observe its parity decomposition: $Q_{\mathrm{even}}(t) = I_1(2t)^2/t^2$ is even in $t$, whereas $Q_{\mathrm{odd}}(t) = \frac{2I_0 I_1}{t^2} - \frac{2I_0^2}{t} + \frac{2I_1^2}{t}$ is odd in $t$. By Watson's product formula for modified Bessel functions~\cite[\S 5.41]{Watson1944}, for nonnegative integers $\mu,\nu$,
+\begin{equation}\label{eq:watson-product}
+I_\mu(2t)\,I_\nu(2t) = \sum_{m=0}^{\infty} \frac{(2m+\mu+\nu)!}{m!\,(m+\mu)!\,(m+\nu)!\,(m+\mu+\nu)!}\, t^{2m+\mu+\nu}.
+\end{equation}
+Let $C_k = \frac{(2k)!}{k!(k+1)!}$ denote the $k$-th Catalan number. For any even index $j = 2k \ge 0$, applying~\eqref{eq:watson-product} with $(\mu,\nu) = (1,1)$ and $m=k$ gives
+\[
+(2k)!\,[t^{2k}]Q_{\mathrm{even}}(t) = (2k)!\,\frac{(2k+2)!}{k!\,(k+1)!^2\,(k+2)!} = C_k C_{k+1} = C_{\lfloor (j+1)/2 \rfloor} C_{\lceil (j+1)/2 \rceil}.
+\]
+For any odd index $j = 2k+1 \ge 1$, applying~\eqref{eq:watson-product} to the three terms of $Q_{\mathrm{odd}}(t)$ with $(\mu,\nu,m) \in \{(0,1,k+1),(0,0,k+1),(1,1,k)\}$ gives
+\begin{align*}
+(2k+1)!\,[t^{2k+1}]Q_{\mathrm{odd}}(t)
+&= 2(2k+1)!\left(\frac{(2k+3)!}{(k+1)!^2(k+2)!^2} - \frac{(2k+2)!}{(k+1)!^4} + \frac{(2k+2)!}{k!(k+1)!^2(k+2)!}\right) \\
+&= 2(2k+1)!\,\frac{(2k+2)!}{(k+1)!^2(k+2)!^2}\Bigl((2k+3) - (k+2)^2 + (k+1)(k+2)\Bigr) \\
+&= 2(2k+1)!\,(k+1)\,\frac{(2k+2)!}{(k+1)!^2(k+2)!^2} = \left(\frac{(2k+2)!}{(k+1)!(k+2)!}\right)^2 = C_{k+1}^2,
+\end{align*}
+which again equals $C_{\lfloor (j+1)/2 \rfloor} C_{\lceil (j+1)/2 \rceil}$. Multiplying the exponential generating functions $E_M(t)$ and $Q(t)$ therefore gives
+\[
+[t^n/n!]\bigl(e^t E_{\USp(6)}(-t)\bigr) = \sum_{j=0}^{n} \binom{n}{j} C_{\lfloor (j+1)/2 \rfloor} C_{\lceil (j+1)/2 \rceil} M_{n-j},
+\]
+which coincides identically with Egge's exact enumeration formula for $b_n = \mathrm{A145870}(n)$~\cite[\S 7, Theorem~7.2(i)]{Egge2010} (also recorded on \oeis{A145870}).
+\end{proof}
+
+\begin{theorem}[Modular $\Gamma_0(2)$ Hauptmodul reversion and the Ramanujan signature-4 nome]\label{thm:modular-pf}
+Let $\mathrm{A005149}(n)$ ($n \ge 1$) be the series reversion of the $\Gamma_0(2)$ Hauptmodul $h(q) = \eta(2\tau)^{24}/\eta(\tau)^{24} = q \prod_{k \ge 1}(1+q^k)^{24}$ (where $q = e^{2\pi i \tau}$), so that $q = \sum_{n \ge 1}\mathrm{A005149}(n)\,h(q)^n$~\cite{NewmanShanks1984}. Let $\mathrm{A308836}(n)$ ($n \ge 0$, with $\mathrm{A308836}(0)=0$) be the nome coefficients $q = \exp(T_C/T_R) = \sum_{n \ge 0}\mathrm{A308836}(n)(x/64)^n$ determined by the canonical Frobenius basis $(T_R, T_C)$ of the Ramanujan signature-$4$ Picard--Fuchs equation
+\begin{equation}\label{eq:pf-ode}
+3T - \frac{d}{dx}\!\left(16 x(1-x)\frac{dT}{dx}\right) = 0
+\end{equation}
+at $x = 0$, normalized by $T_R(0) = 1$ and $T_C(x) = T_R(x)\log(x/64) + O(x)$ (equivalently $q \sim x/64$ as $x \to 0$)~\cite{Berndt1989,Almkvist2011}. Then for every integer $n \ge 1$,
+\begin{equation}\label{eq:modular-binom}
+\mathrm{A308836}(n) = \sum_{k=1}^{n} \binom{n-1}{k-1} 64^{n-k}\,\mathrm{A005149}(k).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Consider the level-$2$ modular forms on $\Gamma_0(2)$ defined by the Dedekind eta quotients
+\[
+f_1(\tau) = \frac{\eta(\tau)^{16}}{\eta(2\tau)^8} = 1 - 16q + 112q^2 - \cdots, \qquad
+f_2(\tau) = \frac{\eta(2\tau)^{16}}{\eta(\tau)^8} = q + 8q^2 + 28q^3 + \cdots,
+\]
+both belonging to $M_4(\Gamma_0(2))$, together with the weight-$2$ holomorphic modular form $A(\tau) = 2E_2(2\tau) - E_2(\tau) = 1 + 24q + 24q^2 + \cdots \in M_2(\Gamma_0(2))$, where $E_2(\tau) = 1 - 24\sum_{m \ge 1}\sigma_1(m)q^m$ and $E_4(\tau) = 1 + 240\sum_{m \ge 1}\sigma_3(m)q^m$. Because $[\mathrm{SL}_2(\ZZ) : \Gamma_0(2)] = 3$, the Sturm bound~\cite{Sturm1987} for $M_4(\Gamma_0(2))$ is
+\[
+\frac{4}{12}\,[\mathrm{SL}_2(\ZZ) : \Gamma_0(2)] = 1.
+\]
+Thus any identity among elements of $M_4(\Gamma_0(2))$ holds identically on the upper half-plane once it is verified through the coefficient of $q^1$. Direct comparison of the $q^0$ and $q^1$ coefficients (and machine-checked in \texttt{verify\_all\_theorems.py} across $29$ coefficients $q^0, \dots, q^{28}$, alongside $28$ total transformed bridge coefficients---$12$ beyond the $16$ cached terms) proves the three exact weight-$4$ identities:
+\begin{equation}\label{eq:sturm-identities}
+A(\tau)^2 = f_1(\tau) + 64 f_2(\tau), \qquad
+E_4(\tau) = f_1(\tau) + 256 f_2(\tau), \qquad
+E_4(2\tau) = f_1(\tau) + 16 f_2(\tau).
+\end{equation}
+Note in particular that $h(q) = f_2(\tau)/f_1(\tau)$. Set $z = x/64$ and define the M\"obius parameter
+\[
+x \;=\; \frac{64 h(q)}{1 + 64 h(q)} \;=\; \frac{64 f_2}{f_1 + 64 f_2} \;=\; \frac{64 f_2}{A^2},
+\]
+so that $h(q) = \frac{z}{1 - 64z}$. Under this substitution, the $q$-expansion of $q$ in powers of $z = x/64$ is precisely the $64$-binomial transform of $\mathrm{A005149}$:
+\[
+q = \sum_{k=1}^{\infty} \mathrm{A005149}(k)\left(\frac{z}{1 - 64z}\right)^k
+= \sum_{n=1}^{\infty} \left(\sum_{k=1}^{n} \binom{n-1}{k-1} 64^{n-k}\,\mathrm{A005149}(k)\right) z^n.
+\]
+
+It remains to verify that $T_R = \sqrt{A(\tau)}$ and $T_C = (\log q)\sqrt{A(\tau)}$ form the canonical Frobenius basis of~\eqref{eq:pf-ode} at $x=0$. Let $D = q\frac{d}{dq}$, and write $P = E_2(\tau) = 2Q - A$ and $Q = E_2(2\tau)$. By Ramanujan's differential identity $D E_2(\tau) = (E_2(\tau)^2 - E_4(\tau))/12$~\cite{Ramanujan1916} together with $D\log \eta(\tau) = E_2(\tau)/24$ and the relations~\eqref{eq:sturm-identities}, the derivation $D$ acts on the generators $(A, Q, f_2)$ by
+\begin{align*}
+D P &= \frac{P^2 - (A^2 + 192 f_2)}{12}, &
+D Q &= \frac{Q^2 - (A^2 - 48 f_2)}{6}, \\
+D A &= 2\,DQ - DP = \frac{AQ - A^2 + 96 f_2}{3}, &
+D f_2 &= \frac{4Q - P}{3}\,f_2 = \frac{A + 2Q}{3}\,f_2.
+\end{align*}
+Differentiating $x = 64 f_2/A^2$ via the quotient rule eliminates $Q$ completely:
+\[
+D x = \frac{64 f_2}{3 A^3}\Bigl(A(A+2Q) - 2(AQ - A^2 + 96 f_2)\Bigr)
+= \frac{64 f_2(A^2 - 64 f_2)}{A^3} = x(1-x)A.
+\]
+Consequently, the Sturm--Liouville flux operator in~\eqref{eq:pf-ode} simplifies to
+\[
+16 x(1-x)\frac{dT}{dx} = \frac{16 x(1-x)}{Dx}\,DT = \frac{16}{A}\,DT.
+\]
+For $T_R = \sqrt{A}$, this gives $\frac{16}{A}D(\sqrt{A}) = \frac{8\,DA}{A^{3/2}} = \frac{8(AQ - A^2 + 96 f_2)}{3 A^{3/2}}$. Applying $D$ once more in the differential polynomial ring $\QQ[A^{\pm 1/2}, Q, f_2]$ yields
+\[
+D\!\left(\frac{8\,DA}{A^{3/2}}\right) = \frac{192 f_2(A^2 - 64 f_2)}{A^{5/2}} = 3\sqrt{A}\,x(1-x)A = 3 T_R\,Dx,
+\]
+whence $3 T_R - \frac{d}{dx}(16 x(1-x)\frac{dT_R}{dx}) = 0$. For the logarithmic companion $T_C = (\log q)\,T_R$, since $D(\log q) = 1$, we have
+\[
+16 x(1-x)\frac{dT_C}{dx} = \frac{16}{A}\bigl(T_R + (\log q)\,DT_R\bigr) = \frac{16}{\sqrt{A}} + (\log q)\cdot 16 x(1-x)\frac{dT_R}{dx}.
+\]
+Applying $\frac{d}{dx} = \frac{1}{Dx}D$, the two non-logarithmic contributions cancel identically:
+\[
+D\!\left(\frac{16}{\sqrt{A}}\right) + \frac{16}{A}\,D(\sqrt{A}) = -\frac{8\,DA}{A^{3/2}} + \frac{8\,DA}{A^{3/2}} = 0.
+\]
+Therefore $T_C$ also satisfies~\eqref{eq:pf-ode}. At the regular singular point $x=0$, the indicial equation of~\eqref{eq:pf-ode} is $r^2 = 0$, so its holomorphic solution normalized by $T_R(0) = 1$ (matching $\sqrt{A} = 1 + 12q + \cdots = 1 + O(x)$) and its logarithmic companion of the form $T_C(x) = T_R(x)\log(x/64) + O(x)$ (matching $(\log q)\sqrt{A}$ because $q = x/64 + O(x^2)$) are unique. Thus $\exp(T_C/T_R) = q$ identically as formal power series in $x/64$, establishing~\eqref{eq:modular-binom}.
+\end{proof}
+
+\begin{remark}
+Because both \oeis{A005149} and \oeis{A308836} had only $16$ nonzero terms in the catalog snapshot, this pair represented the highest risk of a finite-prefix coincidence in the Stage~II harvest; Theorem~\ref{thm:modular-pf} confirms that the $16$-term collision reflects an exact modular identity on $\Gamma_0(2)$ rather than a coincidence.
+\end{remark}
+
+\begin{theorem}[QED 1PI Feynman diagrams and inverse multinomial transform of $((2n-1)!!)^2$]\label{thm:qed-riccati}
+Let $F_1(x) = \sum_{n \ge 0}\mathrm{A005412}(n+1)x^n$ be the shifted ordinary generating function of the number of nonvanishing one-particle-irreducible (1PI) vacuum polarization or electron self-energy Feynman diagrams of order $2(n+1)$ in quantum electrodynamics~\cite{Cvitanovic1978} (cf.~\cite{BroadhurstKreimer1995} for perturbative diagram enumeration), and let $F_2(z) = \sum_{n \ge 0}\mathrm{A274844}(n+1)z^n$ be the shifted ordinary generating function of the inverse multinomial transform of $((2n-1)!!)^2$. Then as formal power series in $\QQ[[z]]$,
+\begin{equation}\label{eq:qed-bridge}
+F_2(z) = \frac{F_1(2z)}{1 - 2z\,F_1(2z)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By the zero-dimensional Dyson--Schwinger equation of Cvitanovi\'c, Lautrup, and Pearson~\cite[eq.~(3.55)]{Cvitanovic1978} (cf.~\cite{Stokes1982}), the series $A(x) = x F_1(x) = \sum_{n \ge 1}\mathrm{A005412}(n)x^n$ satisfies $A(x) = x + 2x^2 A'(x) + A(x)^2$. Substituting $A(x) = x F_1(x)$ and dividing by $x$ yields the first-order Riccati differential equation
+\begin{equation}\label{eq:riccati-qed}
+2x^2 F_1'(x) + (2x - 1)F_1(x) + x F_1(x)^2 + 1 = 0, \qquad F_1(0) = 1.
+\end{equation}
+On the other hand, by definition of the inverse multinomial (logarithmic) transform~\cite{BernsteinSloane1995}, $\mathrm{A274844}(n) = n[z^n]\log Y(z)$ for $n \ge 1$, where
+\[
+Y(z) = \sum_{n=0}^{\infty} \frac{\bigl((2n-1)!!\bigr)^2}{n!}\,z^n,
+\]
+so that $F_2(z) = Y'(z)/Y(z)$ with $F_2(0) = 1$. The coefficients $y_n = ((2n-1)!!)^2/n!$ satisfy $(n+1)y_{n+1} = (2n+1)^2 y_n = \bigl(4n(n-1) + 8n + 1\bigr)y_n$, which translates into the linear second-order ODE $4z^2 Y''(z) + (8z - 1)Y'(z) + Y(z) = 0$. Dividing by $Y(z)$ and using $Y''/Y = F_2' + F_2^2$ gives the Riccati equation
+\begin{equation}\label{eq:riccati-274844}
+4z^2\bigl(F_2'(z) + F_2(z)^2\bigr) + (8z - 1)F_2(z) + 1 = 0, \qquad F_2(0) = 1.
+\end{equation}
+Define $\widetilde{F}_1(2z) = \frac{F_2(z)}{1 + 2z F_2(z)}$, which is equivalent to~\eqref{eq:qed-bridge} with $F_1$ replaced by $\widetilde{F}_1$. Setting $x = 2z$ so that $\frac{d}{dx} = \frac{1}{2}\frac{d}{dz}$, we compute
+\[
+\frac{d\widetilde{F}_1}{dx} = \frac{1}{2}\,\frac{F_2'(z) - 2 F_2(z)^2}{\bigl(1 + 2z F_2(z)\bigr)^2}.
+\]
+Substituting $x=2z$, $\widetilde{F}_1$, and $\frac{d\widetilde{F}_1}{dx}$ into the left-hand side of~\eqref{eq:riccati-qed} produces
+\begin{align*}
+&2(2z)^2 \cdot \frac{F_2' - 2F_2^2}{2(1+2zF_2)^2}
++ (4z - 1)\frac{F_2}{1+2zF_2}
++ 2z\frac{F_2^2}{(1+2zF_2)^2} + 1 \\
+&\qquad = \frac{4z^2(F_2' + F_2^2) + (8z - 1)F_2 + 1}{(1 + 2z F_2)^2} = 0
+\end{align*}
+by~\eqref{eq:riccati-274844}. Because~\eqref{eq:riccati-qed} determines the coefficients of $F_1(x) = \sum_{n \ge 0} c_n x^n$ recursively via $c_n = 2n c_{n-1} + \sum_{k=0}^{n-1} c_k c_{n-1-k}$ from $c_0 = 1$, its formal power series solution is unique; hence $\widetilde{F}_1 = F_1$, proving~\eqref{eq:qed-bridge}.
+\end{proof}
+
+\begin{theorem}[Noncrossing graphs with no triangular faces and 2D algebra association types]\label{thm:noncrossing-2d}
+Let $a_n = \mathrm{A045743}(n)$ ($n \ge 2$) be the number of noncrossing connected graphs on $n$ vertices on a circle having no triangular faces, and let $c_n = \mathrm{A236339}(n)$ ($n \ge 1$) be the number of association types in $2$-dimensional algebra (equivalently, rectangular decompositions of the unit square under the interchange law~\cite{BremnerMadariaga2016,AuBagherzadehBremner2019}). Then their generating functions $F(x) = 1 + \sum_{n \ge 2} a_n x^{n-1}$ and $C(x) = \sum_{n \ge 1} c_n x^n$ are related by the $\mathrm{INVERT}$ transform:
+\begin{equation}\label{eq:noncrossing-invert}
+F(x) = \frac{1}{1 - C(x)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Setting $u(x) := F(x) - 1 = \sum_{m \ge 1} a_{m+1} x^m$, the enumeration of noncrossing connected graphs on a circle having no triangular faces recorded in \oeis{A045743} satisfies $u = x(1+u)^4 / (1 + u - u^2)$ (by Lagrange inversion, $[x^m]u = \frac{1}{m}\sum_i \binom{m+i-1}{i}\binom{3m-i}{m-1-2i}$, matching the recorded closed sum for $m = n - 1$). Substituting $u = F - 1$ shows that $F(x) = 1 + x + 3x^2 + \cdots$ is the unique formal power series solution with $F(0)=1$ of the quartic equation
+\[
+P(x,F) := x F^4 - (1 - F)(1 - 3F + F^2) = 0.
+\]
+On the other hand, Au, Bagherzadeh, and Bremner~\cite{AuBagherzadehBremner2019} (specializing their rectangular-partition enumeration of the $d$-dimensional hypercube to $d = p = 2$; cf.~\cite{BremnerMadariaga2016}) show that $C(x) = x + 2x^2 + 8x^3 + \cdots$ is the unique formal power series solution with $C(0)=0$ of
+\[
+Q(x,C) := C^4 - 2C^2 + C - x = 0.
+\]
+Setting $\widetilde{F}(x) = (1 - C(x))^{-1} \in 1 + x\ZZ[[x]]$, we obtain directly
+\begin{align*}
+(1 - C)^4\,P\!\left(x,\frac{1}{1-C}\right)
+&= x - (-C)(1-C)\bigl((1-C)^2 - 3(1-C) + 1\bigr) \\
+&= x + C(1 - C)(C^2 + C - 1) \\
+&= x - C + 2C^2 - C^4 = -Q(x,C) = 0.
+\end{align*}
+Since $\frac{\partial P}{\partial F}(0,1) = 1 - 3 + 1 = -1 \neq 0$, the formal implicit function theorem guarantees a unique power series root of $P(x,F)=0$ with constant term $1$. Hence $\widetilde{F}(x) = F(x)$, proving~\eqref{eq:noncrossing-invert}.
+\end{proof}
+
+\begin{theorem}[Six-step quarter-plane excursions and Baxter Hopf algebra generators]\label{thm:baxter-bridge}
+Let $a_n = \mathrm{A151366}(n)$ ($n \ge 0$) be the number of $n$-step walks in the quarter plane $\NN^2$ starting and ending at $(0,0)$ with step set $\{(-1,0),(-1,1),(0,-1),(0,1),(1,-1),(1,0)\}$, let $B_n = \mathrm{A001181}(n+1)$ ($n \ge 0$) be the shifted Baxter numbers, and let $g_n = \mathrm{A217216}(n)$ ($n \ge 1$) be the graded dimension of the algebraic generators of Giraudo's free Baxter Hopf algebra~\cite{Giraudo2012}. Then for all $n \ge 0$,
+\begin{equation}\label{eq:baxter-binom}
+B_n = \sum_{k=0}^{n} \binom{n}{k} 2^{n-k} a_k,
+\end{equation}
+and the ordinary generating functions $B(z) = \sum_{n \ge 0} B_n z^n$ and $G(z) = \sum_{n \ge 0} g_{n+1} z^n$ satisfy
+\begin{equation}\label{eq:baxter-invert}
+G(z) = \frac{B(z)}{1 + z B(z)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $\theta_x = x\frac{d}{dx}$ and $\theta_z = z\frac{d}{dz}$. By the classification of quarter-plane walks~\cite{BousquetMelouMishna2010,BostanChyzak2017}, the generating function $A(x) = \sum_{n \ge 0} a_n x^n$ admits the hypergeometric representation
+\[
+A(x) = \frac{-1 - 3x - 5x^2}{3x^3} + \frac{(1+3x)^3}{3x^3\sqrt{1+24x+36x^2}}\,{}_2F_1\!\left(\tfrac14,\tfrac34;\,2;\,\frac{64x(1+3x)^3}{(1+24x+36x^2)^2}\right).
+\]
+Using the Gauss hypergeometric differential equation $w(1-w)U'' + (2-2w)U' - \frac{3}{16}U = 0$ for ${}_2F_1(\tfrac14,\tfrac34;2;w)$, direct differentiation (canceling the apparent $x^{-3}$ poles at the regular branch with value $+1$) shows that $A(x)$ satisfies the second-order inhomogeneous Fuchsian differential equation $\mathcal{L}_{151}[A(x)] = 12$, where
+\begin{align*}
+\mathcal{L}_{151}
+&= (\theta_x^2 + 7\theta_x + 12) - x(\theta_x^2 + \theta_x) \\
+&\quad - 12x^2(2\theta_x^2 + 7\theta_x + 5) - 36x^3(\theta_x^2 + 3\theta_x + 2).
+\end{align*}
+(Extracting $[x^n]$ for $n \ge 1$ recovers the recurrence conjectured by Mathar in 2017 on \oeis{A151366}, which was previously proved by Bostan, Tirrell, Westbury, and Zhang~\cite[Corollary~4.14]{BostanTirrellWestburyZhang2022}.) Meanwhile, the known shifted Baxter recurrence $(n+4)(n+3)B_n = (7n^2+21n+12)B_{n-1} + 8n(n-1)B_{n-2}$ ($n \ge 1$, $B_0 = 1$; see~\cite{BostanTirrellWestburyZhang2022}) for $B_n = \sum_{k=1}^{n+1} \binom{n+2}{k-1}\binom{n+2}{k}\binom{n+2}{k+1} / \bigl(\binom{n+2}{1}\binom{n+2}{2}\bigr)$ is equivalent to $\mathcal{L}_{\mathrm{Bax}}[B(z)] = 12$, where
+\[
+\mathcal{L}_{\mathrm{Bax}}
+= (\theta_z^2 + 7\theta_z + 12) - z(7\theta_z^2 + 35\theta_z + 40) - 8z^2(\theta_z^2 + 3\theta_z + 2).
+\]
+Now make the $2$-binomial change of variables $z = \frac{x}{1+2x}$ and $\widetilde{B}(z) = (1+2x)A(x)$ (equivalently $x = \frac{z}{1-2z}$ and $\widetilde{B}(z) = \frac{1}{1-2z}A(\frac{z}{1-2z})$). By the chain rule, $\theta_z = x(1+2x)\frac{d}{dx}$. Expanding $\mathcal{L}_{\mathrm{Bax}}[\widetilde{B}(z)]$ in terms of $x$ and $\theta_x$ yields the exact operator identity
+\[
+\mathcal{L}_{\mathrm{Bax}}\!\bigl[(1+2x)A(x)\bigr] \equiv \mathcal{L}_{151}[A(x)] = 12.
+\]
+Since the leading indicial coefficient $(n+4)(n+3)$ of $\mathcal{L}_{\mathrm{Bax}}$ is strictly positive for all $n \ge 0$, the equation $\mathcal{L}_{\mathrm{Bax}}[Y(z)] = 12$ admits a unique formal power series solution in $\QQ[[z]]$. Hence $\widetilde{B}(z) = B(z)$, proving~\eqref{eq:baxter-binom}. Finally, Giraudo~\cite{Giraudo2012} proved that the free associative Hopf algebra $\mathrm{Baxter}$ has Hilbert series $1 + \sum_{n \ge 1} \mathrm{A001181}(n)z^n = 1 + z B(z) = (1 - z G(z))^{-1}$, which rearranges immediately to~\eqref{eq:baxter-invert}.
+\end{proof}
+
+\begin{remark}[Priority attribution for Theorem~\ref{thm:baxter-bridge}]\label{rem:baxter-priority}
+Bostan, Tirrell, Westbury, and Zhang~\cite[Theorem~4.4 and Corollary~4.14]{BostanTirrellWestburyZhang2022} previously established the binomial-transform relation~\eqref{eq:baxter-binom} between \oeis{A151366} and the shifted Baxter numbers \oeis{A001181} (as two iterated ordinary binomial steps) and proved Mathar's 2017 recurrence on \oeis{A151366}, while Giraudo~\cite{Giraudo2012} established the free-generator INVERT relation~\eqref{eq:baxter-invert}. Our Jacobi continued fraction scan independently rediscovered the unlinked OEIS entries \oeis{A151366} and \oeis{A217216} (which shared zero outgoing OEIS cross-references) and composed these two factors into the direct $(s,c,\lambda) = (1,2,-1)$ bridge between six-step quarter-plane excursions and Baxter Hopf algebra generators.
+\end{remark}
+
+\begin{theorem}[Exceptional Lie group $G_2$ tensor invariants and enhanced $3$-noncrossing partitions]\label{thm:g2-3nc}
+Let $a_n = \mathrm{A059710}(n)$ ($n \ge 0$) be the dimension of the invariant subspace $(V_7^{\otimes n})^{G_2}$ of the $n$-th tensor power of the $7$-dimensional irreducible representation of the exceptional Lie group $G_2$~\cite{Kuperberg1996}, and let $b_n = \mathrm{A108307}(n)$ ($n \ge 0$) be the number of set partitions of $\{1,\dots,n\}$ avoiding enhanced $3$-crossings~\cite{BousquetMelouXin2006}. Then for every integer $n \ge 0$,
+\begin{equation}\label{eq:g2-binom}
+b_n = \sum_{k=0}^{n} \binom{n}{k} a_k.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The generating functions $A(x) = \sum_{n \ge 0} a_n x^n$ and $B(z) = \sum_{n \ge 0} b_n z^n$ satisfy the proved D-finite recurrences recorded in \oeis{A059710} and \oeis{A108307} (see~\cite{Kuperberg1996,BousquetMelouXin2006,BostanTirrellWestburyZhang2022}):
+\begin{align*}
+(n+5)(n+6)a_n &= 2(n-1)(2n+5)a_{n-1} + (n-1)(19n+18)a_{n-2} + 14(n-1)(n-2)a_{n-3} && (n \ge 3), \\
+(n+6)(n+5)b_n &= (7n^2 + 25n + 10)b_{n-1} + 8(n+1)(n-1)b_{n-2} && (n \ge 2),
+\end{align*}
+with initial values $a_0 = 1$, $a_1 = 0$, $a_2 = 1$ and $b_0 = b_1 = 1$. In operator form with $\theta_x = x\frac{d}{dx}$ and $\theta_z = z\frac{d}{dz}$, noting that $[z^n]\bigl(z(7\theta_z^2 + 39\theta_z + 42)B(z)\bigr) = \bigl(7(n-1)^2 + 39(n-1) + 42\bigr)b_{n-1} = (7n^2 + 25n + 10)b_{n-1}$ and $[z^n]\bigl(8z^2(\theta_z^2 + 4\theta_z + 3)B(z)\bigr) = 8(n+1)(n-1)b_{n-2}$, these recurrences are equivalent to the inhomogeneous Fuchsian equations $\mathcal{L}_{G_2}[A(x)] = 30$ and $\mathcal{L}_{\mathrm{3nc}}[B(z)] = 30$, where
+\begin{align*}
+\mathcal{L}_{G_2}
+&= (\theta_x^2 + 11\theta_x + 30) - 2x(2\theta_x^2 + 7\theta_x) \\
+&\quad - x^2(19\theta_x^2 + 75\theta_x + 56) - 14x^3(\theta_x^2 + 3\theta_x + 2), \\
+\mathcal{L}_{\mathrm{3nc}}
+&= (\theta_z^2 + 11\theta_z + 30) - z(7\theta_z^2 + 39\theta_z + 42) - 8z^2(\theta_z^2 + 4\theta_z + 3).
+\end{align*}
+Under the $1$-binomial transformation $z = \frac{x}{1+x}$ and $\widetilde{B}(z) = (1+x)A(x)$, the Euler operator transforms as $\theta_z = x(1+x)\frac{d}{dx}$. Direct algebraic expansion confirms the exact operator identity
+\[
+\mathcal{L}_{\mathrm{3nc}}\!\bigl[(1+x)A(x)\bigr] \equiv \mathcal{L}_{G_2}[A(x)] = 30.
+\]
+Because the indicial factor $(n+6)(n+5)$ of $\mathcal{L}_{\mathrm{3nc}}$ is strictly positive for every $n \ge 0$, the equation $\mathcal{L}_{\mathrm{3nc}}[Y(z)] = 30$ has a unique formal power series solution in $\QQ[[z]]$. Thus $\widetilde{B}(z) = B(z)$, proving~\eqref{eq:g2-binom}.
+\end{proof}
+
+\begin{remark}[Priority attribution for Theorem~\ref{thm:g2-3nc}]\label{rem:g2-priority}
+The exact binomial-transform relation~\eqref{eq:g2-binom} linking the $G_2$ invariant sequence \oeis{A059710} and the enhanced $3$-noncrossing partition sequence \oeis{A108307} was previously proved by Bostan, Tirrell, Westbury, and Zhang~\cite[Figure~1 and \S 3]{BostanTirrellWestburyZhang2022}. Although \oeis{A059710} and \oeis{A108307} carried no direct OEIS cross-reference at the time of our catalog audit (sharing only the ubiquitous Catalan sequence \oeis{A000108}), our automated Jacobi continued fraction hash independently rediscovered this exact binomial bridge directly from the unlinked catalog sequences without bibliographic input.
+\end{remark}

@@ -1,0 +1,34 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Lean 4 / Lake build caches and downloaded Mathlib packages
+lean/.lake/
+.lake/
+
+# Large upstream OEIS bulk snapshots (downloaded separately per data/SOURCE_LINKS.md)
+data/cycle2/stripped.gz
+data/cycle2/names.gz
+*.gz
+
+# LaTeX build intermediates (paper.pdf and figures/*.pdf are tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+sections/*.aux
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~

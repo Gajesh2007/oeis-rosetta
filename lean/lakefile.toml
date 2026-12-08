@@ -1,0 +1,17 @@
+name = "oeis-rosetta"
+version = "0.1.0"
+keywords = ["math", "oeis", "combinatorics"]
+defaultTargets = ["OEISRosetta"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.28.0"
+
+[[lean_lib]]
+name = "OEISRosetta"
